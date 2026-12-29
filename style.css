@@ -261,7 +261,7 @@ html {
   scrollbar-color: #313338 var(--night);
 }
 main {
-  height: calc(700svh + 100dvh);
+  height: calc(var(--journey, 980svh) + 100dvh);
 }
 .demo :is(.ends, .readout, .total, .drawing span, .random, input) {
   opacity: var(--controls, 1);
@@ -907,5 +907,179 @@ input[type='range'] {
   }
   .actions {
     gap: 6px;
+  }
+}
+
+#thesis h2 {
+  font-size: min(5.4vw, 9svh);
+}
+.experiment canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#fundus {
+  margin-bottom: 3%;
+}
+.experiment output {
+  color: var(--acid);
+}
+.detail header {
+  position: static;
+}
+.detail main {
+  height: auto;
+  margin: 0 var(--pad);
+  padding: 7vh 0;
+}
+.detail .feature {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5%;
+  min-height: 50svh;
+}
+.detail .feature > div:first-child {
+  width: 47%;
+}
+.detail h1 {
+  font-size: clamp(42px, 5.45vw, 104px);
+  line-height: 1.01;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.detail .feature p,
+.detail article p {
+  font-size: clamp(16px, 1.45vw, 23px);
+  line-height: 1.62;
+  color: #c3c7cf;
+  max-width: 58ch;
+}
+.detail .feature .demo {
+  flex-shrink: 0;
+  max-width: 680px;
+}
+.detail article {
+  margin: 8svh 0 0;
+  padding: 6svh 0;
+  border-block: 1px solid #35383e;
+}
+.detail article h2 {
+  font-size: clamp(30px, 3.4vw, 58px);
+  letter-spacing: -0.05em;
+  margin: 0 0 24px;
+}
+.detail article p + h2 {
+  margin-top: 44px;
+}
+.detail .references {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+}
+.detail .references a,
+.next a:last-child {
+  color: var(--acid);
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+.next {
+  justify-content: space-between;
+  gap: 24px;
+  margin: 40px 0 0;
+  line-height: 1.6;
+}
+.next a:last-child {
+  text-align: right;
+}
+.detail .demo .ends {
+  font-size: 14px;
+}
+@media (max-width: 800px) and (orientation: portrait), (max-width: 640px) {
+  #thesis h2 {
+    font-size: min(10.9vw, 5.5svh);
+  }
+  .experiment {
+    max-width: min(90%, 40svh);
+  }
+  .detail main {
+    padding: 5vh 0;
+  }
+  .detail .feature {
+    display: block;
+  }
+  .detail .feature > div:first-child {
+    width: auto;
+  }
+  .detail h1 {
+    font-size: clamp(36px, 10vw, 76px);
+  }
+  .detail .feature .demo {
+    margin: 36px auto 0;
+    width: 100%;
+    max-width: 480px;
+  }
+  .detail .feature p {
+    margin-top: 20px;
+  }
+  .detail .demo .ends {
+    font-size: 12px;
+  }
+  .detail .feature .bars {
+    height: min(60vw, 320px);
+  }
+  .detail .total output {
+    font-size: min(12vw, 70px);
+  }
+}
+@media (max-width: 800px) and (max-height: 760px) {
+  .chapter .experiment {
+    max-width: min(90%, 35svh);
+  }
+  #thesis .info p,
+  #minecraft .info p {
+    line-height: 1.38;
+  }
+}
+
+.project-actions {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(14px, 2vw, 32px);
+}
+.notes {
+  color: var(--acid);
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  padding: 9px 0;
+}
+.notes:hover {
+  color: white;
+}
+.detail #solar {
+  width: 110%;
+  margin-inline: -5%;
+}
+@media (max-width: 800px) and (max-height: 760px) {
+  .chapter .energy {
+    width: min(94%, 32svh);
+  }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .project-actions {
+    gap: 12px;
+  }
+  .project-actions .go {
+    padding: 12px;
+    font-size: 14px;
+  }
+  .project-actions .notes {
+    font-size: 14px;
+  }
+}
+@media (max-width: 375px) {
+  .project-actions .go {
+    padding-inline: 12px;
   }
 }

@@ -1,6 +1,6 @@
 // Draw a synthetic day. All values here are illustrative, independent of the house.
 const solar = document.querySelector('#solar');
-const sky = solar.getContext('2d');
+const sky = solar?.getContext('2d');
 function drawSun(x) {
   const c = sky,
     w = solar.width,
@@ -91,7 +91,7 @@ function drawSun(x) {
 
 // Rings expand past the camera on the same scroll timeline as the artwork.
 const tunnel = document.querySelector('#ribbons');
-const ink = tunnel.getContext('2d');
+const ink = tunnel?.getContext('2d');
 function flyThrough(fraction, index, colors) {
   const fade = Math.sin(Math.PI * fraction) ** 2;
   tunnel.style.opacity = fade;

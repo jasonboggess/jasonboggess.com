@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minecraft.print() | Jason Boggess</title>
+    <link rel="canonical" href="https://jasonboggess.com/projects/minecraft-print/" />
+    <meta
+      name="description"
+      content="Jason Boggess and Cody Sumter built Minecraft.print() at the MIT Media Lab to export selected blocks from a Minecraft world as an STL file for 3D printing."
+    />
+    <meta property="og:site_name" content="Jason Boggess" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jasonboggess.com/projects/minecraft-print/" />
+    <meta
+      property="og:title"
+      content="Minecraft.print() | From a saved world to a physical object | Jason Boggess"
+    />
+    <meta
+      property="og:description"
+      content="Jason Boggess and Cody Sumter built Minecraft.print() at the MIT Media Lab to export selected blocks from a Minecraft world as an STL file for 3D printing."
+    />
+    <meta property="og:image" content="https://jasonboggess.com/assets/solid.png" />
+    <meta property="og:image:alt" content="Jason Boggess’s metallic trefoil symbol" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Minecraft.print()",
+        "url": "https://jasonboggess.com/projects/minecraft-print/",
+        "description": "Jason Boggess and Cody Sumter built Minecraft.print() at the MIT Media Lab to export selected blocks from a Minecraft world as an STL file for 3D printing.",
+        "creator": [
+          {
+            "@type": "Person",
+            "@id": "https://jasonboggess.com/#jason",
+            "name": "Jason Boggess",
+            "url": "https://jasonboggess.com/",
+            "sameAs": [
+              "https://www.linkedin.com/in/jason-boggess/",
+              "https://github.com/jasonboggess"
+            ],
+            "jobTitle": "Staff Software Engineer",
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Google"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Massachusetts Institute of Technology"
+            }
+          },
+          {
+            "@type": "Person",
+            "name": "Cody Sumter"
+          }
+        ],
+        "codeRepository": "https://github.com/codys/minecraft.print",
+        "programmingLanguage": "Python",
+        "dateCreated": "2011"
+      }
+    </script>
+    <link rel="icon" href="../../icon.svg" />
+    <link rel="stylesheet" href="../../style.css" />
+    <script defer src="../../motion.js"></script>
+    <script defer src="../../experiments.js"></script>
+    <script defer src="../../demos.js"></script>
+    <noscript
+      ><style>
+        .demo {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body class="detail" style="--acid: #65ffda">
+    <header>
+      <a class="logo" href="../../" aria-label="Jason Boggess, home">
+        <svg viewBox="0 0 82 46" aria-hidden="true">
+          <path d="M8 4h33L31 34l-10 8H0l4-10h14l3-3 5-15H5z" />
+          <path
+            fill-rule="evenodd"
+            d="M46 4h27l7 7-3 9-6 4 3 4-2 8-8 6H33zm8 9-2 6h12l3-2 1-4zm-5 14-2 6h13l3-2 1-4z"
+          />
+        </svg>
+      </a>
+      <nav><a href="../../#minecraft">Back to projects</a><a href="../../#about">About</a></nav>
+    </header>
+    <main>
+      <section class="feature" id="minecraft">
+        <div>
+          <div class="kicker">3D printing · 2011</div>
+          <h1>Minecraft.print()</h1>
+          <p>
+            In 2011, Cody Sumter and I built Minecraft.print() at the MIT Media Lab. We wanted
+            someone to be able to design a structure in a world they already knew, then hold it in
+            their hand.
+          </p>
+        </div>
+        <div class="demo experiment">
+          <canvas
+            id="print-preview"
+            width="1200"
+            height="960"
+            role="img"
+            aria-label="Illustration of a block bridge with two towers, assembled in horizontal layers"
+          ></canvas>
+          <input
+            type="range"
+            id="layers"
+            min="1"
+            max="12"
+            value="12"
+            aria-label="Number of model layers to show"
+          />
+          <div class="ends">
+            <span>Base</span><output for="layers">Layer 12 / 12</output><span>Top</span>
+          </div>
+        </div>
+      </section>
+      <article>
+        <h2>Where does the model end?</h2>
+        <p>
+          A saved world contains much more than the structure you want to print. We used stacks of
+          distinctive blocks as markers so a builder could select a region inside the game. Our
+          Python tool read that part of the saved world and exported its geometry as an STL file. A
+          slicer could then prepare the model for a printer. The bridge here illustrates how
+          successive layers form the arch and towers.
+        </p>
+        <div class="references">
+          <a href="https://github.com/codys/minecraft.print">Browse the Python source</a
+          ><a href="https://techcrunch.com/2011/07/08/minecraft-print-print-your-minecraft-objects/"
+            >Read the 2011 TechCrunch story</a
+          >
+        </div>
+      </article>
+      <nav aria-label="More projects" class="next">
+        <a href="../../#minecraft">Portfolio</a
+        ><a href="../retinal-imaging/">Next · Portable retinal imaging</a>
+      </nav>
+    </main>
+  </body>
+</html>

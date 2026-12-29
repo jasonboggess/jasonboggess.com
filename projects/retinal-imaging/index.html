@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portable retinal imaging | Jason Boggess</title>
+    <link rel="canonical" href="https://jasonboggess.com/projects/retinal-imaging/" />
+    <meta
+      name="description"
+      content="Jason Boggess’s 2012 MIT master’s thesis on aligning, combining and stitching low-light retinal images from a camera built into glasses."
+    />
+    <meta property="og:site_name" content="Jason Boggess" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jasonboggess.com/projects/retinal-imaging/" />
+    <meta
+      property="og:title"
+      content="Portable retinal imaging | A camera inside a pair of sunglasses | Jason Boggess"
+    />
+    <meta
+      property="og:description"
+      content="Jason Boggess’s 2012 MIT master’s thesis on aligning, combining and stitching low-light retinal images from a camera built into glasses."
+    />
+    <meta property="og:image" content="https://jasonboggess.com/assets/solid.png" />
+    <meta property="og:image:alt" content="Jason Boggess’s metallic trefoil symbol" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Thesis",
+        "name": "Integrated computational system for portable retinal imaging",
+        "url": "https://jasonboggess.com/projects/retinal-imaging/",
+        "description": "Jason Boggess’s 2012 MIT master’s thesis on aligning, combining and stitching low-light retinal images from a camera built into glasses.",
+        "creator": {
+          "@type": "Person",
+          "@id": "https://jasonboggess.com/#jason",
+          "name": "Jason Boggess",
+          "url": "https://jasonboggess.com/",
+          "sameAs": [
+            "https://www.linkedin.com/in/jason-boggess/",
+            "https://github.com/jasonboggess"
+          ],
+          "jobTitle": "Staff Software Engineer",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Google"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Massachusetts Institute of Technology"
+          }
+        },
+        "datePublished": "2012",
+        "sameAs": "https://dspace.mit.edu/entities/publication/307806fb-8e2c-4d01-aa0b-3efdd636f612",
+        "author": {
+          "@type": "Person",
+          "@id": "https://jasonboggess.com/#jason",
+          "name": "Jason Boggess",
+          "url": "https://jasonboggess.com/",
+          "sameAs": [
+            "https://www.linkedin.com/in/jason-boggess/",
+            "https://github.com/jasonboggess"
+          ],
+          "jobTitle": "Staff Software Engineer",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Google"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Massachusetts Institute of Technology"
+          }
+        },
+        "publisher": {
+          "@type": "CollegeOrUniversity",
+          "name": "Massachusetts Institute of Technology"
+        }
+      }
+    </script>
+    <link rel="icon" href="../../icon.svg" />
+    <link rel="stylesheet" href="../../style.css" />
+    <script defer src="../../motion.js"></script>
+    <script defer src="../../experiments.js"></script>
+    <script defer src="../../demos.js"></script>
+    <noscript
+      ><style>
+        .demo {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body class="detail" style="--acid: #ff926a">
+    <header>
+      <a class="logo" href="../../" aria-label="Jason Boggess, home">
+        <svg viewBox="0 0 82 46" aria-hidden="true">
+          <path d="M8 4h33L31 34l-10 8H0l4-10h14l3-3 5-15H5z" />
+          <path
+            fill-rule="evenodd"
+            d="M46 4h27l7 7-3 9-6 4 3 4-2 8-8 6H33zm8 9-2 6h12l3-2 1-4zm-5 14-2 6h13l3-2 1-4z"
+          />
+        </svg>
+      </a>
+      <nav><a href="../../#thesis">Back to projects</a><a href="../../#about">About</a></nav>
+    </header>
+    <main>
+      <section class="feature" id="thesis">
+        <div>
+          <div class="kicker">MIT master’s thesis · 2012</div>
+          <h1>Portable retinal imaging</h1>
+          <p>
+            At the MIT Media Lab, our team built a prototype with a small camera, a light source and
+            a display inside glasses. My part was computational imaging. How much detail could we
+            recover from a series of dim, noisy frames?
+          </p>
+        </div>
+        <div class="demo experiment">
+          <canvas
+            id="fundus"
+            width="1100"
+            height="800"
+            role="img"
+            aria-label="Simulated retinal blood vessels become clearer as more frames are averaged"
+          ></canvas>
+          <input
+            type="range"
+            id="frames"
+            min="1"
+            max="64"
+            value="32"
+            aria-label="Simulated frames to average"
+          />
+          <div class="ends"><span>Simulation</span><output for="frames">32 frames</output></div>
+        </div>
+      </section>
+      <article>
+        <h2>Align, average, stitch</h2>
+        <p>
+          The eye moves between frames. Averaging them immediately would blur the vessels I wanted
+          to see. I used phase correlation to estimate shifts and align overlapping views, then
+          combined the aligned frames to reduce noise. Stitching different views into a mosaic let
+          us see more of the retina at once. The slider illustrates only the noise reduction step
+          with a synthetic drawing.
+        </p>
+        <h2>At MIT</h2>
+        <p>
+          My 2012 S.M. thesis in Electrical Engineering and Computer Science was
+          <cite>Integrated computational system for portable retinal imaging</cite>, advised by
+          Ramesh Raskar. Our team’s retinal imaging work won the MIT IDEAS Global Challenge Grand
+          Prize and first place in the CIMIT Primary Health Care Prize that year.
+        </p>
+        <div class="references">
+          <a href="https://dspace.mit.edu/entities/publication/307806fb-8e2c-4d01-aa0b-3efdd636f612"
+            >Read the thesis at MIT</a
+          ><a href="https://jasonboggess.com/archive/2012/#news">See the 2012 project news</a>
+        </div>
+      </article>
+      <nav aria-label="More projects" class="next">
+        <a href="../../#thesis">Portfolio</a
+        ><a href="../branches-and-beams/">Next · Branches &amp; Beams</a>
+      </nav>
+    </main>
+  </body>
+</html>

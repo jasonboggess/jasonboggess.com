@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Branches &amp; Beams | Jason Boggess</title>
+    <link rel="canonical" href="https://jasonboggess.com/projects/branches-and-beams/" />
+    <meta
+      name="description"
+      content="How Jason Boggess turns a photograph into a single continuous line using dots and a route through them."
+    />
+    <meta property="og:site_name" content="Jason Boggess" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jasonboggess.com/projects/branches-and-beams/" />
+    <meta
+      property="og:title"
+      content="Branches &amp; Beams | A tiger in one stroke | Jason Boggess"
+    />
+    <meta
+      property="og:description"
+      content="How Jason Boggess turns a photograph into a single continuous line using dots and a route through them."
+    />
+    <meta property="og:image" content="https://jasonboggess.com/assets/solid.png" />
+    <meta property="og:image:alt" content="Jason Boggess’s metallic trefoil symbol" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "Branches & Beams",
+        "url": "https://jasonboggess.com/projects/branches-and-beams/",
+        "description": "How Jason Boggess turns a photograph into a single continuous line using dots and a route through them.",
+        "creator": {
+          "@type": "Person",
+          "@id": "https://jasonboggess.com/#jason",
+          "name": "Jason Boggess",
+          "url": "https://jasonboggess.com/",
+          "sameAs": [
+            "https://www.linkedin.com/in/jason-boggess/",
+            "https://github.com/jasonboggess"
+          ],
+          "jobTitle": "Staff Software Engineer",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Google"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Massachusetts Institute of Technology"
+          }
+        }
+      }
+    </script>
+    <link rel="icon" href="../../icon.svg" />
+    <link rel="stylesheet" href="../../style.css" />
+    <script defer src="../../motion.js"></script>
+    <script defer src="../../experiments.js"></script>
+    <script defer src="../../demos.js"></script>
+    <noscript
+      ><style>
+        .demo {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body class="detail" style="--acid: #7adfff">
+    <header>
+      <a class="logo" href="../../" aria-label="Jason Boggess, home">
+        <svg viewBox="0 0 82 46" aria-hidden="true">
+          <path d="M8 4h33L31 34l-10 8H0l4-10h14l3-3 5-15H5z" />
+          <path
+            fill-rule="evenodd"
+            d="M46 4h27l7 7-3 9-6 4 3 4-2 8-8 6H33zm8 9-2 6h12l3-2 1-4zm-5 14-2 6h13l3-2 1-4z"
+          />
+        </svg>
+      </a>
+      <nav><a href="../../#work">Back to projects</a><a href="../../#about">About</a></nav>
+    </header>
+    <main>
+      <section class="feature" id="work">
+        <div>
+          <div class="kicker">One continuous line</div>
+          <h1>Branches &amp; Beams</h1>
+          <p>
+            Look at the stripes above the tiger’s eyes. They’re made from exactly the same line as
+            the whiskers. The difference is how often that line passes through each patch of the
+            image.
+          </p>
+        </div>
+        <div class="demo tiger">
+          <div class="drawing">
+            <img src="../../assets/line.png" alt="A tiger drawn with a single continuous line" />
+            <img src="../../assets/dots.png" alt="The dots before joining them" />
+            <span aria-hidden="true"></span>
+            <input type="range" aria-label="Compare points and line drawing" value="38" />
+          </div>
+          <div class="ends"><span>Points</span><span>Line art</span></div>
+        </div>
+      </section>
+      <article>
+        <h2>From a photograph to a route</h2>
+        <p>
+          I first represent the darker parts of the photograph with denser clusters of dots. That
+          leaves a second problem. In what order should a pen visit the dots? It’s a version of the
+          traveling salesman problem. A short route tends to preserve local detail because it
+          connects nearby dots. Drag the divider to compare the two stages.
+        </p>
+        <div class="references">
+          <a href="https://branchesandbeams.com/">Visit Branches &amp; Beams</a>
+        </div>
+      </article>
+      <nav aria-label="More projects" class="next">
+        <a href="../../#work">Portfolio</a><a href="../home-energy/">Next · Home Energy</a>
+      </nav>
+    </main>
+  </body>
+</html>

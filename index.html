@@ -3,23 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Jason Boggess, Staff Software Engineer at Google in Colorado. Explore generative art, home energy software, financial tools and wearable technology."
-    />
+
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
-    <meta property="og:title" content="Jason Boggess — Software Engineer" />
-    <meta
-      property="og:description"
-      content="From a tiger drawn with one line to a solar-powered home. Explore four interactive software projects."
-    />
+
     <meta name="theme-color" content="#030405" />
     <title>Jason Boggess — Software Engineer</title>
     <link rel="stylesheet" href="style.css" />
     <script defer src="geometry.js"></script>
     <script defer src="render.js"></script>
     <script defer src="motion.js"></script>
+    <script defer src="experiments.js"></script>
+    <script defer src="demos.js"></script>
     <script defer src="site.js"></script>
     <noscript
       ><style>
@@ -56,6 +51,83 @@
         }
       </style></noscript
     >
+
+    <!-- search:start -->
+    <link rel="canonical" href="https://jasonboggess.com/" />
+    <meta
+      name="description"
+      content="Jason Boggess, Staff Software Engineer at Google. Explore software for generative art, home energy, 3D printing, wearable devices and retinal imaging."
+    />
+    <meta property="og:site_name" content="Jason Boggess" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jasonboggess.com/" />
+    <meta property="og:title" content="Jason Boggess — Software Engineer" />
+    <meta
+      property="og:description"
+      content="Jason Boggess, Staff Software Engineer at Google. Explore software for generative art, home energy, 3D printing, wearable devices and retinal imaging."
+    />
+    <meta property="og:image" content="https://jasonboggess.com/assets/solid.png" />
+    <meta property="og:image:alt" content="Jason Boggess’s metallic trefoil symbol" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://jasonboggess.com/",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://jasonboggess.com/#jason",
+          "name": "Jason Boggess",
+          "url": "https://jasonboggess.com/",
+          "sameAs": [
+            "https://www.linkedin.com/in/jason-boggess/",
+            "https://github.com/jasonboggess"
+          ],
+          "jobTitle": "Staff Software Engineer",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Google"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Massachusetts Institute of Technology"
+          }
+        },
+        "hasPart": [
+          {
+            "@type": "WebPage",
+            "name": "Branches & Beams",
+            "url": "https://jasonboggess.com/projects/branches-and-beams/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Home Energy",
+            "url": "https://jasonboggess.com/projects/home-energy/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "The Ultimate Calculator",
+            "url": "https://jasonboggess.com/projects/ultimate-calculator/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Let Me Ask Chat For You",
+            "url": "https://jasonboggess.com/projects/let-me-ask-chat/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Minecraft.print()",
+            "url": "https://jasonboggess.com/projects/minecraft-print/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Portable retinal imaging",
+            "url": "https://jasonboggess.com/projects/retinal-imaging/"
+          }
+        ]
+      }
+    </script>
+    <!-- search:end -->
   </head>
   <body>
     <header>
@@ -106,7 +178,10 @@
               I drew this tiger with one continuous line. Drag the divider to see how the algorithm
               connects the dots.
             </p>
-            <a class="go" href="https://branchesandbeams.com/">Visit Branches &amp; Beams ↗</a>
+            <div class="project-actions">
+              <a class="go" href="https://branchesandbeams.com/">Visit Branches &amp; Beams ↗</a
+              ><a class="notes" href="projects/branches-and-beams/">Details</a>
+            </div>
           </div>
           <div class="demo tiger">
             <div class="drawing">
@@ -126,6 +201,7 @@
               My software decides how much power to keep in the home battery using weather, solar
               output and demand. Slide through a simulated day.
             </p>
+            <a class="go" href="projects/home-energy/">How it works</a>
           </div>
           <div class="demo energy">
             <canvas width="1440" height="1000" id="solar" aria-hidden="true"></canvas>
@@ -147,10 +223,13 @@
             <div class="kicker">03 / Financial tools</div>
             <h2>The Ultimate<br />Calculator</h2>
             <p>
-              I built six calculators for decisions like renting versus buying. Here’s a smaller
-              experiment. How much could you put away in a year?
+              I built six calculators for decisions like renting versus buying. Try a quick
+              experiment with a year of weekly savings.
             </p>
-            <a class="go" href="https://theultimatecalculator.com/">Open the calculators ↗</a>
+            <div class="project-actions">
+              <a class="go" href="https://theultimatecalculator.com/">Open the calculators ↗</a
+              ><a class="notes" href="projects/ultimate-calculator/">Details</a>
+            </div>
           </div>
           <div class="demo cash">
             <div class="total">After 52 weeks<output for="saving"></output></div>
@@ -175,7 +254,10 @@
               For that friend who could’ve just asked AI. I built a tiny app that turns their
               question into a shareable walkthrough.
             </p>
-            <a class="go" href="https://lmvtfy.ai/">Make a link ↗</a>
+            <div class="project-actions">
+              <a class="go" href="https://lmvtfy.ai/">Make a link ↗</a
+              ><a class="notes" href="projects/let-me-ask-chat/">Details</a>
+            </div>
           </div>
           <div class="demo chat">
             <div class="bubble" aria-live="polite">
@@ -183,6 +265,66 @@
               <p></p>
             </div>
             <button class="random">Another question <b>↻</b></button>
+          </div>
+        </section>
+        <section class="chapter" id="minecraft" aria-label="Minecraft.print()">
+          <div class="info">
+            <div class="kicker">05 / 3D printing · 2011</div>
+            <h2>Minecraft.<br />print()</h2>
+            <p>
+              At MIT, Cody Sumter and I built a Python tool that turns a piece of a Minecraft world
+              into a printable 3D model. Try building this bridge one layer at a time.
+            </p>
+            <a class="go" href="projects/minecraft-print/">From blocks to STL</a>
+          </div>
+          <div class="demo experiment">
+            <canvas
+              id="print-preview"
+              width="1200"
+              height="960"
+              role="img"
+              aria-label="Illustration of a block bridge with two towers, assembled in horizontal layers"
+            ></canvas>
+            <input
+              type="range"
+              id="layers"
+              min="1"
+              max="12"
+              value="12"
+              aria-label="Number of model layers to show"
+            />
+            <div class="ends">
+              <span>Base</span><output for="layers">Layer 12 / 12</output><span>Top</span>
+            </div>
+          </div>
+        </section>
+        <section class="chapter" id="thesis" aria-label="Portable retinal imaging">
+          <div class="info">
+            <div class="kicker">06 / MIT master’s thesis · 2012</div>
+            <h2>Portable<br />retinal imaging</h2>
+            <p>
+              Our team built a camera into a pair of sunglasses. For my MIT thesis, I wrote software
+              to align low-light frames and combine them into a clearer view of the retina.
+            </p>
+            <a class="go" href="projects/retinal-imaging/">Explore the research</a>
+          </div>
+          <div class="demo experiment">
+            <canvas
+              id="fundus"
+              width="1100"
+              height="800"
+              role="img"
+              aria-label="Simulated retinal blood vessels become clearer as more frames are averaged"
+            ></canvas>
+            <input
+              type="range"
+              id="frames"
+              min="1"
+              max="64"
+              value="32"
+              aria-label="Simulated frames to average"
+            />
+            <div class="ends"><span>Simulation</span><output for="frames">32 frames</output></div>
           </div>
         </section>
         <section id="about" class="chapter" aria-label="About Jason">

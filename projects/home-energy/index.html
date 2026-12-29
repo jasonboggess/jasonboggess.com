@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home Energy | Jason Boggess</title>
+    <link rel="canonical" href="https://jasonboggess.com/projects/home-energy/" />
+    <meta
+      name="description"
+      content="Jason Boggess’s home battery software uses weather, solar production and electricity demand to choose a reserve. Explore a simulated solar day."
+    />
+    <meta property="og:site_name" content="Jason Boggess" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jasonboggess.com/projects/home-energy/" />
+    <meta
+      property="og:title"
+      content="Home Energy | What should the battery keep? | Jason Boggess"
+    />
+    <meta
+      property="og:description"
+      content="Jason Boggess’s home battery software uses weather, solar production and electricity demand to choose a reserve. Explore a simulated solar day."
+    />
+    <meta property="og:image" content="https://jasonboggess.com/assets/solid.png" />
+    <meta property="og:image:alt" content="Jason Boggess’s metallic trefoil symbol" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "Home Energy",
+        "url": "https://jasonboggess.com/projects/home-energy/",
+        "description": "Jason Boggess’s home battery software uses weather, solar production and electricity demand to choose a reserve. Explore a simulated solar day.",
+        "creator": {
+          "@type": "Person",
+          "@id": "https://jasonboggess.com/#jason",
+          "name": "Jason Boggess",
+          "url": "https://jasonboggess.com/",
+          "sameAs": [
+            "https://www.linkedin.com/in/jason-boggess/",
+            "https://github.com/jasonboggess"
+          ],
+          "jobTitle": "Staff Software Engineer",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Google"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Massachusetts Institute of Technology"
+          }
+        }
+      }
+    </script>
+    <link rel="icon" href="../../icon.svg" />
+    <link rel="stylesheet" href="../../style.css" />
+    <script defer src="../../motion.js"></script>
+    <script defer src="../../experiments.js"></script>
+    <script defer src="../../demos.js"></script>
+    <noscript
+      ><style>
+        .demo {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body class="detail" style="--acid: #ffac58">
+    <header>
+      <a class="logo" href="../../" aria-label="Jason Boggess, home">
+        <svg viewBox="0 0 82 46" aria-hidden="true">
+          <path d="M8 4h33L31 34l-10 8H0l4-10h14l3-3 5-15H5z" />
+          <path
+            fill-rule="evenodd"
+            d="M46 4h27l7 7-3 9-6 4 3 4-2 8-8 6H33zm8 9-2 6h12l3-2 1-4zm-5 14-2 6h13l3-2 1-4z"
+          />
+        </svg>
+      </a>
+      <nav><a href="../../#energy">Back to projects</a><a href="../../#about">About</a></nav>
+    </header>
+    <main>
+      <section class="feature" id="energy">
+        <div>
+          <div class="kicker">Battery software</div>
+          <h1>Home Energy</h1>
+          <p>
+            A full battery at sunrise leaves little room for rooftop solar. An empty one leaves
+            little backup if the power goes out. I built software to adjust the reserve as
+            conditions change.
+          </p>
+        </div>
+        <div class="demo energy">
+          <canvas width="1440" height="1000" id="solar" aria-hidden="true"></canvas>
+          <div class="readout"><time id="hour"></time><output for="sun"></output></div>
+          <input
+            id="sun"
+            aria-label="Hour of simulated day"
+            type="range"
+            min="6"
+            max="20"
+            step=".25"
+            value="15"
+          />
+          <div class="ends"><span>6 AM</span><span>Simulated output</span><span>8 PM</span></div>
+        </div>
+      </section>
+      <article>
+        <h2>What the slider shows</h2>
+        <p>
+          Move from sunrise to sunset to see a simplified solar production curve. The output here
+          peaks at 8.4 kW at 1 PM. That’s power at a single moment. The amount of energy available
+          to store also depends on how long the panels produce it and what the house uses along the
+          way. My controller considers weather and household demand alongside production. The demo
+          uses simulated data.
+        </p>
+        <div class="references"></div>
+      </article>
+      <nav aria-label="More projects" class="next">
+        <a href="../../#energy">Portfolio</a
+        ><a href="../ultimate-calculator/">Next · The Ultimate Calculator</a>
+      </nav>
+    </main>
+  </body>
+</html>

@@ -1,4 +1,3 @@
-const $ = (selector) => document.querySelector(selector);
 const clock = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/Denver',
   hour: 'numeric',
@@ -10,75 +9,18 @@ function setClock() {
 setClock();
 setInterval(setClock, 15000);
 
-const compare = $('.drawing input'),
-  sun = $('#sun'),
-  saving = $('#saving');
-const bars = Array.from({ length: 22 }, (_, i) => {
-  const bar = document.createElement('i');
-  bar.style.setProperty('--hue', 36 - i * 3 + 'deg');
-  $('.bars').append(bar);
-  return bar;
-});
-let previousSplit;
-function drawTiger(value) {
-  if (value === previousSplit) return;
-  previousSplit = value;
-  $('.drawing').style.setProperty('--pos', value + '%');
-  $('.drawing img+img').style.clipPath = 'inset(0 ' + (50 + (50 - value) / 1.075) + '% 0 0)';
-  compare.setAttribute('aria-valuetext', Math.round(value) + '% points');
-}
-function updateDay(t) {
-  const x = (t - 6) / 14,
-    hr = Math.floor(t);
-  const time =
-    (hr % 12 || 12) +
-    ':' +
-    String(Math.round(60 * (t - hr))).padStart(2, '0') +
-    (hr < 12 ? ' AM' : ' PM');
-  $('#hour').textContent = time;
-  $('.energy output').textContent = (8.4 * Math.sin(x * Math.PI) ** 1.5).toFixed(1) + ' kW';
-  sun.setAttribute('aria-valuetext', time + ' · ' + $('.energy output').textContent);
-  drawSun(x);
-}
-let previousAmount, previousFraction;
-function updateSavings(n, f = 1) {
-  if (n === previousAmount && f === previousFraction) return;
-  previousAmount = n;
-  previousFraction = f;
-  $('.cash output').textContent = '$' + Math.round(n * 52 * f).toLocaleString('en-US');
-  $('.cash strong').textContent = '$' + n + ' per week';
-  saving.setAttribute('aria-valuetext', $('.cash strong').textContent);
-  bars.forEach((bar, i) => {
-    const k = (i + 1) / bars.length;
-    bar.style.height = 100 * k * Math.sqrt(n / 150) * smooth(0, 0.4, f - 0.6 * k) + '%';
-  });
-}
-compare.oninput = () => drawTiger(+compare.value);
-sun.oninput = () => {
-  sun.dataset.hour = sun.value;
-  updateDay(+sun.value);
-};
-saving.oninput = () => updateSavings(+saving.value);
-compare.oninput();
-sun.oninput();
-saving.oninput();
-const questions = [
-  'Can I teach a houseplant to code?',
-  'Is a hot dog a sandwich?',
-  'How many tiny hats fit on the moon?',
-  'Do robots get goosebumps?',
-];
-let question = 0;
-$('.random').onclick = () => {
-  $('.bubble span').textContent = 'Question 0' + (question + 1);
-  $('.bubble p').textContent = questions[question];
-  question = (question + 1) % questions.length;
-};
-$('.random').click();
-
 // One native scroll distance drives the camera, copy, controls and navigation.
 const chapters = Array.from(document.querySelectorAll('.chapter'));
-const colors = ['#82cbff', '#7adfff', '#ffac58', '#57f4cd', '#c7a3ff', '#82cbff'];
+const colors = [
+  '#82cbff',
+  '#7adfff',
+  '#ffac58',
+  '#57f4cd',
+  '#c7a3ff',
+  '#65ffda',
+  '#ff926a',
+  '#82cbff',
+];
 const rail = $('.rail'),
   step = $('#step'),
   footer = $('footer');
@@ -91,15 +33,12 @@ const stops = chapters.map((chapter, i) => {
   return link;
 });
 const last = chapters.length - 1;
+document.documentElement.style.setProperty('--journey', last * 140 + 'svh');
 const desktop = matchMedia('(min-width:801px), (min-width:641px) and (orientation:landscape)');
 let active = -1,
   flow = false,
   unit = 0,
   pending = false;
-function smooth(a, b, x) {
-  const t = clamp((x - a) / (b - a), 0, 1);
-  return t * t * (3 - 2 * t);
-}
 function changeChapter(index) {
   if (index === active) return;
   active = index;
@@ -187,6 +126,7 @@ function update() {
     position(art, alpha, base + transform);
     if (i === 0 && (reduced || flow)) art.style.transform = wide ? 'translate(-50%,-50%)' : 'none';
     const arrival = flow || reduced ? 1 : smooth(-0.6, -0.14, delta);
+    experiments.get(chapter.id)?.(arrival);
     if (i === 1) drawTiger(100 + (+compare.value - 100) * arrival);
     if (i === 2) {
       const t = Math.round((6 + (+sun.value - 6) * arrival) * 4) / 4;
