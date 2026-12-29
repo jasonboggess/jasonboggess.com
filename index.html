@@ -14,6 +14,7 @@
     <script defer src="render.js"></script>
     <script defer src="motion.js"></script>
     <script defer src="experiments.js"></script>
+    <script defer src="lab.js"></script>
     <script defer src="demos.js"></script>
     <script defer src="site.js"></script>
     <noscript
@@ -116,6 +117,11 @@
           },
           {
             "@type": "WebPage",
+            "name": "Wearables",
+            "url": "https://jasonboggess.com/projects/wearables/"
+          },
+          {
+            "@type": "WebPage",
             "name": "Minecraft.print()",
             "url": "https://jasonboggess.com/projects/minecraft-print/"
           },
@@ -123,6 +129,21 @@
             "@type": "WebPage",
             "name": "Portable retinal imaging",
             "url": "https://jasonboggess.com/projects/retinal-imaging/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "NETRA",
+            "url": "https://jasonboggess.com/projects/netra/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "CATRA",
+            "url": "https://jasonboggess.com/projects/catra/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Mole Detective",
+            "url": "https://jasonboggess.com/projects/mole-detective/"
           }
         ]
       }
@@ -267,9 +288,35 @@
             <button class="random">Another question <b>↻</b></button>
           </div>
         </section>
+        <section class="chapter" id="wearables" aria-label="Wearables">
+          <div class="info">
+            <div class="kicker">05 / Fitbit + Google</div>
+            <h2>Wearables</h2>
+            <p>
+              I helped bring notification replies to Fitbit watches. Try disconnecting the phone,
+              sending a reply from the watch and bringing the phone back online.
+            </p>
+            <a class="go" href="projects/wearables/">Behind the connection</a>
+          </div>
+          <div class="demo experiment lab">
+            <canvas
+              width="1100"
+              height="730"
+              role="img"
+              aria-label="A watch and a phone exchanging a simulated message"
+            ></canvas>
+            <div class="lab-controls">
+              <button type="button" id="reply">Send reply</button
+              ><button type="button" id="connection">Disconnect</button>
+            </div>
+            <div class="ends">
+              <span>Simulation</span><output aria-live="polite">Connected</output>
+            </div>
+          </div>
+        </section>
         <section class="chapter" id="minecraft" aria-label="Minecraft.print()">
           <div class="info">
-            <div class="kicker">05 / 3D printing · 2011</div>
+            <div class="kicker">06 / 3D printing · 2011</div>
             <h2>Minecraft.<br />print()</h2>
             <p>
               At MIT, Cody Sumter and I built a Python tool that turns a piece of a Minecraft world
@@ -300,7 +347,7 @@
         </section>
         <section class="chapter" id="thesis" aria-label="Portable retinal imaging">
           <div class="info">
-            <div class="kicker">06 / MIT master’s thesis · 2012</div>
+            <div class="kicker">07 / MIT master’s thesis · 2012</div>
             <h2>Portable<br />retinal imaging</h2>
             <p>
               Our team built a camera into a pair of sunglasses. For my MIT thesis, I wrote software
@@ -325,6 +372,91 @@
               aria-label="Simulated frames to average"
             />
             <div class="ends"><span>Simulation</span><output for="frames">32 frames</output></div>
+          </div>
+        </section>
+        <section class="chapter" id="netra" aria-label="NETRA">
+          <div class="info">
+            <div class="kicker">08 / MIT Media Lab</div>
+            <h2>NETRA</h2>
+            <p>
+              I worked on NETRA, a way to measure refraction with a phone and a small optical
+              attachment. Try lining up the two colored bars in this simulation.
+            </p>
+            <a class="go" href="projects/netra/">Inside the viewfinder</a>
+          </div>
+          <div class="demo experiment lab">
+            <canvas
+              width="1100"
+              height="730"
+              role="img"
+              aria-label="Two colored bars inside a circular reticle. Adjust the offset until the bars overlap."
+            ></canvas>
+            <input
+              id="offset"
+              type="range"
+              min="-100"
+              max="100"
+              value="-52"
+              aria-label="Line alignment"
+            />
+            <div class="ends">
+              <button type="button" id="rotate-axis">Rotate axis</button
+              ><output for="offset">52 px apart</output>
+            </div>
+          </div>
+        </section>
+        <section class="chapter" id="catra" aria-label="CATRA">
+          <div class="info">
+            <div class="kicker">09 / MIT Media Lab</div>
+            <h2>CATRA</h2>
+            <p>
+              On CATRA, our team used light to map cataracts. Sweep a beam across a simulated lens.
+              The target stays put, even as its brightness changes.
+            </p>
+            <a class="go" href="projects/catra/">Trace the light</a>
+          </div>
+          <div class="demo experiment lab">
+            <canvas
+              width="1100"
+              height="730"
+              role="img"
+              aria-label="A beam passes through a lens to a fixed target. Moving across a cloudy patch scatters the light."
+            ></canvas>
+            <input
+              id="beam"
+              type="range"
+              min="0"
+              max="100"
+              value="32"
+              aria-label="Scan position across a synthetic lens"
+            />
+            <div class="ends">
+              <span>Simulated light</span><output for="beam">At target</output>
+            </div>
+          </div>
+        </section>
+        <section class="chapter" id="mole-detective" aria-label="Mole Detective">
+          <div class="info">
+            <div class="kicker">10 / Computer vision</div>
+            <h2>Mole Detective</h2>
+            <p>
+              I consulted on Mole Detective, an early mobile imaging app. Drag the blue outline over
+              the orange one to see how a camera shift can make the same shape look different.
+            </p>
+            <a class="go" href="projects/mole-detective/">Explore image alignment</a>
+          </div>
+          <div class="demo experiment lab">
+            <canvas
+              width="1100"
+              height="730"
+              role="img"
+              aria-label="Two synthetic ink contours. Drag the blue one onto the orange one or use the Align button."
+            ></canvas>
+            <div class="lab-controls">
+              <button type="button" id="align">Align</button
+              ><button type="button" id="shift">Shift camera</button>
+            </div>
+            <div class="ends"><span>Offset</span><output aria-live="polite"></output></div>
           </div>
         </section>
         <section id="about" class="chapter" aria-label="About Jason">

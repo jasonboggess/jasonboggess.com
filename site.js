@@ -17,8 +17,12 @@ const colors = [
   '#ffac58',
   '#57f4cd',
   '#c7a3ff',
+  '#5affd3',
   '#65ffda',
   '#ff926a',
+  '#85f5b5',
+  '#ffcd72',
+  '#ffa480',
   '#82cbff',
 ];
 const rail = $('.rail'),

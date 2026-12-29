@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wearables | Jason Boggess</title>
+    <link rel="canonical" href="https://jasonboggess.com/projects/wearables/" />
+    <meta
+      name="description"
+      content="Jason Boggess on Fitbit watch replies, voice streaming on Versa 2 and mobile connectivity at Google. Try a simulated watch-to-phone connection."
+    />
+    <meta property="og:site_name" content="Jason Boggess" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jasonboggess.com/projects/wearables/" />
+    <meta property="og:title" content="Wearables | A reply from your wrist | Jason Boggess" />
+    <meta
+      property="og:description"
+      content="Jason Boggess on Fitbit watch replies, voice streaming on Versa 2 and mobile connectivity at Google. Try a simulated watch-to-phone connection."
+    />
+    <meta property="og:image" content="https://jasonboggess.com/assets/solid.png" />
+    <meta property="og:image:alt" content="Jason Boggess’s metallic trefoil symbol" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Wearables",
+        "url": "https://jasonboggess.com/projects/wearables/",
+        "description": "Jason Boggess on Fitbit watch replies, voice streaming on Versa 2 and mobile connectivity at Google. Try a simulated watch-to-phone connection.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://jasonboggess.com/#jason",
+          "name": "Jason Boggess",
+          "url": "https://jasonboggess.com/",
+          "sameAs": [
+            "https://www.linkedin.com/in/jason-boggess/",
+            "https://github.com/jasonboggess"
+          ],
+          "jobTitle": "Staff Software Engineer",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Google"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Massachusetts Institute of Technology"
+          }
+        }
+      }
+    </script>
+    <link rel="icon" href="../../icon.svg" />
+    <link rel="stylesheet" href="../../style.css" />
+    <script defer src="../../motion.js"></script>
+    <script defer src="../../experiments.js"></script>
+    <script defer src="../../lab.js"></script>
+    <script defer src="../../demos.js"></script>
+    <noscript
+      ><style>
+        .demo {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body class="detail" style="--acid: #5affd3">
+    <header>
+      <a class="logo" href="../../" aria-label="Jason Boggess, home">
+        <svg viewBox="0 0 82 46" aria-hidden="true">
+          <path d="M8 4h33L31 34l-10 8H0l4-10h14l3-3 5-15H5z" />
+          <path
+            fill-rule="evenodd"
+            d="M46 4h27l7 7-3 9-6 4 3 4-2 8-8 6H33zm8 9-2 6h12l3-2 1-4zm-5 14-2 6h13l3-2 1-4z"
+          />
+        </svg>
+      </a>
+      <nav><a href="../../#wearables">Back to projects</a><a href="../../#about">About</a></nav>
+    </header>
+    <main>
+      <section class="feature" id="wearables">
+        <div>
+          <div class="kicker">Fitbit + Google</div>
+          <h1>Wearables</h1>
+          <p>
+            At Fitbit, I helped bring notification replies to watches and built the mobile software
+            that handled voice data from the Versa 2. At Google, I’ve worked on keeping Fitbit
+            devices connected to phones and improving how we test our Android and iOS apps.
+          </p>
+        </div>
+        <div class="demo experiment lab">
+          <canvas
+            width="1100"
+            height="730"
+            role="img"
+            aria-label="A watch and a phone exchanging a simulated message"
+          ></canvas>
+          <div class="lab-controls">
+            <button type="button" id="reply">Send reply</button
+            ><button type="button" id="connection">Disconnect</button>
+          </div>
+          <div class="ends">
+            <span>Simulation</span><output aria-live="polite">Connected</output>
+          </div>
+        </div>
+      </section>
+      <article>
+        <h2>What if you walk away from your phone?</h2>
+        <p>
+          Try disconnecting the phone before you tap Send reply. The watch holds the message until
+          you reconnect. Then the reply travels to the phone and an acknowledgment comes back. That
+          last trip matters. Without it, how would the watch know the phone received the message?
+          This is a simplified model I built for this page. Everything happens in your browser.
+        </p>
+        <div class="references">
+          <a href="https://www.linkedin.com/in/jason-boggess/">My work at Fitbit and Google</a>
+        </div>
+      </article>
+      <nav aria-label="More projects" class="next">
+        <a href="../../#wearables">Portfolio</a
+        ><a href="../minecraft-print/">Next · Minecraft.print()</a>
+      </nav>
+    </main>
+  </body>
+</html>

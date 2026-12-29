@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CATRA | Jason Boggess</title>
+    <link rel="canonical" href="https://jasonboggess.com/projects/catra/" />
+    <meta
+      name="description"
+      content="Explore CATRA, an MIT Media Lab project Jason Boggess worked on. Move a light beam across a simulated lens and see how scattering changes a fixed target."
+    />
+    <meta property="og:site_name" content="Jason Boggess" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jasonboggess.com/projects/catra/" />
+    <meta property="og:title" content="CATRA | A moving beam, a stationary dot | Jason Boggess" />
+    <meta
+      property="og:description"
+      content="Explore CATRA, an MIT Media Lab project Jason Boggess worked on. Move a light beam across a simulated lens and see how scattering changes a fixed target."
+    />
+    <meta property="og:image" content="https://jasonboggess.com/assets/solid.png" />
+    <meta property="og:image:alt" content="Jason Boggess’s metallic trefoil symbol" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "CATRA",
+        "url": "https://jasonboggess.com/projects/catra/",
+        "description": "Explore CATRA, an MIT Media Lab project Jason Boggess worked on. Move a light beam across a simulated lens and see how scattering changes a fixed target.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://jasonboggess.com/#jason",
+          "name": "Jason Boggess",
+          "url": "https://jasonboggess.com/",
+          "sameAs": [
+            "https://www.linkedin.com/in/jason-boggess/",
+            "https://github.com/jasonboggess"
+          ],
+          "jobTitle": "Staff Software Engineer",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Google"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Massachusetts Institute of Technology"
+          }
+        }
+      }
+    </script>
+    <link rel="icon" href="../../icon.svg" />
+    <link rel="stylesheet" href="../../style.css" />
+    <script defer src="../../motion.js"></script>
+    <script defer src="../../experiments.js"></script>
+    <script defer src="../../lab.js"></script>
+    <script defer src="../../demos.js"></script>
+    <noscript
+      ><style>
+        .demo {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body class="detail" style="--acid: #ffcd72">
+    <header>
+      <a class="logo" href="../../" aria-label="Jason Boggess, home">
+        <svg viewBox="0 0 82 46" aria-hidden="true">
+          <path d="M8 4h33L31 34l-10 8H0l4-10h14l3-3 5-15H5z" />
+          <path
+            fill-rule="evenodd"
+            d="M46 4h27l7 7-3 9-6 4 3 4-2 8-8 6H33zm8 9-2 6h12l3-2 1-4zm-5 14-2 6h13l3-2 1-4z"
+          />
+        </svg>
+      </a>
+      <nav><a href="../../#catra">Back to projects</a><a href="../../#about">About</a></nav>
+    </header>
+    <main>
+      <section class="feature" id="catra">
+        <div>
+          <div class="kicker">MIT Media Lab · Camera Culture</div>
+          <h1>CATRA</h1>
+          <p>
+            I worked on CATRA with the Camera Culture group at MIT. We wanted to map cloudy regions
+            in the lens of the eye. The trick was to move a narrow beam across the lens while
+            keeping its destination on the retina fixed.
+          </p>
+        </div>
+        <div class="demo experiment lab">
+          <canvas
+            width="1100"
+            height="730"
+            role="img"
+            aria-label="A beam passes through a lens to a fixed target. Moving across a cloudy patch scatters the light."
+          ></canvas>
+          <input
+            id="beam"
+            type="range"
+            min="0"
+            max="100"
+            value="32"
+            aria-label="Scan position across a synthetic lens"
+          />
+          <div class="ends"><span>Simulated light</span><output for="beam">At target</output></div>
+        </div>
+      </section>
+      <article>
+        <h2>Follow the light</h2>
+        <p>
+          Move the beam from top to bottom. Where it crosses a cloudy patch, light scatters and the
+          spot on the right grows dimmer. In the original research, people reported changes in the
+          spot they saw. The team could relate those changes to the path of the beam. This diagram
+          uses an invented lens and simulated brightness values. It can’t test for cataracts.
+        </p>
+        <div class="references">
+          <a href="https://news.mit.edu/2011/netra-cataracts-app-0701"
+            >Read about CATRA at MIT News</a
+          >
+        </div>
+      </article>
+      <nav aria-label="More projects" class="next">
+        <a href="../../#catra">Portfolio</a><a href="../mole-detective/">Next · Mole Detective</a>
+      </nav>
+    </main>
+  </body>
+</html>

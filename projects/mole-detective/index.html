@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mole Detective | Jason Boggess</title>
+    <link rel="canonical" href="https://jasonboggess.com/projects/mole-detective/" />
+    <meta
+      name="description"
+      content="Jason Boggess was a technical consultant on Mole Detective. Explore image registration by aligning two synthetic outlines from different camera positions."
+    />
+    <meta property="og:site_name" content="Jason Boggess" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jasonboggess.com/projects/mole-detective/" />
+    <meta
+      property="og:title"
+      content="Mole Detective | Did the shape move, or did the camera? | Jason Boggess"
+    />
+    <meta
+      property="og:description"
+      content="Jason Boggess was a technical consultant on Mole Detective. Explore image registration by aligning two synthetic outlines from different camera positions."
+    />
+    <meta property="og:image" content="https://jasonboggess.com/assets/solid.png" />
+    <meta property="og:image:alt" content="Jason Boggess’s metallic trefoil symbol" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Mole Detective",
+        "url": "https://jasonboggess.com/projects/mole-detective/",
+        "description": "Jason Boggess was a technical consultant on Mole Detective. Explore image registration by aligning two synthetic outlines from different camera positions.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://jasonboggess.com/#jason",
+          "name": "Jason Boggess",
+          "url": "https://jasonboggess.com/",
+          "sameAs": [
+            "https://www.linkedin.com/in/jason-boggess/",
+            "https://github.com/jasonboggess"
+          ],
+          "jobTitle": "Staff Software Engineer",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Google"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Massachusetts Institute of Technology"
+          }
+        }
+      }
+    </script>
+    <link rel="icon" href="../../icon.svg" />
+    <link rel="stylesheet" href="../../style.css" />
+    <script defer src="../../motion.js"></script>
+    <script defer src="../../experiments.js"></script>
+    <script defer src="../../lab.js"></script>
+    <script defer src="../../demos.js"></script>
+    <noscript
+      ><style>
+        .demo {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body class="detail" style="--acid: #ffa480">
+    <header>
+      <a class="logo" href="../../" aria-label="Jason Boggess, home">
+        <svg viewBox="0 0 82 46" aria-hidden="true">
+          <path d="M8 4h33L31 34l-10 8H0l4-10h14l3-3 5-15H5z" />
+          <path
+            fill-rule="evenodd"
+            d="M46 4h27l7 7-3 9-6 4 3 4-2 8-8 6H33zm8 9-2 6h12l3-2 1-4zm-5 14-2 6h13l3-2 1-4z"
+          />
+        </svg>
+      </a>
+      <nav>
+        <a href="../../#mole-detective">Back to projects</a><a href="../../#about">About</a>
+      </nav>
+    </header>
+    <main>
+      <section class="feature" id="mole-detective">
+        <div>
+          <div class="kicker">Computer vision · Mobile imaging</div>
+          <h1>Mole Detective</h1>
+          <p>
+            I was a technical consultant on Mole Detective, an early app for photographing and
+            tracking moles. Taking two photos is easy. Getting the subject in exactly the same place
+            in both frames is harder.
+          </p>
+        </div>
+        <div class="demo experiment lab">
+          <canvas
+            width="1100"
+            height="730"
+            role="img"
+            aria-label="Two synthetic ink contours. Drag the blue one onto the orange one or use the Align button."
+          ></canvas>
+          <div class="lab-controls">
+            <button type="button" id="align">Align</button
+            ><button type="button" id="shift">Shift camera</button>
+          </div>
+          <div class="ends"><span>Offset</span><output aria-live="polite"></output></div>
+        </div>
+      </section>
+      <article>
+        <h2>Two views of the same shape</h2>
+        <p>
+          I drew one ink spot twice and shifted the second copy. Drag the blue outline onto the
+          orange one, or choose Align to remove the offset. The edges match again. This step is
+          called image registration. Here it only takes a horizontal and vertical shift. Real
+          photographs can also differ in scale, rotation and lighting. This example uses synthetic
+          shapes, accepts no photos and makes no medical assessment.
+        </p>
+        <div class="references">
+          <a href="https://jasonboggess.com/archive/2012/#research"
+            >View the 2012 research archive</a
+          >
+        </div>
+      </article>
+      <nav aria-label="More projects" class="next">
+        <a href="../../#mole-detective">Portfolio</a
+        ><a href="../branches-and-beams/">Next · Branches &amp; Beams</a>
+      </nav>
+    </main>
+  </body>
+</html>

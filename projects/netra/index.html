@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NETRA | Jason Boggess</title>
+    <link rel="canonical" href="https://jasonboggess.com/projects/netra/" />
+    <meta
+      name="description"
+      content="Jason Boggess on the MIT Media Lab’s NETRA project. Align two colored bars to explore the interaction behind a phone-based optical instrument."
+    />
+    <meta property="og:site_name" content="Jason Boggess" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jasonboggess.com/projects/netra/" />
+    <meta property="og:title" content="NETRA | Two lines in a viewfinder | Jason Boggess" />
+    <meta
+      property="og:description"
+      content="Jason Boggess on the MIT Media Lab’s NETRA project. Align two colored bars to explore the interaction behind a phone-based optical instrument."
+    />
+    <meta property="og:image" content="https://jasonboggess.com/assets/solid.png" />
+    <meta property="og:image:alt" content="Jason Boggess’s metallic trefoil symbol" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "NETRA",
+        "url": "https://jasonboggess.com/projects/netra/",
+        "description": "Jason Boggess on the MIT Media Lab’s NETRA project. Align two colored bars to explore the interaction behind a phone-based optical instrument.",
+        "author": {
+          "@type": "Person",
+          "@id": "https://jasonboggess.com/#jason",
+          "name": "Jason Boggess",
+          "url": "https://jasonboggess.com/",
+          "sameAs": [
+            "https://www.linkedin.com/in/jason-boggess/",
+            "https://github.com/jasonboggess"
+          ],
+          "jobTitle": "Staff Software Engineer",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Google"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Massachusetts Institute of Technology"
+          }
+        }
+      }
+    </script>
+    <link rel="icon" href="../../icon.svg" />
+    <link rel="stylesheet" href="../../style.css" />
+    <script defer src="../../motion.js"></script>
+    <script defer src="../../experiments.js"></script>
+    <script defer src="../../lab.js"></script>
+    <script defer src="../../demos.js"></script>
+    <noscript
+      ><style>
+        .demo {
+          display: none;
+        }
+      </style></noscript
+    >
+  </head>
+  <body class="detail" style="--acid: #85f5b5">
+    <header>
+      <a class="logo" href="../../" aria-label="Jason Boggess, home">
+        <svg viewBox="0 0 82 46" aria-hidden="true">
+          <path d="M8 4h33L31 34l-10 8H0l4-10h14l3-3 5-15H5z" />
+          <path
+            fill-rule="evenodd"
+            d="M46 4h27l7 7-3 9-6 4 3 4-2 8-8 6H33zm8 9-2 6h12l3-2 1-4zm-5 14-2 6h13l3-2 1-4z"
+          />
+        </svg>
+      </a>
+      <nav><a href="../../#netra">Back to projects</a><a href="../../#about">About</a></nav>
+    </header>
+    <main>
+      <section class="feature" id="netra">
+        <div>
+          <div class="kicker">MIT Media Lab · Camera Culture</div>
+          <h1>NETRA</h1>
+          <p>
+            At the MIT Media Lab, I worked on NETRA. We paired a phone display with a small optical
+            attachment. Looking through it, a person could move two colored lines until they
+            appeared to overlap.
+          </p>
+        </div>
+        <div class="demo experiment lab">
+          <canvas
+            width="1100"
+            height="730"
+            role="img"
+            aria-label="Two colored bars inside a circular reticle. Adjust the offset until the bars overlap."
+          ></canvas>
+          <input
+            id="offset"
+            type="range"
+            min="-100"
+            max="100"
+            value="-52"
+            aria-label="Line alignment"
+          />
+          <div class="ends">
+            <button type="button" id="rotate-axis">Rotate axis</button
+            ><output for="offset">52 px apart</output>
+          </div>
+        </div>
+      </section>
+      <article>
+        <h2>Why rotate the lines?</h2>
+        <p>
+          The optics sent light from different parts of the screen through different parts of the
+          pupil. The distance between the lines on the screen when they appeared to coincide gave
+          the team information about refraction along one axis. Repeating the task at different
+          angles gave us a fuller picture. Here you can try the interaction on a flat screen. The
+          readout is just the gap in the drawing, so it can’t measure your vision.
+        </p>
+        <div class="references">
+          <a
+            href="https://news.mit.edu/2015/eyenetra-mobile-eye-test-prescription-virtual-reality-screens-1019"
+            >Read about NETRA at MIT News</a
+          >
+        </div>
+      </article>
+      <nav aria-label="More projects" class="next">
+        <a href="../../#netra">Portfolio</a><a href="../catra/">Next · CATRA</a>
+      </nav>
+    </main>
+  </body>
+</html>
