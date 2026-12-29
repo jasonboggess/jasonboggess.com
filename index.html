@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Jason Boggess, Staff Software Engineer at Google in Colorado. Explore generative art, home energy software, financial tools and wearable technology."
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:title" content="Jason Boggess — Software Engineer" />
+    <meta
+      property="og:description"
+      content="From a tiger drawn with one line to a solar-powered home. Explore four interactive software projects."
+    />
+    <meta name="theme-color" content="#030405" />
+    <title>Jason Boggess — Software Engineer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="geometry.js"></script>
+    <script defer src="render.js"></script>
+    <script defer src="motion.js"></script>
+    <script defer src="site.js"></script>
+    <noscript
+      ><style>
+        main {
+          height: auto;
+        }
+        .stage,
+        .chapter {
+          position: relative;
+          visibility: visible;
+          min-height: 100svh;
+          overflow: visible;
+        }
+        .chapter,
+        #home {
+          padding-block: 85px;
+        }
+        .actions,
+        .rail,
+        #ribbons,
+        footer,
+        .demo:not(.tiger),
+        .drawing span,
+        .drawing input,
+        .drawing img + img,
+        .ends {
+          display: none;
+        }
+        .scene {
+          background: url(assets/solid.png) center/contain no-repeat;
+        }
+        .chapter .info {
+          width: 100%;
+        }
+      </style></noscript
+    >
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="#home" aria-label="Jason Boggess, home">
+        <svg viewBox="0 0 82 46" aria-hidden="true">
+          <path d="M8 4h33L31 34l-10 8H0l4-10h14l3-3 5-15H5z" />
+          <path
+            fill-rule="evenodd"
+            d="M46 4h27l7 7-3 9-6 4 3 4-2 8-8 6H33zm8 9-2 6h12l3-2 1-4zm-5 14-2 6h13l3-2 1-4z"
+          />
+        </svg>
+      </a>
+      <nav>
+        <a href="#work">Projects</a><a href="#about">About</a>
+        <a href="https://www.linkedin.com/in/jason-boggess/" class="out"
+          >LinkedIn <svg viewBox="0 0 24 24"><path d="m5 19 14-14M5 5h14v14" /></svg
+        ></a>
+      </nav>
+    </header>
+    <main>
+      <div class="stage">
+        <section class="chapter" id="home" aria-label="Introduction">
+          <div id="intro">
+            <h1>Jason<br />Boggess<span>.</span></h1>
+            <p>
+              Staff Software Engineer at Google.<br /><span
+                >Wearables, graphics and home energy.</span
+              >
+            </p>
+            <a href="#work" class="go"
+              >Scroll to explore <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></svg
+            ></a>
+          </div>
+          <div class="scene">
+            <canvas
+              id="solid"
+              tabindex="0"
+              role="img"
+              aria-label="A single machined trefoil knot. Drag or use the arrow keys to rotate. Double-click to reset."
+            ></canvas>
+          </div>
+        </section>
+        <section class="chapter" id="work" aria-label="Branches &amp; Beams">
+          <div class="info">
+            <div class="kicker">01 / Generative art</div>
+            <h2>Branches<br />&amp; Beams</h2>
+            <p>
+              I drew this tiger with one continuous line. Drag the divider to see how the algorithm
+              connects the dots.
+            </p>
+            <a class="go" href="https://branchesandbeams.com/">Visit Branches &amp; Beams ↗</a>
+          </div>
+          <div class="demo tiger">
+            <div class="drawing">
+              <img src="assets/line.png" alt="A tiger drawn with a single continuous line" />
+              <img src="assets/dots.png" alt="The dots before joining them" />
+              <span aria-hidden="true"></span>
+              <input type="range" aria-label="Compare points and line drawing" value="38" />
+            </div>
+            <div class="ends"><span>Points</span><span>Line art</span></div>
+          </div>
+        </section>
+        <section class="chapter" id="energy" aria-label="Home Energy">
+          <div class="info">
+            <div class="kicker">02 / Home automation</div>
+            <h2>Home<br />Energy</h2>
+            <p>
+              My software decides how much power to keep in the home battery using weather, solar
+              output and demand. Slide through a simulated day.
+            </p>
+          </div>
+          <div class="demo energy">
+            <canvas width="1440" height="1000" id="solar" aria-hidden="true"></canvas>
+            <div class="readout"><time id="hour"></time><output for="sun"></output></div>
+            <input
+              id="sun"
+              aria-label="Hour of simulated day"
+              type="range"
+              min="6"
+              max="20"
+              step=".25"
+              value="15"
+            />
+            <div class="ends"><span>6 AM</span><span>Simulated output</span><span>8 PM</span></div>
+          </div>
+        </section>
+        <section class="chapter" id="calculator" aria-label="The Ultimate Calculator">
+          <div class="info">
+            <div class="kicker">03 / Financial tools</div>
+            <h2>The Ultimate<br />Calculator</h2>
+            <p>
+              I built six calculators for decisions like renting versus buying. Here’s a smaller
+              experiment. How much could you put away in a year?
+            </p>
+            <a class="go" href="https://theultimatecalculator.com/">Open the calculators ↗</a>
+          </div>
+          <div class="demo cash">
+            <div class="total">After 52 weeks<output for="saving"></output></div>
+            <div class="bars" aria-hidden="true"></div>
+            <input
+              id="saving"
+              aria-label="Dollars saved per week"
+              type="range"
+              min="5"
+              max="150"
+              step="5"
+              value="65"
+            />
+            <div class="ends"><span>$5</span><strong></strong><span>$150</span></div>
+          </div>
+        </section>
+        <section class="chapter" id="chat" aria-label="Let Me Ask Chat For You">
+          <div class="info">
+            <div class="kicker">04 / Web experiment</div>
+            <h2>Let Me Ask<br />Chat For You</h2>
+            <p>
+              For that friend who could’ve just asked AI. I built a tiny app that turns their
+              question into a shareable walkthrough.
+            </p>
+            <a class="go" href="https://lmvtfy.ai/">Make a link ↗</a>
+          </div>
+          <div class="demo chat">
+            <div class="bubble" aria-live="polite">
+              <span></span>
+              <p></p>
+            </div>
+            <button class="random">Another question <b>↻</b></button>
+          </div>
+        </section>
+        <section id="about" class="chapter" aria-label="About Jason">
+          <div class="story">
+            <div class="kicker">About</div>
+            <h2>Hi, I’m Jason<span>.</span></h2>
+            <p>
+              I live in Colorado. I’ve built wearable cameras, watch software and a system that
+              manages battery reserves at home.
+            </p>
+            <a class="go" href="archive/2012/index.html">2012 archive ↗</a>
+          </div>
+          <div class="roles">
+            <details name="roles" open>
+              <summary>Google</summary>
+              <small>Staff Software Engineer · 2021 – present</small>
+              <p>
+                I led improvements to how Fitbit devices stay connected to phones and set testing
+                standards for the Android and iOS apps.
+              </p>
+            </details>
+            <details name="roles">
+              <summary>Fitbit</summary>
+              <small>Lead Software Engineer · 2015 – 2021</small>
+              <p>
+                I worked on voice streaming for Versa 2. I also built an iPad checkout app in two
+                days so we could sell devices at marathons.
+              </p>
+            </details>
+            <details name="roles">
+              <summary>PayPal</summary>
+              <small>Software Engineer · 2012 – 2015</small>
+              <p>I led a five-person team building promotional tools for small businesses.</p>
+            </details>
+            <details name="roles">
+              <summary>MIT Media Lab</summary>
+              <small>Research Assistant · 2011 – 2012</small>
+              <p>
+                My team combined low-light images into a clearer view of the retina using a camera
+                built into glasses.
+              </p>
+            </details>
+          </div>
+        </section>
+        <canvas id="ribbons" aria-hidden="true"></canvas>
+      </div>
+    </main>
+    <nav class="rail" aria-label="Jump to a section"></nav>
+    <footer>
+      <a id="step" href="#work"><span>Next project</span><span aria-hidden="true">↓</span></a>
+      <span class="place"><i></i> Colorado <time></time></span>
+      <div class="actions">
+        <div class="hint">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 4C5 5 2 8 2 11c0 4 4 7 10 7s10-3 10-7c0-3-2-5-6-7M9 14l4 4-4 4" /></svg
+          >Drag to rotate
+        </div>
+        <button id="wire" aria-label="Wireframe" aria-pressed="false" title="Toggle wireframe">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2 2.8 7.1v9.8L12 22l9.2-5.1V7.1ZM12 12 2.8 7.1M12 12l9.2-4.9M12 12v10" />
+            <path stroke-dasharray="1.75 2.8" d="M12 2v10l-9.2 4.9M12 12l9.2 4.9" />
+          </svg>
+        </button>
+        <button id="pause" aria-label="Pause animation" title="Pause rotation">
+          <svg viewBox="0 0 24 24">
+            <path class="stop" d="M8 5v14M16 5v14" stroke-width="2.6" />
+            <path class="play" d="M7 5v14l12-7Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </body>
+</html>
