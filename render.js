@@ -31,7 +31,12 @@ function initSolid() {
  layout(location=0) in vec3 vertex;
  layout(location=1) in vec3 normal;
  layout(location=2) in vec2 attributes;
+ layout(location=3) in vec4 section;
+ layout(location=4) in vec3 origin;
  uniform vec3 rotation;
+ uniform float morph;
+ uniform int profileWidth;
+ uniform sampler2D route;
  out vec3 N,P,obj;
  out vec2 attr;
  mat2 turn(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
@@ -44,6 +49,21 @@ function initSolid() {
  void main(){
   P=model(vertex); N=model(normal);obj=vertex;
   attr=attributes;
+  if(morph > .0001){
+    // Each row of the real beveled mesh follows a point and tangent of the new contour.
+    vec4 track=texelFetch(route,ivec2(gl_VertexID/profileWidth,0),0);
+    vec3 side=vec3(track.zw,0.);
+    vec3 up=vec3(0.,0.,1.);
+    vec3 center=vec3(track.xy,0.);
+    float u=float(gl_VertexID/profileWidth)/float(textureSize(route,0).x);
+    float t=smoothstep(0.,1.,morph+.12*sin(6.283185*u)*sin(3.141593*morph));
+    float stretch=sin(t*3.141593);
+    vec3 dest=center+.038*(section.x*side+section.y*up);
+    P=mix(model(origin)+(P-model(origin))*exp(-7.*t),dest,t);
+    P.z+=stretch*sin(u*18.84956)*.84;
+    N=normalize(mix(N,section.z*side+section.w*up,t)+.0001);
+    attr.x=mix(attr.x,1.,t);
+  }
   float scale=1.-P.z*.035;
   gl_Position=vec4(P.xy*.234,-P.z*.144,scale);
  }`,
@@ -55,7 +75,9 @@ function initSolid() {
  in vec3 N,P,obj;
  in vec2 attr;
  uniform float phase;
- uniform float gridMix;
+
+ uniform float morph;
+ uniform vec3 accent;
  uniform int mode;
  uniform bool edgePass;
  out vec4 color;
@@ -76,7 +98,7 @@ function initSolid() {
    float nv=max(0.,dot(n,view)),f=pow(1.-nv,3.);
    float ao=attr.x;
    float theta=.47+.078*P.x-.083*P.y+.04*P.z+.12*r.x-.095*r.y+.12*sin(phase+.65*P.x);
-   vec3 pigment=spectrum(theta);
+   vec3 pigment=mix(spectrum(theta),accent,smoothstep(.15,1.,morph));
    if(mode==1||edgePass){
     color=vec4(edgePass?(.16+pigment*1.07)*(.74+nv*.24):vec3(.012,.021,.037)+pigment*.045,1.);
     return;
@@ -94,14 +116,15 @@ function initSolid() {
    metallic+=f*(.32+pigment*.42);
    metallic+=attr.y*(.09+pow(abs(r.y),6.)*.8+pow(abs(r.x),12.)*.7)*mix(pigment,vec3(1),.64);
    metallic*=.10+.90*ao;
+   metallic=mix(metallic,accent+.19,smoothstep(.69,1.,morph)*.8);
    metallic+=.018*(fract(sin(dot(gl_FragCoord.xy,vec2(9.123,89.32)))*3581.)-.5);
-   color=vec4(mix(metallic,pigment*.045,gridMix),1.);
+   color=vec4(metallic,1.);
  }`,
   );
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
-  const { data, triangles, lines } = trefoil();
+  const { data, triangles, lines, centers, profile, count, width } = trefoil();
   const buffer = (kind, arr) => {
     const b = gl.createBuffer();
     gl.bindBuffer(kind, b);
@@ -115,8 +138,23 @@ function initSolid() {
     gl.enableVertexAttribArray(i);
     gl.vertexAttribPointer(i, i === 2 ? 2 : 3, gl.FLOAT, false, 32, i * 12);
   }
+  buffer(gl.ARRAY_BUFFER, profile);
+  gl.enableVertexAttribArray(3);
+  gl.vertexAttribPointer(3, 4, gl.FLOAT, false, 0, 0);
+  buffer(gl.ARRAY_BUFFER, centers);
+  gl.enableVertexAttribArray(4);
+  gl.vertexAttribPointer(4, 3, gl.FLOAT, false, 0, 0);
+  gl.uniform1i(gl.getUniformLocation(program, 'profileWidth'), width);
+  const morph = gl.getUniformLocation(program, 'morph'),
+    accent = gl.getUniformLocation(program, 'accent');
+  const route = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, route);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, count, 1, 0, gl.RGBA, gl.FLOAT, null);
+  let lastTarget;
   gl.enable(gl.DEPTH_TEST);
-  const gridMix = gl.getUniformLocation(program, 'gridMix');
+
   const [rot, phase, view, pass] = ['rotation', 'phase', 'mode', 'edgePass'].map((k) =>
     gl.getUniformLocation(program, k),
   );
@@ -126,19 +164,24 @@ function initSolid() {
     gl.uniform3f(rot, x, y, z);
     gl.uniform1f(phase, t);
     gl.uniform1i(view, mode);
-    const blend = clamp((travel - 0.19) * 2.45, 0, 1);
-    gl.uniform1f(gridMix, blend);
+    if (target && lastTarget !== target) {
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, count, 1, gl.RGBA, gl.FLOAT, target.sample(count));
+      gl.uniform3fv(accent, target.rgb);
+      lastTarget = target;
+    }
+    gl.uniform1f(morph, travel);
+
     gl.uniform1i(pass, 0);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, body);
-    if (mode || blend) {
+    if (mode) {
       gl.enable(gl.POLYGON_OFFSET_FILL);
       gl.polygonOffset(2, 3);
     }
     gl.drawElements(gl.TRIANGLES, triangles.length, gl.UNSIGNED_INT, 0);
     gl.disable(gl.POLYGON_OFFSET_FILL);
-    if (mode || blend) {
+    if (mode) {
       gl.enable(gl.BLEND);
-      gl.blendColor(0, 0, 0, mode ? 1 : blend);
+      gl.blendColor(0, 0, 0, 1);
       gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA);
       gl.uniform1i(pass, 1);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, grid);
@@ -147,7 +190,9 @@ function initSolid() {
     }
   };
 }
-let travel = 0,
+let target = null,
+  spin = 0,
+  travel = 0,
   render;
 try {
   render = initSolid();
@@ -159,9 +204,9 @@ function paint() {
   if (!render) return;
   const t = clockTime + 1.72;
   render(
-    px + 0.29 * Math.cos(0.58 * t) + travel * 0.72,
-    py - 0.36 * Math.cos(0.68 * t) - travel * 0.82,
-    -0.19 + 0.17 * t + travel * 1.6,
+    px + 0.29 * Math.cos(0.58 * t) + spin * 0.14,
+    py - 0.36 * Math.cos(0.68 * t) - spin * 0.18,
+    -0.19 + 0.17 * t + spin * 0.62,
     t * 0.75,
   );
 }
@@ -235,13 +280,14 @@ solid.onkeydown = (e) => {
     paint();
   }
 };
+const homeScene = solid.parentElement;
 const sizeObserver = new ResizeObserver(() => {
-  if (!solid.clientWidth) return;
-  const pixels = Math.min(1900, Math.ceil(solid.clientWidth * Math.max(1.5, devicePixelRatio)));
+  if (!homeScene.clientWidth) return;
+  const pixels = Math.min(1900, Math.ceil(homeScene.clientWidth * Math.max(1.4, devicePixelRatio)));
   solid.width = solid.height = pixels;
   paint();
 });
-sizeObserver.observe(solid);
+sizeObserver.observe(homeScene);
 togglePause(paused);
 let drawingFrame = null;
 function setSolidVisible(visible) {

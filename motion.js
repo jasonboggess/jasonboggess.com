@@ -1,3 +1,11 @@
+const ridge = (u, z) =>
+  0.51 +
+  0.44 * z +
+  0.072 * Math.cos(13 * u + z * 7) +
+  0.043 * Math.sin(23 * u - 5 * z) +
+  0.018 * Math.cos(49 * u - 9 * z) +
+  0.01 * Math.sin(103 * u + 13 * z) -
+  0.1 * Math.cos(5 * u + 3 * z);
 // Draw a synthetic day. All values here are illustrative, independent of the house.
 const solar = document.querySelector('#solar');
 const sky = solar?.getContext('2d');
@@ -37,14 +45,6 @@ function drawSun(x) {
   }
   c.restore();
   // Sample a ridgeline in perspective, drawing from the back to the foreground.
-  const ridge = (u, z) =>
-    0.51 +
-    0.44 * z +
-    0.072 * Math.cos(13 * u + z * 7) +
-    0.043 * Math.sin(23 * u - 5 * z) +
-    0.018 * Math.cos(49 * u - 9 * z) +
-    0.01 * Math.sin(103 * u + 13 * z) -
-    0.1 * Math.cos(5 * u + 3 * z);
   for (let i = 0; i < 63; i++) {
     const z = (i / 62) ** 1.55;
     const g = c.createLinearGradient(0, 0, 1, 0);
@@ -87,47 +87,4 @@ function drawSun(x) {
   c.fillStyle = bottom;
   c.fillRect(0, 0, 1, 1);
   c.globalCompositeOperation = 'source-over';
-}
-
-// Rings expand past the camera on the same scroll timeline as the artwork.
-const tunnel = document.querySelector('#ribbons');
-const ink = tunnel?.getContext('2d');
-function flyThrough(fraction, index, colors) {
-  const fade = Math.sin(Math.PI * fraction) ** 2;
-  tunnel.style.opacity = fade;
-  if (fade < 0.001) return;
-  const w = tunnel.clientWidth,
-    h = tunnel.clientHeight,
-    ratio = Math.min(devicePixelRatio, 1.5);
-  if (tunnel.width !== Math.round(w * ratio) || tunnel.height !== Math.round(h * ratio)) {
-    tunnel.width = Math.round(w * ratio);
-    tunnel.height = Math.round(h * ratio);
-  }
-  ink.setTransform(ratio, 0, 0, ratio, 0, 0);
-  ink.clearRect(0, 0, w, h);
-  const size = Math.hypot(w, h) * 0.55;
-  ink.translate(w * (0.5 + 0.14 * Math.cos(4 * fraction + index)), h * 0.46);
-  const grad = ink.createLinearGradient(-0.45 * w, -0.2 * h, 0.45 * w, 0.25 * h);
-  grad.addColorStop(0, colors[index]);
-  grad.addColorStop(0.5, '#894bff');
-  grad.addColorStop(1, colors[index + 1]);
-  ink.strokeStyle = grad;
-  for (let i = 0; i < 84; i++) {
-    const z = i / 84,
-      r = size * Math.pow(0.022, 1 - z) * Math.pow(9, fraction - 0.42);
-    ink.globalAlpha = 0.66 * Math.sin(z * Math.PI) ** 1.5;
-    ink.lineWidth = 0.65 + (1.4 * r) / size;
-    ink.beginPath();
-    for (let j = 0; j <= 128; j++) {
-      const a = (j / 128) * Math.PI * 2,
-        offset = z * 6 + 2 * fraction + index;
-      const radius = r * (1 + 0.19 * Math.sin(3 * a + offset) + 0.08 * Math.sin(5 * a - offset));
-      ink.lineTo(
-        radius * Math.cos(a) + w * (0.53 - z) * 0.34,
-        radius * Math.sin(a) + h * 0.13 * Math.sin(offset),
-      );
-    }
-    ink.closePath();
-    ink.stroke();
-  }
 }

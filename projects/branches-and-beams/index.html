@@ -20,9 +20,21 @@
       property="og:description"
       content="How Jason Boggess turns a photograph into a single continuous line using dots and a route through them."
     />
-    <meta property="og:image" content="https://jasonboggess.com/assets/solid.png" />
-    <meta property="og:image:alt" content="Jason Boggess’s metallic trefoil symbol" />
-    <meta name="twitter:card" content="summary" />
+    <meta
+      property="og:image"
+      content="https://jasonboggess.com/assets/cards/branches-and-beams.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Branches &amp; Beams | A tiger in one stroke | Jason Boggess"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://jasonboggess.com/assets/cards/branches-and-beams.jpg"
+    />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -47,8 +59,18 @@
           "alumniOf": {
             "@type": "CollegeOrUniversity",
             "name": "Massachusetts Institute of Technology"
-          }
-        }
+          },
+          "knowsAbout": [
+            "Bluetooth",
+            "Embedded C",
+            "Android",
+            "iOS",
+            "Full-stack web development",
+            "Computational imaging",
+            "AI-assisted software development"
+          ]
+        },
+        "image": "https://jasonboggess.com/assets/cards/branches-and-beams.jpg"
       }
     </script>
     <link rel="icon" href="../../icon.svg" />
@@ -75,7 +97,10 @@
           />
         </svg>
       </a>
-      <nav><a href="../../#work">Back to projects</a><a href="../../#about">About</a></nav>
+      <nav>
+        <a href="../">Projects</a><a href="../../experience/">Experience</a
+        ><a href="https://www.linkedin.com/in/jason-boggess/">LinkedIn ↗</a>
+      </nav>
     </header>
     <main>
       <section class="feature" id="work">
@@ -90,8 +115,12 @@
         </div>
         <div class="demo tiger">
           <div class="drawing">
-            <img src="../../assets/line.png" alt="A tiger drawn with a single continuous line" />
-            <img src="../../assets/dots.png" alt="The dots before joining them" />
+            <img
+              src="../../assets/line.png"
+              decoding="async"
+              alt="A tiger drawn with a single continuous line"
+            />
+            <img src="../../assets/dots.png" decoding="async" alt="The dots before joining them" />
             <span aria-hidden="true"></span>
             <input type="range" aria-label="Compare points and line drawing" value="38" />
           </div>
@@ -110,6 +139,11 @@
           <a href="https://branchesandbeams.com/">Visit Branches &amp; Beams</a>
         </div>
       </article>
+      <aside class="byline">
+        <div><b>Jason Boggess</b> · Staff Software Engineer at Google</div>
+        <a href="../../experience/">Experience &amp; patents</a
+        ><a href="https://www.linkedin.com/in/jason-boggess/">Connect on LinkedIn ↗</a>
+      </aside>
       <nav aria-label="More projects" class="next">
         <a href="../../#work">Portfolio</a><a href="../../#about">About Jason</a>
       </nav>

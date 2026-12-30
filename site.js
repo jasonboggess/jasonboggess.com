@@ -39,10 +39,7 @@ function changeChapter(index) {
   });
   document.documentElement.style.setProperty('--acid', colors[index]);
   for (const a of document.querySelectorAll('header nav a')) {
-    if (
-      (a.hash === stops[1].hash && index > 0 && index < last) ||
-      (a.hash === '#about' && index === last)
-    )
+    if ((a.id === 'browse' && index > 0 && index < last) || (a.hash === '#about' && index === last))
       a.setAttribute('aria-current', 'location');
     else a.removeAttribute('aria-current');
   }
@@ -56,7 +53,7 @@ function changeChapter(index) {
 }
 function position(el, opacity, transform) {
   el.style.opacity = opacity;
-  el.style.transform = reduced || flow ? 'none' : transform;
+  el.style.transform = reduced || flow || !render ? 'none' : transform;
 }
 function update() {
   pending = false;
@@ -69,56 +66,26 @@ function update() {
   }
   const index = Math.round(progress);
   changeChapter(index);
-  const phase = progress % 1;
-  const flight = smooth(0.13, 0.85, phase);
-  if (!reduced && !flow) flyThrough(flight, Math.floor(progress), colors);
-  setSolidVisible(flow || progress < 0.72);
-  const zoom = reduced || flow ? 0 : smooth(0.01, 0.64, progress);
-  if (travel !== zoom) {
-    travel = zoom;
-    paint();
-  }
+  if (!flow && progress > last - 2.8) loadTiger();
+  journey.draw(progress);
   chapters.forEach((chapter, i) => {
     const delta = progress - i,
       dist = Math.abs(delta);
-    const visible = flow || (reduced ? i === index : dist < 0.72);
+    const still = reduced || !render;
+    const visible = flow || (still ? i === index : dist < 0.72);
     chapter.style.visibility = visible ? 'visible' : 'hidden';
     chapter.inert = !flow && i !== index;
     if (!visible) return;
     const text = chapter.firstElementChild,
       art = chapter.lastElementChild;
-    const fade = flow || reduced ? 1 : 1 - smooth(0.22, 0.42, dist);
-    art.style.setProperty('--controls', flow || reduced ? 1 : 1 - smooth(0.19, 0.34, dist));
-    const move = smooth(0.18, 0.54, dist) * Math.sign(delta);
-    position(text, fade, 'translateY(' + -move * 10 + 'svh) scale(' + (1 + move * 0.11) + ')');
-    const outgoing = delta > 0;
-    const k = outgoing ? smooth(0.09, 0.71, dist) : smooth(0.12, 0.84, dist);
-    const alpha =
-      flow || reduced
-        ? 1
-        : outgoing
-          ? 1 - smooth(0.29, i === 0 ? 0.56 : 0.54, dist)
-          : 1 - smooth(0.28, 0.57, dist);
-    const scale = outgoing
-      ? 1 + (i === 0 ? 4.8 : chapter.id === 'chat' ? 0.8 : 2.55) * k * k
-      : 1 - 0.94 * k;
-    const wide = desktop.matches;
-    const base = i === 0 && wide ? 'translate(-50%,-50%) ' : '';
-    const tx = wide ? -k * 23 : 0,
-      ty = wide ? 0 : k * 19;
-    const transform =
-      'translate(' +
-      tx +
-      'vw,' +
-      ty +
-      'svh) scale(' +
-      scale +
-      ') rotate(' +
-      (i === 0 ? 0 : move * 9) +
-      'deg)';
-    position(art, alpha, base + transform);
-    if (i === 0 && (reduced || flow)) art.style.transform = wide ? 'translate(-50%,-50%)' : 'none';
-    const arrival = flow || reduced ? 1 : smooth(-0.6, -0.14, delta);
+    const fade = flow || still ? 1 : 1 - smooth(0.13, 0.39, dist);
+    art.style.setProperty('--controls', flow || still ? 1 : 1 - smooth(0.06, 0.23, dist));
+    const move = smooth(0.12, 0.47, dist) * Math.sign(delta);
+    position(text, fade, 'translateY(' + -move * 9 + 'svh)');
+    const alpha = flow || still ? 1 : 1 - smooth(0.11, 0.265, dist);
+    art.style.opacity = alpha;
+    if (i === 0) art.style.transform = desktop.matches ? 'translate(-50%,-50%)' : 'none';
+    const arrival = flow || still ? 1 : smooth(-0.32, -0.06, delta);
     experiments.get(chapter.id)?.(arrival);
     if (chapter.id === 'work') drawTiger(100 + (+compare.value - 100) * arrival);
     if (chapter.id === 'energy') {
@@ -131,12 +98,34 @@ function update() {
     if (chapter.id === 'calculator') updateSavings(+saving.value, arrival);
   });
 }
+function loadTiger() {
+  for (const img of document.querySelectorAll('.drawing img[data-src]')) {
+    img.src = img.dataset.src;
+    img.removeAttribute('data-src');
+  }
+}
+// In the short-screen layout sections scroll in normal document flow.
+if ('IntersectionObserver' in window) {
+  const preload = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting) && flow) {
+        loadTiger();
+        preload.disconnect();
+      }
+    },
+    { rootMargin: '100% 0px' },
+  );
+  preload.observe($('.drawing'));
+} else loadTiger();
+saving.addEventListener('input', journey.invalidate);
 function measure() {
   flow = getComputedStyle($('.stage')).position !== 'fixed';
+  journey.layout();
   unit = (document.documentElement.scrollHeight - innerHeight) / last;
   update();
 }
 function go(index, instant = false) {
+  if (index >= last - 2) loadTiger();
   const top = flow ? scrollY + chapters[index].getBoundingClientRect().top : index * unit;
   window.scrollTo({ top, behavior: reduced || instant ? 'instant' : 'smooth' });
 }
@@ -178,5 +167,7 @@ window.addEventListener(
   { passive: true },
 );
 window.addEventListener('resize', measure);
+document.fonts.ready.then(measure);
+document.querySelector('.random').addEventListener('click', measure);
 measure();
 restore();

@@ -16,6 +16,7 @@
     <script defer src="experiments.js"></script>
     <script defer src="lab.js"></script>
     <script defer src="demos.js"></script>
+    <script defer src="journey.js"></script>
     <script defer src="site.js"></script>
     <noscript
       ><style>
@@ -37,7 +38,7 @@
         .rail,
         #ribbons,
         footer,
-        .demo:not(.tiger),
+        .demo,
         .drawing span,
         .drawing input,
         .drawing img + img,
@@ -57,7 +58,7 @@
     <link rel="canonical" href="https://jasonboggess.com/" />
     <meta
       name="description"
-      content="Jason Boggess, Staff Software Engineer at Google. Explore software for generative art, home energy, 3D printing, wearable devices and retinal imaging."
+      content="Jason Boggess, Staff Software Engineer at Google. Bluetooth leadership, firmware, iOS, Android and web development. Try ten projects and explore patents."
     />
     <meta property="og:site_name" content="Jason Boggess" />
     <meta property="og:type" content="website" />
@@ -65,11 +66,14 @@
     <meta property="og:title" content="Jason Boggess — Software Engineer" />
     <meta
       property="og:description"
-      content="Jason Boggess, Staff Software Engineer at Google. Explore software for generative art, home energy, 3D printing, wearable devices and retinal imaging."
+      content="Jason Boggess, Staff Software Engineer at Google. Bluetooth leadership, firmware, iOS, Android and web development. Try ten projects and explore patents."
     />
-    <meta property="og:image" content="https://jasonboggess.com/assets/solid.png" />
-    <meta property="og:image:alt" content="Jason Boggess’s metallic trefoil symbol" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://jasonboggess.com/assets/cards/home.jpg" />
+    <meta property="og:image:alt" content="Jason Boggess — Software Engineer" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://jasonboggess.com/assets/cards/home.jpg" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -92,7 +96,16 @@
           "alumniOf": {
             "@type": "CollegeOrUniversity",
             "name": "Massachusetts Institute of Technology"
-          }
+          },
+          "knowsAbout": [
+            "Bluetooth",
+            "Embedded C",
+            "Android",
+            "iOS",
+            "Full-stack web development",
+            "Computational imaging",
+            "AI-assisted software development"
+          ]
         },
         "hasPart": [
           {
@@ -144,8 +157,19 @@
             "@type": "WebPage",
             "name": "Branches & Beams",
             "url": "https://jasonboggess.com/projects/branches-and-beams/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Engineering experience and patents",
+            "url": "https://jasonboggess.com/experience/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Project index",
+            "url": "https://jasonboggess.com/projects/"
           }
-        ]
+        ],
+        "image": "https://jasonboggess.com/assets/cards/home.jpg"
       }
     </script>
     <!-- search:end -->
@@ -162,7 +186,8 @@
         </svg>
       </a>
       <nav>
-        <a href="#energy">Projects</a><a href="#about">About</a>
+        <a href="projects/" id="browse">Projects</a><a href="experience/">Experience</a
+        ><a href="#about">About</a>
         <a href="https://www.linkedin.com/in/jason-boggess/" class="out"
           >LinkedIn <svg viewBox="0 0 24 24"><path d="m5 19 14-14M5 5h14v14" /></svg
         ></a>
@@ -175,12 +200,15 @@
             <h1>Jason<br />Boggess<span>.</span></h1>
             <p>
               Staff Software Engineer at Google.<br /><span
-                >Wearables, graphics and home energy.</span
+                >Bluetooth, iOS, Android and embedded C.</span
               >
             </p>
-            <a href="#energy" class="go"
-              >Scroll to explore <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></svg
-            ></a>
+            <div class="project-actions">
+              <a href="#energy" class="go"
+                >Scroll to explore <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></svg
+              ></a>
+              <a class="notes" href="experience/">My experience</a>
+            </div>
           </div>
           <div class="scene">
             <canvas
@@ -280,8 +308,8 @@
             <div class="kicker">04 / Fitbit + Google</div>
             <h2>Wearables</h2>
             <p>
-              I helped bring notification replies to Fitbit watches. Try disconnecting the phone,
-              sending a reply from the watch and bringing the phone back online.
+              I helped bring replies to Fitbit watches. Disconnect the phone, send a reply from the
+              watch, then reconnect to see it arrive.
             </p>
             <a class="go" href="projects/wearables/">Behind the connection</a>
           </div>
@@ -476,8 +504,12 @@
           </div>
           <div class="demo tiger">
             <div class="drawing">
-              <img src="assets/line.png" alt="A tiger drawn with a single continuous line" />
-              <img src="assets/dots.png" alt="The dots before joining them" />
+              <img
+                data-src="assets/line.png"
+                decoding="async"
+                alt="A tiger drawn with a single continuous line"
+              />
+              <img data-src="assets/dots.png" decoding="async" alt="The dots before joining them" />
               <span aria-hidden="true"></span>
               <input type="range" aria-label="Compare points and line drawing" value="38" />
             </div>
@@ -486,21 +518,25 @@
         </section>
         <section id="about" class="chapter" aria-label="About Jason">
           <div class="story">
-            <div class="kicker">About</div>
+            <div class="kicker">About <span class="signature" aria-hidden="true"></span></div>
             <h2>Hi, I’m Jason<span>.</span></h2>
             <p>
-              I live in Colorado. I’ve built wearable cameras, watch software and a system that
-              manages battery reserves at home.
+              I lead Bluetooth development across firmware, iOS and Android. If you’re building a
+              connected product, I’d love to hear what you’re working on.
             </p>
-            <a class="go" href="archive/2012/index.html">2012 archive ↗</a>
+            <div class="project-actions">
+              <a class="go" href="https://www.linkedin.com/in/jason-boggess/">LinkedIn ↗</a
+              ><a class="notes" href="experience/">Experience</a>
+            </div>
+            <a class="archive-link" href="archive/2012/index.html">2012 archive ↗</a>
           </div>
           <div class="roles">
             <details name="roles" open>
               <summary>Google</summary>
               <small>Staff Software Engineer · 2021 – present</small>
               <p>
-                I led improvements to how Fitbit devices stay connected to phones and set testing
-                standards for the Android and iOS apps.
+                I lead Bluetooth work across U.S. teams and help engineers adopt AI in their
+                day-to-day work.
               </p>
             </details>
             <details name="roles">
@@ -526,7 +562,6 @@
             </details>
           </div>
         </section>
-        <canvas id="ribbons" aria-hidden="true"></canvas>
       </div>
     </main>
     <nav class="rail" aria-label="Jump to a section"></nav>

@@ -82,7 +82,9 @@ function trefoil() {
       profile.push([c * u - d * half, d * u + c * half, -d, c, 0]);
     }
   }
-  const data = [],
+  const centers = [],
+    profileData = [],
+    data = [],
     tris = [],
     edges = [];
   const count = path.length,
@@ -113,6 +115,8 @@ function trefoil() {
         const side = X * normal[0] + Y * normal[1] + Z * normal[2];
         if (side > 0) ao = Math.max(ao, side / (0.28 + sq) ** 1.5);
       }
+      centers.push(...center);
+      profileData.push(u, v, x, y);
       data.push(...p, ...normal, Math.exp(-ao * 1.64), edge);
       const start = i * width,
         end = ((i + 1) % count) * width,
@@ -123,6 +127,10 @@ function trefoil() {
     }
   }
   return {
+    centers: new Float32Array(centers),
+    profile: new Float32Array(profileData),
+    count,
+    width,
     data: new Float32Array(data),
     triangles: new Uint32Array(tris),
     lines: new Uint32Array(edges),
