@@ -11,20 +11,7 @@ setInterval(setClock, 15000);
 
 // One native scroll distance drives the camera, copy, controls and navigation.
 const chapters = Array.from(document.querySelectorAll('.chapter'));
-const colors = [
-  '#82cbff',
-  '#7adfff',
-  '#ffac58',
-  '#57f4cd',
-  '#c7a3ff',
-  '#5affd3',
-  '#65ffda',
-  '#ff926a',
-  '#85f5b5',
-  '#ffcd72',
-  '#ffa480',
-  '#82cbff',
-];
+const colors = chapters.map((chapter) => chapter.dataset.accent || '#82cbff');
 const rail = $('.rail'),
   step = $('#step'),
   footer = $('footer');
@@ -53,7 +40,7 @@ function changeChapter(index) {
   document.documentElement.style.setProperty('--acid', colors[index]);
   for (const a of document.querySelectorAll('header nav a')) {
     if (
-      (a.hash === '#work' && index > 0 && index < last) ||
+      (a.hash === stops[1].hash && index > 0 && index < last) ||
       (a.hash === '#about' && index === last)
     )
       a.setAttribute('aria-current', 'location');
@@ -112,7 +99,9 @@ function update() {
         : outgoing
           ? 1 - smooth(0.29, i === 0 ? 0.56 : 0.54, dist)
           : 1 - smooth(0.28, 0.57, dist);
-    const scale = outgoing ? 1 + (i === 0 ? 4.8 : i === 4 ? 0.8 : 2.55) * k * k : 1 - 0.94 * k;
+    const scale = outgoing
+      ? 1 + (i === 0 ? 4.8 : chapter.id === 'chat' ? 0.8 : 2.55) * k * k
+      : 1 - 0.94 * k;
     const wide = desktop.matches;
     const base = i === 0 && wide ? 'translate(-50%,-50%) ' : '';
     const tx = wide ? -k * 23 : 0,
@@ -131,15 +120,15 @@ function update() {
     if (i === 0 && (reduced || flow)) art.style.transform = wide ? 'translate(-50%,-50%)' : 'none';
     const arrival = flow || reduced ? 1 : smooth(-0.6, -0.14, delta);
     experiments.get(chapter.id)?.(arrival);
-    if (i === 1) drawTiger(100 + (+compare.value - 100) * arrival);
-    if (i === 2) {
+    if (chapter.id === 'work') drawTiger(100 + (+compare.value - 100) * arrival);
+    if (chapter.id === 'energy') {
       const t = Math.round((6 + (+sun.value - 6) * arrival) * 4) / 4;
       if (t !== Number(sun.dataset.hour)) {
         updateDay(t);
         sun.dataset.hour = t;
       }
     }
-    if (i === 3) updateSavings(+saving.value, arrival);
+    if (chapter.id === 'calculator') updateSavings(+saving.value, arrival);
   });
 }
 function measure() {

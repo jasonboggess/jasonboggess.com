@@ -97,18 +97,8 @@
         "hasPart": [
           {
             "@type": "WebPage",
-            "name": "Branches & Beams",
-            "url": "https://jasonboggess.com/projects/branches-and-beams/"
-          },
-          {
-            "@type": "WebPage",
             "name": "Home Energy",
             "url": "https://jasonboggess.com/projects/home-energy/"
-          },
-          {
-            "@type": "WebPage",
-            "name": "The Ultimate Calculator",
-            "url": "https://jasonboggess.com/projects/ultimate-calculator/"
           },
           {
             "@type": "WebPage",
@@ -117,13 +107,13 @@
           },
           {
             "@type": "WebPage",
-            "name": "Wearables",
-            "url": "https://jasonboggess.com/projects/wearables/"
+            "name": "The Ultimate Calculator",
+            "url": "https://jasonboggess.com/projects/ultimate-calculator/"
           },
           {
             "@type": "WebPage",
-            "name": "Minecraft.print()",
-            "url": "https://jasonboggess.com/projects/minecraft-print/"
+            "name": "Wearables",
+            "url": "https://jasonboggess.com/projects/wearables/"
           },
           {
             "@type": "WebPage",
@@ -132,8 +122,13 @@
           },
           {
             "@type": "WebPage",
-            "name": "NETRA",
-            "url": "https://jasonboggess.com/projects/netra/"
+            "name": "Mole Detective",
+            "url": "https://jasonboggess.com/projects/mole-detective/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Minecraft.print()",
+            "url": "https://jasonboggess.com/projects/minecraft-print/"
           },
           {
             "@type": "WebPage",
@@ -142,8 +137,13 @@
           },
           {
             "@type": "WebPage",
-            "name": "Mole Detective",
-            "url": "https://jasonboggess.com/projects/mole-detective/"
+            "name": "NETRA",
+            "url": "https://jasonboggess.com/projects/netra/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Branches & Beams",
+            "url": "https://jasonboggess.com/projects/branches-and-beams/"
           }
         ]
       }
@@ -162,7 +162,7 @@
         </svg>
       </a>
       <nav>
-        <a href="#work">Projects</a><a href="#about">About</a>
+        <a href="#energy">Projects</a><a href="#about">About</a>
         <a href="https://www.linkedin.com/in/jason-boggess/" class="out"
           >LinkedIn <svg viewBox="0 0 24 24"><path d="m5 19 14-14M5 5h14v14" /></svg
         ></a>
@@ -178,7 +178,7 @@
                 >Wearables, graphics and home energy.</span
               >
             </p>
-            <a href="#work" class="go"
+            <a href="#energy" class="go"
               >Scroll to explore <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></svg
             ></a>
           </div>
@@ -191,32 +191,9 @@
             ></canvas>
           </div>
         </section>
-        <section class="chapter" id="work" aria-label="Branches &amp; Beams">
+        <section data-accent="#ffac58" class="chapter" id="energy" aria-label="Home Energy">
           <div class="info">
-            <div class="kicker">01 / Generative art</div>
-            <h2>Branches<br />&amp; Beams</h2>
-            <p>
-              I drew this tiger with one continuous line. Drag the divider to see how the algorithm
-              connects the dots.
-            </p>
-            <div class="project-actions">
-              <a class="go" href="https://branchesandbeams.com/">Visit Branches &amp; Beams ↗</a
-              ><a class="notes" href="projects/branches-and-beams/">Details</a>
-            </div>
-          </div>
-          <div class="demo tiger">
-            <div class="drawing">
-              <img src="assets/line.png" alt="A tiger drawn with a single continuous line" />
-              <img src="assets/dots.png" alt="The dots before joining them" />
-              <span aria-hidden="true"></span>
-              <input type="range" aria-label="Compare points and line drawing" value="38" />
-            </div>
-            <div class="ends"><span>Points</span><span>Line art</span></div>
-          </div>
-        </section>
-        <section class="chapter" id="energy" aria-label="Home Energy">
-          <div class="info">
-            <div class="kicker">02 / Home automation</div>
+            <div class="kicker">01 / Home automation</div>
             <h2>Home<br />Energy</h2>
             <p>
               My software decides how much power to keep in the home battery using weather, solar
@@ -239,7 +216,38 @@
             <div class="ends"><span>6 AM</span><span>Simulated output</span><span>8 PM</span></div>
           </div>
         </section>
-        <section class="chapter" id="calculator" aria-label="The Ultimate Calculator">
+        <section
+          data-accent="#c7a3ff"
+          class="chapter"
+          id="chat"
+          aria-label="Let Me Ask Chat For You"
+        >
+          <div class="info">
+            <div class="kicker">02 / Web experiment</div>
+            <h2>Let Me Ask<br />Chat For You</h2>
+            <p>
+              For that friend who could’ve just asked AI. I built a tiny app that turns their
+              question into a shareable walkthrough.
+            </p>
+            <div class="project-actions">
+              <a class="go" href="https://lmvtfy.ai/">Make a link ↗</a
+              ><a class="notes" href="projects/let-me-ask-chat/">Details</a>
+            </div>
+          </div>
+          <div class="demo chat">
+            <div class="bubble" aria-live="polite">
+              <span></span>
+              <p></p>
+            </div>
+            <button class="random">Another question <b>↻</b></button>
+          </div>
+        </section>
+        <section
+          data-accent="#57f4cd"
+          class="chapter"
+          id="calculator"
+          aria-label="The Ultimate Calculator"
+        >
           <div class="info">
             <div class="kicker">03 / Financial tools</div>
             <h2>The Ultimate<br />Calculator</h2>
@@ -267,30 +275,9 @@
             <div class="ends"><span>$5</span><strong></strong><span>$150</span></div>
           </div>
         </section>
-        <section class="chapter" id="chat" aria-label="Let Me Ask Chat For You">
+        <section data-accent="#5affd3" class="chapter" id="wearables" aria-label="Wearables">
           <div class="info">
-            <div class="kicker">04 / Web experiment</div>
-            <h2>Let Me Ask<br />Chat For You</h2>
-            <p>
-              For that friend who could’ve just asked AI. I built a tiny app that turns their
-              question into a shareable walkthrough.
-            </p>
-            <div class="project-actions">
-              <a class="go" href="https://lmvtfy.ai/">Make a link ↗</a
-              ><a class="notes" href="projects/let-me-ask-chat/">Details</a>
-            </div>
-          </div>
-          <div class="demo chat">
-            <div class="bubble" aria-live="polite">
-              <span></span>
-              <p></p>
-            </div>
-            <button class="random">Another question <b>↻</b></button>
-          </div>
-        </section>
-        <section class="chapter" id="wearables" aria-label="Wearables">
-          <div class="info">
-            <div class="kicker">05 / Fitbit + Google</div>
+            <div class="kicker">04 / Fitbit + Google</div>
             <h2>Wearables</h2>
             <p>
               I helped bring notification replies to Fitbit watches. Try disconnecting the phone,
@@ -314,9 +301,77 @@
             </div>
           </div>
         </section>
-        <section class="chapter" id="minecraft" aria-label="Minecraft.print()">
+        <section
+          data-accent="#ff926a"
+          class="chapter"
+          id="thesis"
+          aria-label="Portable retinal imaging"
+        >
           <div class="info">
-            <div class="kicker">06 / 3D printing · 2011</div>
+            <div class="kicker">05 / MIT master’s thesis · 2012</div>
+            <h2>Portable<br />retinal imaging</h2>
+            <p>
+              Our team built a camera into a pair of sunglasses. For my MIT thesis, I wrote software
+              to align low-light frames and combine them into a clearer view of the retina.
+            </p>
+            <a class="go" href="projects/retinal-imaging/">Explore the research</a>
+          </div>
+          <div class="demo experiment">
+            <canvas
+              id="fundus"
+              width="1100"
+              height="800"
+              role="img"
+              aria-label="Simulated retinal blood vessels become clearer as more frames are averaged"
+            ></canvas>
+            <input
+              type="range"
+              id="frames"
+              min="1"
+              max="64"
+              value="32"
+              aria-label="Simulated frames to average"
+            />
+            <div class="ends"><span>Simulation</span><output for="frames">32 frames</output></div>
+          </div>
+        </section>
+        <section
+          data-accent="#ffa480"
+          class="chapter"
+          id="mole-detective"
+          aria-label="Mole Detective"
+        >
+          <div class="info">
+            <div class="kicker">06 / Computer vision</div>
+            <h2>Mole Detective</h2>
+            <p>
+              I consulted on Mole Detective, an early mobile imaging app. Drag the blue outline over
+              the orange one to see how a camera shift can make the same shape look different.
+            </p>
+            <a class="go" href="projects/mole-detective/">Explore image alignment</a>
+          </div>
+          <div class="demo experiment lab">
+            <canvas
+              width="1100"
+              height="730"
+              role="img"
+              aria-label="Two synthetic ink contours. Drag the blue one onto the orange one or use the Align button."
+            ></canvas>
+            <div class="lab-controls">
+              <button type="button" id="align">Align</button
+              ><button type="button" id="shift">Shift camera</button>
+            </div>
+            <div class="ends"><span>Offset</span><output aria-live="polite"></output></div>
+          </div>
+        </section>
+        <section
+          data-accent="#65ffda"
+          class="chapter"
+          id="minecraft"
+          aria-label="Minecraft.print()"
+        >
+          <div class="info">
+            <div class="kicker">07 / 3D printing · 2011</div>
             <h2>Minecraft.<br />print()</h2>
             <p>
               At MIT, Cody Sumter and I built a Python tool that turns a piece of a Minecraft world
@@ -345,38 +400,39 @@
             </div>
           </div>
         </section>
-        <section class="chapter" id="thesis" aria-label="Portable retinal imaging">
-          <div class="info">
-            <div class="kicker">07 / MIT master’s thesis · 2012</div>
-            <h2>Portable<br />retinal imaging</h2>
-            <p>
-              Our team built a camera into a pair of sunglasses. For my MIT thesis, I wrote software
-              to align low-light frames and combine them into a clearer view of the retina.
-            </p>
-            <a class="go" href="projects/retinal-imaging/">Explore the research</a>
-          </div>
-          <div class="demo experiment">
-            <canvas
-              id="fundus"
-              width="1100"
-              height="800"
-              role="img"
-              aria-label="Simulated retinal blood vessels become clearer as more frames are averaged"
-            ></canvas>
-            <input
-              type="range"
-              id="frames"
-              min="1"
-              max="64"
-              value="32"
-              aria-label="Simulated frames to average"
-            />
-            <div class="ends"><span>Simulation</span><output for="frames">32 frames</output></div>
-          </div>
-        </section>
-        <section class="chapter" id="netra" aria-label="NETRA">
+        <section data-accent="#ffcd72" class="chapter" id="catra" aria-label="CATRA">
           <div class="info">
             <div class="kicker">08 / MIT Media Lab</div>
+            <h2>CATRA</h2>
+            <p>
+              On CATRA, our team used light to map cataracts. Sweep a beam across a simulated lens.
+              The target stays put, even as its brightness changes.
+            </p>
+            <a class="go" href="projects/catra/">Trace the light</a>
+          </div>
+          <div class="demo experiment lab">
+            <canvas
+              width="1100"
+              height="730"
+              role="img"
+              aria-label="A beam passes through a lens to a fixed target. Moving across a cloudy patch scatters the light."
+            ></canvas>
+            <input
+              id="beam"
+              type="range"
+              min="0"
+              max="100"
+              value="32"
+              aria-label="Scan position across a synthetic lens"
+            />
+            <div class="ends">
+              <span>Simulated light</span><output for="beam">At target</output>
+            </div>
+          </div>
+        </section>
+        <section data-accent="#85f5b5" class="chapter" id="netra" aria-label="NETRA">
+          <div class="info">
+            <div class="kicker">09 / MIT Media Lab</div>
             <h2>NETRA</h2>
             <p>
               I worked on NETRA, a way to measure refraction with a phone and a small optical
@@ -405,58 +461,27 @@
             </div>
           </div>
         </section>
-        <section class="chapter" id="catra" aria-label="CATRA">
+        <section data-accent="#7adfff" class="chapter" id="work" aria-label="Branches &amp; Beams">
           <div class="info">
-            <div class="kicker">09 / MIT Media Lab</div>
-            <h2>CATRA</h2>
+            <div class="kicker">10 / Generative art</div>
+            <h2>Branches<br />&amp; Beams</h2>
             <p>
-              On CATRA, our team used light to map cataracts. Sweep a beam across a simulated lens.
-              The target stays put, even as its brightness changes.
+              I drew this tiger with one continuous line. Drag the divider to see how the algorithm
+              connects the dots.
             </p>
-            <a class="go" href="projects/catra/">Trace the light</a>
-          </div>
-          <div class="demo experiment lab">
-            <canvas
-              width="1100"
-              height="730"
-              role="img"
-              aria-label="A beam passes through a lens to a fixed target. Moving across a cloudy patch scatters the light."
-            ></canvas>
-            <input
-              id="beam"
-              type="range"
-              min="0"
-              max="100"
-              value="32"
-              aria-label="Scan position across a synthetic lens"
-            />
-            <div class="ends">
-              <span>Simulated light</span><output for="beam">At target</output>
+            <div class="project-actions">
+              <a class="go" href="https://branchesandbeams.com/">Visit Branches &amp; Beams ↗</a
+              ><a class="notes" href="projects/branches-and-beams/">Details</a>
             </div>
           </div>
-        </section>
-        <section class="chapter" id="mole-detective" aria-label="Mole Detective">
-          <div class="info">
-            <div class="kicker">10 / Computer vision</div>
-            <h2>Mole Detective</h2>
-            <p>
-              I consulted on Mole Detective, an early mobile imaging app. Drag the blue outline over
-              the orange one to see how a camera shift can make the same shape look different.
-            </p>
-            <a class="go" href="projects/mole-detective/">Explore image alignment</a>
-          </div>
-          <div class="demo experiment lab">
-            <canvas
-              width="1100"
-              height="730"
-              role="img"
-              aria-label="Two synthetic ink contours. Drag the blue one onto the orange one or use the Align button."
-            ></canvas>
-            <div class="lab-controls">
-              <button type="button" id="align">Align</button
-              ><button type="button" id="shift">Shift camera</button>
+          <div class="demo tiger">
+            <div class="drawing">
+              <img src="assets/line.png" alt="A tiger drawn with a single continuous line" />
+              <img src="assets/dots.png" alt="The dots before joining them" />
+              <span aria-hidden="true"></span>
+              <input type="range" aria-label="Compare points and line drawing" value="38" />
             </div>
-            <div class="ends"><span>Offset</span><output aria-live="polite"></output></div>
+            <div class="ends"><span>Points</span><span>Line art</span></div>
           </div>
         </section>
         <section id="about" class="chapter" aria-label="About Jason">
@@ -506,7 +531,7 @@
     </main>
     <nav class="rail" aria-label="Jump to a section"></nav>
     <footer>
-      <a id="step" href="#work"><span>Next project</span><span aria-hidden="true">↓</span></a>
+      <a id="step" href="#energy"><span>Next project</span><span aria-hidden="true">↓</span></a>
       <span class="place"><i></i> Colorado <time></time></span>
       <div class="actions">
         <div class="hint">
