@@ -42,8 +42,8 @@
     const send = root.querySelector('#reply'),
       connect = root.querySelector('#connection'),
       status = root.querySelector('output');
-    const mint = '#58ffce',
-      violet = '#ac97ff';
+    const azure = '#39bfff',
+      amber = '#ff8b40';
     let online = true,
       queued = false,
       delivered = false,
@@ -123,10 +123,10 @@
       return [415 + 278 * t, 365 + (back ? 1 : -1) * (37 + 74 * Math.sin(Math.PI * t))];
     }
     return (f) => {
-      glow(c, 266, 350, 265, '#00ffbc33');
-      glow(c, 821, 377, 275, '#5835ff44');
+      glow(c, 266, 350, 265, '#008aff44');
+      glow(c, 821, 377, 275, '#ff550033');
       for (const back of [false, true]) {
-        const color = back ? violet : mint;
+        const color = back ? amber : azure;
         stroke(
           c,
           Array.from({ length: 61 }, (_, i) => path(back, i / 60)),
@@ -152,7 +152,7 @@
         250,
         704,
         63,
-        ramp(c, -125, 0, 250, 0, '#102534', '#376869', '#173f47', '#09212e'),
+        ramp(c, -125, 0, 250, 0, '#102534', '#2f6295', '#173b63', '#09212e'),
       );
       for (let i = -324; i < 328; i += 10)
         stroke(
@@ -169,15 +169,15 @@
       device(242 - 42 * (1 - f), 370, 377, 406, 106, -0.13);
       title(c, 0, -110, '10:08', 35, 'white');
       title(c, 0, -26, 'Coffee?', 46, 'white');
-      box(c, -120, 19, 240, 82, 41, mint);
-      title(c, 0, 73, 'On my way', 34, '#00261f');
+      box(c, -120, 19, 240, 82, 41, azure);
+      title(c, 0, 73, 'On my way', 34, '#04132d');
       title(
         c,
         0,
         151,
         delivered ? 'Delivered' : queued ? (online ? 'Sending…' : 'Queued') : 'Quick reply',
         26,
-        mint,
+        azure,
       );
       c.restore();
       device(868 + 42 * (1 - f), 365, 357, 639, 69, 0.087);
@@ -186,10 +186,10 @@
       box(c, -138, -102, 174, 77, 28, '#343851');
       title(c, -51, -51, 'Coffee?', 32, 'white');
       if (flight >= 1) {
-        box(c, -83, -7, 221, 77, 28, violet);
-        title(c, 27, 44, 'On my way', 32, '#1d103f');
+        box(c, -83, -7, 221, 77, 28, amber);
+        title(c, 27, 44, 'On my way', 32, '#290f01');
       }
-      title(c, 0, 221, online ? 'Connected' : 'Offline', 30, online ? mint : '#ffad8e');
+      title(c, 0, 221, online ? 'Connected' : 'Offline', 30, online ? azure : '#ffad8e');
       box(c, -60, 270, 120, 7, 4, 'white');
       c.restore();
     };
@@ -220,7 +220,7 @@
       slider.setAttribute('aria-valuetext', label);
       c.translate(550, 358);
       c.rotate((angle * Math.PI) / 180);
-      glow(c, 0, 0, 365, aligned ? '#12ff9d55' : '#3185a944');
+      glow(c, 0, 0, 365, aligned ? '#028cff55' : '#3185a944');
       disk(
         c,
         0,
@@ -544,7 +544,7 @@
         );
         c.restore();
       }
-      ink(0, 0, fixed ? '#7affce' : '#ff8854');
+      ink(0, 0, fixed ? '#35baff' : '#ff8854');
       c.globalCompositeOperation = 'lighter';
       if (!fixed) ink(x * f, y * f, '#38bfff');
     };

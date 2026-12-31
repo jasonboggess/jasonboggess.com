@@ -17,12 +17,12 @@ function initSolid() {
   const gl = solid.getContext('webgl2', { antialias: true, alpha: true });
   if (!gl) throw Error('WebGL 2 unavailable');
   const program = gl.createProgram();
-  function shader(type, src) {
+  function shader(type, src, destination = program) {
     const s = gl.createShader(type);
     gl.shaderSource(s, src);
     gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s));
-    gl.attachShader(program, s);
+    gl.attachShader(destination, s);
   }
   shader(
     gl.VERTEX_SHADER,
@@ -99,10 +99,10 @@ function initSolid() {
  uniform bool edgePass;
  out vec4 color;
  vec3 spectrum(float t){
-  vec3 rgb=mix(vec3(.025,.86,.42),vec3(.44,1.,.14),smoothstep(.03,.43,t));
-  rgb=mix(rgb,vec3(1.,.68,.075),smoothstep(.41,.58,t));
-  rgb=mix(rgb,vec3(1.,.245,.025),smoothstep(.58,.88,t));
-  return rgb;
+   // Keep the two neon hues separate, even where the strokes meet.
+   vec3 azure=mix(vec3(.012,.245,1.),vec3(.025,.69,1.),smoothstep(.01,.42,t));
+   vec3 ember=mix(vec3(1.,.365,.012),vec3(1.,.126,.006),smoothstep(.56,.97,t));
+   return mix(azure,ember,step(.5,t));
  }
  float strip(float x,float width){return exp(-abs(x)/width);}
  void main(){
@@ -113,15 +113,17 @@ function initSolid() {
    float ao=1.;
    float dial=weights.x*step(1.5,attr.x)*(1.-smoothstep(1.83,2.18,abs(obj.y)));
    float glyph=weights.x*(1.-step(.5,abs(attr.x-1.)));
-   float theta=.505+.135*obj.x-.041*obj.y+.045*sin(phase+.5*obj.x);
-   theta=mix(theta,abs(attr.x-1.)<.5?.73:.19-.045*obj.y,weights.x);
+   float tint=.045*obj.x+.047*obj.y+.052*sin(phase+.5*obj.x);
+   float theta=attr.x<.5?clamp(.31+tint,.02,.46):clamp(.69+tint,.54,.98);
+   theta=mix(theta,abs(attr.x-1.)<.5?.77:.21-.044*obj.y,weights.x);
    theta=mix(theta,attr.x<.5?.70-.055*obj.y:.18-.05*obj.y,weights.y);
    vec3 pigment=mix(spectrum(theta),accent,smoothstep(.15,1.,morph));
    if(mode==1||edgePass){
     float glint=pow(.5+.5*cos(1.45*P.x+.95*P.y-1.7*phase),8.);
     float face=abs(dot(n,view));
-    vec3 ink=pigment*(.85+.36*face+.44*glint)+.15*glint;
-    vec3 body=vec3(.008,.014,.008)+pigment*(.105+.14*(1.-face)+.10*glint+.49*glyph);
+    vec3 ink=pigment*(.98+.35*face+.38*glint)+.24*glint;
+    ink+=.09*pow(1.-face,3.);
+    vec3 body=vec3(.002,.006,.014)+pigment*(.092+.17*(1.-face)+.15*glint+.42*glyph);
     ink=mix(ink,body,.88*dial);
     vec2 axis=attr.x<.5?vec2(0.,.7):vec2(attr.x<1.5?-2.42:2.42,-.82);
     ink=mix(ink,body,weights.y*(1.-smoothstep(.02,.12,distance(obj.xz,axis))));
@@ -194,6 +196,71 @@ function initSolid() {
   const [rot, phase, view, pass] = ['rotation', 'phase', 'mode', 'edgePass'].map((k) =>
     gl.getUniformLocation(program, k),
   );
+  // Bloom the actual antialiased edges. Sample a mip chain on the GPU so the
+  // halo follows every rotation and scroll transition without a CPU readback.
+  const bloom = gl.createProgram();
+  shader(
+    gl.VERTEX_SHADER,
+    `#version 300 es
+    out vec2 uv;
+    void main(){
+      uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
+      gl_Position=vec4(uv*2.-1.,0.,1.);
+    }`,
+    bloom,
+  );
+  shader(
+    gl.FRAGMENT_SHADER,
+    `#version 300 es
+    precision highp float;
+    uniform sampler2D image;
+    uniform float radius;
+    in vec2 uv;
+    out vec4 color;
+    void main(){
+      vec3 nearLight=textureLod(image,uv,radius).rgb;
+      vec3 midLight=textureLod(image,uv,radius+1.8).rgb;
+      vec3 farLight=textureLod(image,uv,radius+3.6).rgb;
+      vec3 light=.67*nearLight+.59*midLight+.68*farLight;
+      float border=min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));
+      light*=smoothstep(0.,.075,border);
+      color=vec4(light,max(light.r,max(light.g,light.b)));
+    }`,
+    bloom,
+  );
+  gl.linkProgram(bloom);
+  if (!gl.getProgramParameter(bloom, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(bloom));
+  gl.useProgram(bloom);
+  gl.uniform1i(gl.getUniformLocation(bloom, 'image'), 1);
+  const radius = gl.getUniformLocation(bloom, 'radius');
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.activeTexture(gl.TEXTURE0);
+  gl.useProgram(program);
+  let bloomSize = 0;
+  function glow() {
+    gl.activeTexture(gl.TEXTURE1);
+    gl.useProgram(bloom);
+    const size = solid.width;
+    if (bloomSize !== size) {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, size, size, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.uniform1f(radius, Math.max(1.35, Math.log2(size / 195)));
+      bloomSize = size;
+    }
+    gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 0, 0, size, size);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.disable(gl.DEPTH_TEST);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.disable(gl.BLEND);
+    gl.enable(gl.DEPTH_TEST);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.useProgram(program);
+  }
   return (x, y, z, t) => {
     gl.viewport(0, 0, solid.width, solid.height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -224,6 +291,7 @@ function initSolid() {
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, grid);
       gl.drawElements(gl.LINES, lines.length, gl.UNSIGNED_INT, 0);
       gl.disable(gl.BLEND);
+      glow();
     }
   };
 }

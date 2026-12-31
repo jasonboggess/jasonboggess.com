@@ -57,11 +57,11 @@ function printPreview(slider) {
         c = [x + 1, y + 1, z + 1],
         d = [x, y + 1, z + 1];
       const e = [x + 1, y + 1, z];
-      const hue = 204 - z * 4.8 + x * 0.95;
+      const hue = 218 - z * 2.7 + x * 0.65;
       const tone = (l) => 'hsl(' + hue + ' 84% ' + l + '%)';
       polygon([d, c, e, [x, y + 1, z]], tone(24 + z * 1.8), '#072b43');
       polygon([b, c, e, [x + 1, y, z]], tone(11 + z * 1.7), '#062135');
-      polygon([a, b, c, d], z === layer - 1 ? '#c5fff4' : tone(51 + z * 1.5), '#208693');
+      polygon([a, b, c, d], z === layer - 1 ? '#c5edff' : tone(51 + z * 1.5), '#227eff');
     }
     const output = document.querySelector('[for="layers"]');
     output.textContent = 'Layer ' + layer + ' / 12';

@@ -9,7 +9,7 @@ const compare = $('.drawing input'),
 const bars = saving
   ? Array.from({ length: 22 }, (_, i) => {
       const bar = document.createElement('i');
-      bar.style.setProperty('--hue', 36 - i * 3 + 'deg');
+      bar.style.setProperty('--hue', 16 - i * 1.1 + 'deg');
       $('.bars').append(bar);
       return bar;
     })

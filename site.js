@@ -37,14 +37,14 @@ topicMap.addEventListener('click', (e) => {
     e.clientY > bounds.bottom;
   if (e.target.closest('a') || (e.target === topicMap && outside)) topicMap.close();
 });
-const colors = chapters.map((chapter) => chapter.dataset.accent || '#95f86d');
+const colors = chapters.map((chapter) => chapter.dataset.accent || '#41beff');
 const rail = $('.rail'),
   step = $('#step'),
   footer = $('footer');
 function setStop(link, chapter) {
   link.href = '#' + chapter.id;
   link.setAttribute('aria-label', chapter.getAttribute('aria-label'));
-  chapter.style.setProperty('--acid', chapter.dataset.accent || '#95f86d');
+  chapter.style.setProperty('--acid', chapter.dataset.accent || '#41beff');
 }
 const stops = chapters.map((chapter) => {
   const link = document.createElement('a');

@@ -51,16 +51,12 @@ function drawSun(x) {
     for (let j = 0; j <= 12; j++) {
       const u = j / 12,
         a = Math.exp(-12 * (u - sx) ** 2);
-      g.addColorStop(
-        u,
-        'hsla(' +
-          (252 + 133 * a - 34 * z) +
-          ',98%,' +
-          (56 + 20 * a - 22 * z) +
-          '%,' +
-          (0.45 + 0.48 * a) +
-          ')',
-      );
+      // Reflect the sun in a warm band against the cooler ridgelines.
+      const highlight = a ** 3;
+      const r = 5 + 250 * highlight;
+      const green = 112 + 65 * a - 38 * z;
+      const blue = 255 - 195 * highlight;
+      g.addColorStop(u, 'rgba(' + [r, green, blue, 0.54 + 0.43 * a].join(',') + ')');
     }
     c.beginPath();
     for (let j = 0; j <= 230; j++) {
@@ -70,7 +66,7 @@ function drawSun(x) {
     c.lineTo(1, 1.3);
     c.lineTo(0, 1.3);
     c.closePath();
-    c.fillStyle = '#080715';
+    c.fillStyle = '#030918';
     c.fill();
     c.lineWidth = 0.0016 + 0.001 * z;
     c.strokeStyle = g;
