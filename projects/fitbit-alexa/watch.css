@@ -1,0 +1,78 @@
+.voice-demo {
+  width: 48%;
+  text-align: center;
+}
+.voice-demo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  stroke: none;
+}
+.voice-demo .face > g {
+  display: none;
+}
+[data-view='weather'] .face .weather,
+[data-view='alarm'] .face .alarm,
+[data-view='timer'] .face .timer {
+  display: inline;
+}
+#request {
+  margin-top: 12px;
+  font-weight: 560;
+  font-size: clamp(16px, 1.55vw, 26px);
+}
+.voice-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.requests:not([hidden]) {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.requests button {
+  border: 1px solid #49525e;
+  border-radius: 24px;
+  padding: 10px clamp(12px, 1.4vw, 25px);
+  min-height: 44px;
+  font-size: clamp(14px, 1.2vw, 19px);
+}
+.requests button:hover {
+  border-color: var(--acid);
+}
+.requests [aria-pressed='true'] {
+  background: var(--acid);
+  color: #030405;
+}
+.disclaimer {
+  display: block;
+  margin-top: 16px;
+  color: #aab6c5;
+  font-size: clamp(12px, 1vw, 16px);
+}
+.deck #request {
+  display: none;
+}
+.deck .art .voice-demo {
+  max-width: 580px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .detail .waves {
+    transform-origin: center;
+    animation: pulse-wave 0.6s ease-in-out;
+  }
+  @keyframes pulse-wave {
+    35% {
+      transform: scaleY(0.35);
+      opacity: 0.4;
+    }
+    to {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+}

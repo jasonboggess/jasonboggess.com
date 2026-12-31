@@ -1329,6 +1329,21 @@ input[type='range'] {
   grid-template-columns: 4fr 6fr;
   gap: 5vw;
 }
+.leadership-intro p {
+  margin: 1.2em 0 0;
+  max-width: 34ch;
+}
+#leadership h2::after {
+  content: '.';
+  color: var(--acid);
+}
+@media (min-width: 801px) and (min-height: 560px) {
+  .leadership-intro {
+    position: sticky;
+    top: 10vh;
+    align-self: start;
+  }
+}
 .evidence h3 {
   font-size: clamp(26px, 2.4vw, 52px);
   letter-spacing: -0.055em;
