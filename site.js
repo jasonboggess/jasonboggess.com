@@ -13,23 +13,46 @@ setInterval(setClock, 15000);
 const fullTour =
   new URLSearchParams(location.search).get('tour') === 'all' ||
   document.getElementById(location.hash.slice(1))?.hasAttribute('data-extended');
+// In the short tour each pillar has a single slot, followed by the line-art finale.
+// A topic replaces the content of its slot without adding scroll distance.
 const chapters = Array.from(document.querySelectorAll('.chapter')).filter((chapter) => {
-  chapter.hidden = !fullTour && chapter.hasAttribute('data-extended');
+  chapter.hidden =
+    !fullTour && !['home', 'alexa', 'leadership', 'energy', 'work', 'about'].includes(chapter.id);
   return !chapter.hidden;
 });
-const teamIndex = chapters.findIndex((chapter) => chapter.id === 'leadership');
+const topicMap = $('#topics');
+const openTopics = $('#open-topics');
+openTopics.setAttribute('aria-haspopup', 'dialog');
+openTopics.addEventListener('click', (event) => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  topicMap.showModal();
+});
+topicMap.addEventListener('click', (e) => {
+  const bounds = topicMap.getBoundingClientRect();
+  const outside =
+    e.clientX < bounds.left ||
+    e.clientX > bounds.right ||
+    e.clientY < bounds.top ||
+    e.clientY > bounds.bottom;
+  if (e.target.closest('a') || (e.target === topicMap && outside)) topicMap.close();
+});
 const colors = chapters.map((chapter) => chapter.dataset.accent || '#95f86d');
 const rail = $('.rail'),
   step = $('#step'),
   footer = $('footer');
-const stops = chapters.map((chapter, i) => {
-  const link = document.createElement('a');
+function setStop(link, chapter) {
   link.href = '#' + chapter.id;
   link.setAttribute('aria-label', chapter.getAttribute('aria-label'));
+  chapter.style.setProperty('--acid', chapter.dataset.accent || '#95f86d');
+}
+const stops = chapters.map((chapter) => {
+  const link = document.createElement('a');
+  setStop(link, chapter);
   rail.append(link);
-  chapter.style.setProperty('--acid', colors[i]);
   return link;
 });
+rail.style.setProperty('--chapter-count', chapters.length);
 const last = chapters.length - 1;
 document.documentElement.style.setProperty('--journey', last * 140 + 'svh');
 const desktop = matchMedia('(min-width:801px), (min-width:641px) and (orientation:landscape)');
@@ -60,7 +83,16 @@ function changeChapter(index) {
     energy: 'Personal projects',
     thesis: 'Research',
   };
-  step.firstElementChild.textContent = labels[chapters[next].id] || 'Next project';
+  const nextChapter = chapters[next];
+  const heading = {
+    experience: 'Professional work',
+    leadership: 'How I Lead',
+    personal: 'Personal projects',
+  };
+  step.firstElementChild.textContent =
+    nextChapter.dataset.pillar !== chapter.dataset.pillar && nextChapter.dataset.pillar
+      ? heading[nextChapter.dataset.pillar]
+      : labels[nextChapter.id] || (nextChapter.id === 'work' ? 'Line art' : 'Next topic');
   step.lastElementChild.textContent = index === last ? '↑' : '↓';
   footer.classList.toggle('inside', !!index);
   $('.actions').hidden = index > 0 && (!chapter.querySelector('.sculpture') || reduced || flow);
@@ -143,32 +175,62 @@ function go(index, instant = false) {
   const top = flow ? scrollY + chapters[index].getBoundingClientRect().top : index * unit;
   window.scrollTo({ top, behavior: reduced || instant ? 'instant' : 'smooth' });
 }
+function visit(hash, instant = false, focusTopic = false) {
+  const target = document.getElementById(hash.slice(1));
+  if (!target?.matches('.chapter')) return;
+  let index = chapters.indexOf(target);
+  if (index < 0) {
+    if (target.hasAttribute('data-extended')) {
+      location.reload();
+      return;
+    }
+    index = chapters.findIndex((ch) => ch.dataset.pillar === target.dataset.pillar);
+    chapters[index].hidden = true;
+    target.hidden = false;
+    chapters[index] = target;
+    colors[index] = target.dataset.accent;
+    setStop(stops[index], target);
+    active = -1;
+    measure();
+    if (!reduced) target.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280 });
+  }
+  go(index, instant);
+  if (focusTopic) {
+    const focus = () =>
+      target.querySelector('.topics a[aria-current]')?.focus({ preventScroll: true });
+    if (flow || index === active || reduced) {
+      update();
+      focus();
+    } else window.addEventListener('scrollend', focus, { once: true });
+  }
+}
 function restore() {
   if (['#news', '#bio', '#research', '#contact'].includes(location.hash)) {
     location.replace('archive/2012/' + location.hash);
     return;
   }
-  // A legacy deep link may be entered while the shorter tour is already open.
-  if (document.getElementById(location.hash.slice(1))?.matches('.chapter[hidden]')) {
-    location.reload();
-    return;
-  }
-  const to = stops.findIndex((a) => a.hash === location.hash);
-  if (to !== -1) go(to, true);
-  else if (!location.hash && active > 0) go(0, true);
+  visit(location.hash || '#home', true);
 }
 document.addEventListener('click', (e) => {
   const anchor = e.target.closest('a[href^="#"]');
   if (!anchor || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-  const to = stops.findIndex((a) => a.hash === anchor.hash);
-  if (to === -1) return;
+  if (!document.getElementById(anchor.hash.slice(1))?.matches('.chapter')) return;
   e.preventDefault();
   if (anchor.hash !== location.hash) history.pushState(null, '', anchor.hash);
-  go(to);
+  visit(anchor.hash, false, !!anchor.closest('.topics,dialog') && e.detail === 0);
 });
+history.scrollRestoration = 'manual';
 window.addEventListener('popstate', restore);
 window.addEventListener('keydown', (e) => {
-  if (e.defaultPrevented || e.target.matches('input') || e.altKey || e.metaKey || e.ctrlKey) return;
+  if (
+    topicMap.open ||
+    e.defaultPrevented ||
+    e.target.matches('input') ||
+    e.altKey ||
+    e.metaKey ||
+    e.ctrlKey
+  )
+    return;
   if (e.key === 'Escape') go(0);
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
     e.preventDefault();

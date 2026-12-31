@@ -9,15 +9,15 @@
 
     <meta name="theme-color" content="#030405" />
     <title>Jason Boggess — Software Engineer</title>
-    <link rel="stylesheet" href="style.css?v=paths1" />
+    <link rel="stylesheet" href="style.css?v=topics1" />
     <script defer src="geometry.js?v=jb1"></script>
     <script defer src="render.js?v=jb1"></script>
     <script defer src="motion.js"></script>
     <script defer src="experiments.js"></script>
     <script defer src="lab.js"></script>
     <script defer src="demos.js"></script>
-    <script defer src="journey.js?v=paths1"></script>
-    <script defer src="site.js?v=paths1"></script>
+    <script defer src="journey.js?v=topics1"></script>
+    <script defer src="site.js?v=topics1"></script>
     <noscript
       ><style>
         main {
@@ -207,12 +207,58 @@
         </svg>
       </a>
       <nav aria-label="Main">
-        <a href="experience/" data-pillar="experience"><span>Professional </span>Work</a
-        ><a href="personal/" data-pillar="personal">Personal<span> Projects</span></a
-        ><a href="leadership/" data-pillar="leadership">How I Lead</a
+        <a href="#alexa" data-pillar="experience"><span>Professional </span>Work</a
+        ><a href="#leadership" data-pillar="leadership">How I Lead</a
+        ><a href="#energy" data-pillar="personal">Personal<span> Projects</span></a
         ><a href="https://www.linkedin.com/in/jason-boggess/" class="out">LinkedIn ↗</a>
       </nav>
     </header>
+    <dialog id="topics" aria-labelledby="map-title">
+      <div class="map-heading">
+        <h2 id="map-title">Explore by topic</h2>
+        <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+      </div>
+      <div class="topic-groups">
+        <div>
+          <h3>
+            <a href="experience/"><small>01</small>Professional Work ↗</a>
+          </h3>
+          <ul>
+            <li><a href="#alexa">Alexa on Fitbit</a></li>
+            <li><a href="#wearables">Bluetooth &amp; wearables</a></li>
+            <li><a href="#thesis">MIT research</a></li>
+            <li><a href="#patents">Patents &amp; applications</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>
+            <a href="leadership/"><small>02</small>How I Lead ↗</a>
+          </h3>
+          <ul>
+            <li><a href="#leadership">AI adoption</a></li>
+            <li><a href="#testing">Mobile testing</a></li>
+            <li><a href="#mentoring">Mentoring engineers</a></li>
+            <li><a href="#customers">Customer experience</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>
+            <a href="personal/"><small>03</small>Personal Projects ↗</a>
+          </h3>
+          <ul>
+            <li><a href="#energy">Home energy</a></li>
+            <li><a href="#chat">Web experiments</a></li>
+            <li><a href="#calculator">Financial calculators</a></li>
+            <li><a href="#work">Branches &amp; Beams</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="map-end">
+        <a href="projects/">All projects ↗</a><a href="?tour=all#alexa">Full tour ↓</a
+        ><a href="#about">About me ↓</a>
+      </div>
+    </dialog>
+
     <main>
       <div class="stage">
         <section class="chapter" id="home" aria-label="Introduction">
@@ -225,9 +271,9 @@
             </p>
             <div class="project-actions">
               <a href="#alexa" class="go"
-                >Scroll to explore <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></svg
+                >Start tour <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></svg
               ></a>
-              <a class="notes" href="projects/">All projects</a>
+              <a class="notes" id="open-topics" href="projects/">Explore by topic</a>
             </div>
           </div>
           <div class="scene">
@@ -247,13 +293,22 @@
           aria-label="Alexa on Fitbit"
         >
           <div class="info">
-            <div class="kicker">Professional work · Fitbit</div>
+            <div class="kicker"><a href="experience/">01 / Professional Work ↗</a></div>
+            <nav class="topics" aria-label="Professional Work topics">
+              <a href="#alexa" aria-label="Alexa on Fitbit" aria-current="true">Alexa</a
+              ><a href="#wearables" aria-label="Bluetooth &amp; wearables">Bluetooth</a
+              ><a href="#thesis" aria-label="MIT research">Research</a
+              ><a href="#patents" aria-label="Patents &amp; applications">Patents</a>
+            </nav>
             <h2>Alexa on<br />Fitbit</h2>
             <p>
               I was the sole mobile engineer for Fitbit’s first Alexa integration. I built the voice
               client in the Fitbit app for iOS and Android.
             </p>
-            <a class="go" href="projects/fitbit-alexa/">Try the watch demo ↗</a>
+            <div class="project-actions">
+              <a class="go" href="projects/fitbit-alexa/">Case study ↗</a
+              ><a class="notes" href="experience/">Experience</a>
+            </div>
           </div>
           <div
             class="sculpture"
@@ -263,18 +318,24 @@
         </section>
         <section
           data-pillar="experience"
-          data-extended="true"
           data-accent="#5affd3"
           class="chapter"
           id="wearables"
           aria-label="Wearables"
         >
           <div class="info">
-            <div class="kicker">Professional work · Wearables</div>
-            <h2>Wearables</h2>
+            <div class="kicker"><a href="experience/">01 / Professional Work ↗</a></div>
+            <nav class="topics" aria-label="Professional Work topics">
+              <a href="#alexa" aria-label="Alexa on Fitbit">Alexa</a
+              ><a href="#wearables" aria-label="Bluetooth &amp; wearables" aria-current="true"
+                >Bluetooth</a
+              ><a href="#thesis" aria-label="MIT research">Research</a
+              ><a href="#patents" aria-label="Patents &amp; applications">Patents</a>
+            </nav>
+            <h2>Bluetooth<br />&amp; wearables</h2>
             <p>
-              I helped bring replies to Fitbit watches. Disconnect the phone, send a reply from the
-              watch, then reconnect to see it arrive.
+              I lead Bluetooth development across firmware, iOS and Android. Try sending a reply
+              while the phone is disconnected, then reconnect.
             </p>
             <a class="go" href="projects/wearables/">Behind the connection</a>
           </div>
@@ -296,20 +357,28 @@
         </section>
         <section
           data-pillar="experience"
-          data-extended="true"
           data-accent="#ff926a"
           class="chapter"
           id="thesis"
           aria-label="Portable retinal imaging"
         >
           <div class="info">
-            <div class="kicker">Research · MIT</div>
-            <h2>Portable<br />retinal imaging</h2>
+            <div class="kicker"><a href="experience/">01 / Professional Work ↗</a></div>
+            <nav class="topics" aria-label="Professional Work topics">
+              <a href="#alexa" aria-label="Alexa on Fitbit">Alexa</a
+              ><a href="#wearables" aria-label="Bluetooth &amp; wearables">Bluetooth</a
+              ><a href="#thesis" aria-label="MIT research" aria-current="true">Research</a
+              ><a href="#patents" aria-label="Patents &amp; applications">Patents</a>
+            </nav>
+            <h2>Retinal<br />imaging</h2>
             <p>
-              Our team built a camera into a pair of sunglasses. For my MIT thesis, I wrote software
-              to align low-light frames and combine them into a clearer view of the retina.
+              For my MIT thesis, I combined dim images from a camera built into glasses to get a
+              clearer view of the retina.
             </p>
-            <a class="go" href="projects/retinal-imaging/">Explore the research</a>
+            <div class="project-actions">
+              <a class="go" href="projects/retinal-imaging/">My MIT thesis ↗</a
+              ><a class="notes" href="projects/#research">More research</a>
+            </div>
           </div>
           <div class="demo experiment">
             <canvas
@@ -339,7 +408,13 @@
           aria-label="Mole Detective"
         >
           <div class="info">
-            <div class="kicker">Consulting · Mobile imaging</div>
+            <div class="kicker"><a href="experience/">01 / Professional Work ↗</a></div>
+            <nav class="topics" aria-label="Professional Work topics">
+              <a href="#alexa" aria-label="Alexa on Fitbit">Alexa</a
+              ><a href="#wearables" aria-label="Bluetooth &amp; wearables">Bluetooth</a
+              ><a href="#thesis" aria-label="MIT research" aria-current="true">Research</a
+              ><a href="#patents" aria-label="Patents &amp; applications">Patents</a>
+            </nav>
             <h2>Mole Detective</h2>
             <p>
               I consulted on Mole Detective, an early mobile imaging app. Drag the blue outline over
@@ -370,7 +445,13 @@
           aria-label="Minecraft.print()"
         >
           <div class="info">
-            <div class="kicker">Research · MIT</div>
+            <div class="kicker"><a href="experience/">01 / Professional Work ↗</a></div>
+            <nav class="topics" aria-label="Professional Work topics">
+              <a href="#alexa" aria-label="Alexa on Fitbit">Alexa</a
+              ><a href="#wearables" aria-label="Bluetooth &amp; wearables">Bluetooth</a
+              ><a href="#thesis" aria-label="MIT research" aria-current="true">Research</a
+              ><a href="#patents" aria-label="Patents &amp; applications">Patents</a>
+            </nav>
             <h2>Minecraft.<br />print()</h2>
             <p>
               At MIT, Cody Sumter and I built a Python tool that turns a piece of a Minecraft world
@@ -408,7 +489,13 @@
           aria-label="CATRA"
         >
           <div class="info">
-            <div class="kicker">Research · MIT</div>
+            <div class="kicker"><a href="experience/">01 / Professional Work ↗</a></div>
+            <nav class="topics" aria-label="Professional Work topics">
+              <a href="#alexa" aria-label="Alexa on Fitbit">Alexa</a
+              ><a href="#wearables" aria-label="Bluetooth &amp; wearables">Bluetooth</a
+              ><a href="#thesis" aria-label="MIT research" aria-current="true">Research</a
+              ><a href="#patents" aria-label="Patents &amp; applications">Patents</a>
+            </nav>
             <h2>CATRA</h2>
             <p>
               On CATRA, our team used light to map cataracts. Sweep a beam across a simulated lens.
@@ -445,7 +532,13 @@
           aria-label="NETRA"
         >
           <div class="info">
-            <div class="kicker">Research · MIT</div>
+            <div class="kicker"><a href="experience/">01 / Professional Work ↗</a></div>
+            <nav class="topics" aria-label="Professional Work topics">
+              <a href="#alexa" aria-label="Alexa on Fitbit">Alexa</a
+              ><a href="#wearables" aria-label="Bluetooth &amp; wearables">Bluetooth</a
+              ><a href="#thesis" aria-label="MIT research" aria-current="true">Research</a
+              ><a href="#patents" aria-label="Patents &amp; applications">Patents</a>
+            </nav>
             <h2>NETRA</h2>
             <p>
               I worked on NETRA, a way to measure refraction with a phone and a small optical
@@ -475,6 +568,94 @@
           </div>
         </section>
         <section
+          data-pillar="experience"
+          class="chapter"
+          data-accent="#ffad60"
+          id="patents"
+          aria-label="Patents and applications"
+        >
+          <div class="info">
+            <div class="kicker"><a href="experience/">01 / Professional Work ↗</a></div>
+            <nav class="topics" aria-label="Professional Work topics">
+              <a href="#alexa" aria-label="Alexa on Fitbit">Alexa</a
+              ><a href="#wearables" aria-label="Bluetooth &amp; wearables">Bluetooth</a
+              ><a href="#thesis" aria-label="MIT research">Research</a
+              ><a href="#patents" aria-label="Patents &amp; applications" aria-current="true"
+                >Patents</a
+              >
+            </nav>
+            <h2>Patents</h2>
+            <p>
+              At MIT, we built a retinal camera into glasses. I’m a co-inventor on the resulting
+              U.S. patent for retinal imaging.
+            </p>
+            <a class="go" href="experience/#inventions">Patent &amp; applications ↗</a>
+          </div>
+          <div class="demo optics">
+            <svg
+              viewBox="0 0 600 440"
+              role="img"
+              aria-label="Illustration of light rays passing through a lens and converging on the retina"
+            >
+              <defs>
+                <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1" fill="#707c75" stroke="none" />
+                </pattern>
+                <g id="shell">
+                  <ellipse rx="24" ry="168" />
+                  <ellipse rx="49" ry="168" />
+                  <ellipse rx="73" ry="168" />
+                  <ellipse rx="95" ry="168" />
+                  <ellipse rx="115" ry="168" />
+                  <ellipse rx="132" ry="168" />
+                  <ellipse rx="145" ry="168" />
+                  <ellipse rx="155" ry="168" />
+                  <ellipse rx="162" ry="168" />
+                  <ellipse rx="166" ry="168" />
+                  <ellipse rx="168" ry="168" />
+                </g>
+              </defs>
+              <rect
+                x="4"
+                y="4"
+                width="592"
+                height="432"
+                fill="url(#grid)"
+                stroke="none"
+                opacity=".52"
+              />
+              <g transform="translate(383 220) rotate(-15)" stroke="#91ff69" stroke-width=".85">
+                <use href="#shell" opacity=".8" />
+                <use href="#shell" transform="rotate(90)" opacity=".5" />
+              </g>
+              <path d="M20 220H580" stroke="#eafadd" stroke-dasharray="4 7" />
+              <g stroke="#ffad60" stroke-width="1.4">
+                <path d="M33 140H227L551 220" />
+                <path d="M33 160H227L551 220" />
+                <path d="M33 180H227L551 220" />
+                <path d="M33 200H227L551 220" />
+                <path d="M33 220H227L551 220" />
+                <path d="M33 240H227L551 220" />
+                <path d="M33 260H227L551 220" />
+                <path d="M33 280H227L551 220" />
+                <path d="M33 300H227L551 220" />
+              </g>
+              <g fill="#ff9832" fill-opacity=".065" stroke="#ffb254">
+                <ellipse cx="227" cy="220" rx="6" ry="112" />
+                <ellipse cx="227" cy="220" rx="12" ry="112" />
+                <ellipse cx="227" cy="220" rx="18" ry="112" />
+                <ellipse cx="227" cy="220" rx="24" ry="112" />
+                <ellipse cx="227" cy="220" rx="30" ry="112" />
+                <ellipse cx="227" cy="220" rx="36" ry="112" />
+                <ellipse cx="227" cy="220" rx="42" ry="112" />
+              </g>
+              <circle cx="551" cy="220" r="6" stroke="none" fill="white" />
+              <circle class="focal" cx="551" cy="220" r="20" stroke="#ffad60" />
+            </svg>
+            <div class="ends"><span>Retinal imaging</span><span>US 9,060,718</span></div>
+          </div>
+        </section>
+        <section
           data-pillar="leadership"
           data-accent="#9aff68"
           class="chapter"
@@ -482,13 +663,97 @@
           aria-label="How I Lead"
         >
           <div class="info">
-            <div class="kicker">Leadership · Google</div>
-            <h2>How I Lead</h2>
+            <div class="kicker"><a href="leadership/">02 / How I Lead ↗</a></div>
+            <nav class="topics" aria-label="How I Lead topics">
+              <a href="#leadership" aria-label="AI adoption" aria-current="true">AI</a
+              ><a href="#testing" aria-label="Mobile testing">Testing</a
+              ><a href="#mentoring" aria-label="Mentoring engineers">Mentoring</a
+              ><a href="#customers" aria-label="Customer experience">Customers</a>
+            </nav>
+            <h2>AI adoption</h2>
             <p>
-              I co-led unit testing across Fitbit’s Android and iOS apps. Today I help engineers
-              across my group use AI to triage bugs and debug code.
+              As one of two AI champions for my engineering group, I run workshops and roundtables
+              where engineers share how they use AI to triage bugs and debug code.
             </p>
-            <a class="go" href="leadership/">My approach to leadership ↗</a>
+            <div class="project-actions">
+              <a class="go" href="leadership/#champions">AI & testing ↗</a
+              ><a class="notes" href="leadership/">My approach</a>
+            </div>
+          </div>
+          <div class="sculpture" role="img" aria-label="Three figures standing together"></div>
+        </section>
+        <section
+          data-pillar="leadership"
+          class="chapter"
+          data-accent="#ffab55"
+          id="testing"
+          aria-label="Mobile testing"
+        >
+          <div class="info">
+            <div class="kicker"><a href="leadership/">02 / How I Lead ↗</a></div>
+            <nav class="topics" aria-label="How I Lead topics">
+              <a href="#leadership" aria-label="AI adoption">AI</a
+              ><a href="#testing" aria-label="Mobile testing" aria-current="true">Testing</a
+              ><a href="#mentoring" aria-label="Mentoring engineers">Mentoring</a
+              ><a href="#customers" aria-label="Customer experience">Customers</a>
+            </nav>
+            <h2>Mobile testing</h2>
+            <p>
+              I co-led unit testing across Fitbit’s iOS and Android apps. We wrote tests alongside
+              engineers so they could apply the same techniques to their next feature.
+            </p>
+            <a class="go" href="leadership/#testing">Testing at Fitbit ↗</a>
+          </div>
+          <div class="sculpture" role="img" aria-label="Three figures standing together"></div>
+        </section>
+        <section
+          data-pillar="leadership"
+          class="chapter"
+          data-accent="#a1fc74"
+          id="mentoring"
+          aria-label="Mentoring"
+        >
+          <div class="info">
+            <div class="kicker"><a href="leadership/">02 / How I Lead ↗</a></div>
+            <nav class="topics" aria-label="How I Lead topics">
+              <a href="#leadership" aria-label="AI adoption">AI</a
+              ><a href="#testing" aria-label="Mobile testing">Testing</a
+              ><a href="#mentoring" aria-label="Mentoring engineers" aria-current="true"
+                >Mentoring</a
+              ><a href="#customers" aria-label="Customer experience">Customers</a>
+            </nav>
+            <h2>Mentoring</h2>
+            <p>
+              Sometimes we sketch a design together. Sometimes I step back and let an engineer try
+              it in a test environment. Then we work through what happened.
+            </p>
+            <a class="go" href="leadership/#mentoring">How I mentor ↗</a>
+          </div>
+          <div class="sculpture" role="img" aria-label="Three figures standing together"></div>
+        </section>
+        <section
+          data-pillar="leadership"
+          class="chapter"
+          data-accent="#ffae61"
+          id="customers"
+          aria-label="The runner’s perspective"
+        >
+          <div class="info">
+            <div class="kicker"><a href="leadership/">02 / How I Lead ↗</a></div>
+            <nav class="topics" aria-label="How I Lead topics">
+              <a href="#leadership" aria-label="AI adoption">AI</a
+              ><a href="#testing" aria-label="Mobile testing">Testing</a
+              ><a href="#mentoring" aria-label="Mentoring engineers">Mentoring</a
+              ><a href="#customers" aria-label="Customer experience" aria-current="true"
+                >Customers</a
+              >
+            </nav>
+            <h2>The runner’s<br />perspective</h2>
+            <p>
+              Your watch says you finished a run. Your phone shows nothing. A healthy Bluetooth
+              connection tells us very little if you can’t see your workout.
+            </p>
+            <a class="go" href="leadership/#customers">What I measure ↗</a>
           </div>
           <div class="sculpture" role="img" aria-label="Three figures standing together"></div>
         </section>
@@ -500,13 +765,22 @@
           aria-label="Home Energy"
         >
           <div class="info">
-            <div class="kicker">Personal projects · Home</div>
+            <div class="kicker"><a href="personal/">03 / Personal Projects ↗</a></div>
+            <nav class="topics" aria-label="Personal Projects topics">
+              <a href="#energy" aria-label="Home energy" aria-current="true">Energy</a
+              ><a href="#chat" aria-label="Web experiments">Web</a
+              ><a href="#calculator" aria-label="Financial calculators">Calculators</a
+              ><a href="#work" aria-label="Branches &amp; Beams">Art</a>
+            </nav>
             <h2>Home<br />Energy</h2>
             <p>
-              My software decides how much power to keep in the home battery using weather, solar
-              output and demand. Slide through a simulated day.
+              My software uses the weather forecast and solar output to decide how much energy to
+              keep in my home battery.
             </p>
-            <a class="go" href="projects/home-energy/">How it works</a>
+            <div class="project-actions">
+              <a class="go" href="projects/home-energy/">How it works</a
+              ><a class="notes" href="personal/">More projects</a>
+            </div>
           </div>
           <div class="demo energy">
             <canvas width="1440" height="1000" id="solar" aria-hidden="true"></canvas>
@@ -525,14 +799,19 @@
         </section>
         <section
           data-pillar="personal"
-          data-extended="true"
           data-accent="#c7a3ff"
           class="chapter"
           id="chat"
           aria-label="Let Me Ask Chat For You"
         >
           <div class="info">
-            <div class="kicker">Personal projects · Web</div>
+            <div class="kicker"><a href="personal/">03 / Personal Projects ↗</a></div>
+            <nav class="topics" aria-label="Personal Projects topics">
+              <a href="#energy" aria-label="Home energy">Energy</a
+              ><a href="#chat" aria-label="Web experiments" aria-current="true">Web</a
+              ><a href="#calculator" aria-label="Financial calculators">Calculators</a
+              ><a href="#work" aria-label="Branches &amp; Beams">Art</a>
+            </nav>
             <h2>Let Me Ask<br />Chat For You</h2>
             <p>
               For that friend who could’ve just asked AI. I built a tiny app that turns their
@@ -553,21 +832,24 @@
         </section>
         <section
           data-pillar="personal"
-          data-extended="true"
           data-accent="#57f4cd"
           class="chapter"
           id="calculator"
           aria-label="The Ultimate Calculator"
         >
           <div class="info">
-            <div class="kicker">Personal projects · Web</div>
+            <div class="kicker"><a href="personal/">03 / Personal Projects ↗</a></div>
+            <nav class="topics" aria-label="Personal Projects topics">
+              <a href="#energy" aria-label="Home energy">Energy</a
+              ><a href="#chat" aria-label="Web experiments">Web</a
+              ><a href="#calculator" aria-label="Financial calculators" aria-current="true"
+                >Calculators</a
+              ><a href="#work" aria-label="Branches &amp; Beams">Art</a>
+            </nav>
             <h2>The Ultimate<br />Calculator</h2>
-            <p>
-              I built six calculators for decisions like renting versus buying. Try a quick
-              experiment with a year of weekly savings.
-            </p>
+            <p>I built six financial calculators. Try a year of weekly savings with the slider.</p>
             <div class="project-actions">
-              <a class="go" href="https://theultimatecalculator.com/">Open the calculators ↗</a
+              <a class="go" href="https://theultimatecalculator.com/">Calculators ↗</a
               ><a class="notes" href="projects/ultimate-calculator/">Details</a>
             </div>
           </div>
@@ -594,14 +876,20 @@
           aria-label="Branches &amp; Beams"
         >
           <div class="info">
-            <div class="kicker">Personal projects · Art</div>
+            <div class="kicker"><a href="personal/">03 / Personal Projects ↗</a></div>
+            <nav class="topics" aria-label="Personal Projects topics">
+              <a href="#energy" aria-label="Home energy">Energy</a
+              ><a href="#chat" aria-label="Web experiments">Web</a
+              ><a href="#calculator" aria-label="Financial calculators">Calculators</a
+              ><a href="#work" aria-label="Branches &amp; Beams" aria-current="true">Art</a>
+            </nav>
             <h2>Branches<br />&amp; Beams</h2>
             <p>
               I drew this tiger with one continuous line. Drag the divider to see how the algorithm
               connects the dots.
             </p>
             <div class="project-actions">
-              <a class="go" href="https://branchesandbeams.com/">Visit Branches &amp; Beams ↗</a
+              <a class="go" href="https://branchesandbeams.com/">Visit the gallery ↗</a
               ><a class="notes" href="projects/branches-and-beams/">Details</a>
             </div>
           </div>
