@@ -145,22 +145,22 @@
               <circle cx="392" cy="144" r="4" fill="white" />
             </g>
           </defs>
-          <g color="#fb729c" transform="translate(0 236)">
+          <g color="#ff8935" transform="translate(0 236)">
             <use href="#plane" />
             <text x="260" y="116">Embedded C</text>
           </g>
-          <g color="#9974ff" transform="translate(0 118)">
+          <g color="#d0e957" transform="translate(0 118)">
             <use href="#plane" />
             <text x="260" y="116">Bluetooth</text>
           </g>
-          <g color="#48dcff">
+          <g color="#53f48c">
             <use href="#plane" />
             <text x="260" y="116">iOS + Android</text>
           </g>
           <path
             class="signal"
             d="M392 380V144M128 144V380"
-            stroke="#b0ffff"
+            stroke="#f3ffe0"
             stroke-dasharray="5 9"
           />
         </svg>
@@ -172,18 +172,15 @@
           <p>
             Fitbit uses Bluetooth to connect millions and millions of devices to phones. When a
             watch loses its connection, the problem can be in the firmware, the phone app or the way
-            they interact. I lead engineering work across all three and helped set testing standards
-            for our Android and iOS apps.
+            they interact. I lead engineering work across all three.
           </p>
-          <p>
-            I’m also an AI champion for a broader engineering group at Google. I help colleagues use
-            AI in their development workflows.
-          </p>
+          <a href="#champions">My AI and unit testing roles ↓</a>
           <h3>Fitbit <small>Lead Software Engineer · 2015 – 2021</small></h3>
           <p>
-            I was the sole mobile engineer who built the Alexa integration in the Fitbit app for iOS
-            and Android. It launched with Versa 2, Fitbit’s first smartwatch with Alexa built in.
-            I’ve maintained that integration for years.
+            I built the Alexa client inside the Fitbit app for iOS and Android as the sole mobile
+            engineer on the original Versa 2 integration. I used Swift on iOS, Kotlin on Android and
+            shared C and C++ for voice streaming. I integrated Amazon’s Alexa SDK and have
+            maintained the client since launch.
           </p>
           <p>
             When the sales team needed to take orders at marathons, I built Fitbit’s first iPad
@@ -196,6 +193,31 @@
             full-stack work spans Java, JavaScript, TypeScript, Node.js and SQL.
           </p>
           <a href="../projects/ultimate-calculator/">Explore my web calculators ↗</a>
+        </div>
+      </section>
+      <section class="evidence" id="champions" aria-labelledby="champions-title">
+        <h2 id="champions-title">AI &amp; testing</h2>
+        <div>
+          <h3>AI Champion <small>Google · 2026</small></h3>
+          <p>
+            The head of my engineering group at Google chose me as one of two AI champions to
+            support every team in the group. I took on that role while leading Bluetooth firmware
+            development. Together, we evaluate new tools, run hands-on workshops and help engineers
+            use AI to triage bugs and debug code.
+          </p>
+          <p>
+            Some of the most useful conversations start with what isn’t working. We host roundtables
+            where engineers can raise concerns, share techniques and get credit for ideas that help
+            their teammates.
+          </p>
+          <a href="#ai">How I used AI to build this site ↓</a>
+          <h3>Unit Test Champion <small>Fitbit mobile apps · Co-lead · 2022–2023</small></h3>
+          <p>
+            I was one of two engineers who led the unit testing effort across the entire Fitbit app
+            on Android and iOS. I focused on Android, and we both worked across platforms. We set
+            testing standards, wrote unit tests ourselves and coached other engineers as they wrote
+            tests for their own features.
+          </p>
         </div>
       </section>
       <section class="evidence" id="leadership" aria-labelledby="leadership-title">
@@ -237,15 +259,15 @@
         <div>
           <h3>From an idea to a working demo</h3>
           <p>
-            For this site, I wanted a single metal knot to unwind into each project as you scroll. I
-            worked with Codex to turn that idea into a WebGL mesh that follows the contours of each
-            demo. The final transition uses points from the same route that draws the tiger.
+            I worked with Codex to turn my initials into a 3D wireframe. As you scroll, the same
+            mesh becomes a smartwatch, a team of three and the outlines of my projects. The final
+            transition follows points from the same route that draws the tiger.
           </p>
           <p>
             We tested the layout at 14 screen sizes. The first checks passed, but a phone screenshot
-            showed the knot halfway off the screen. The animation had measured its position before
-            accounting for the mobile layout. We fixed the measurement and added a check for the
-            knot itself.
+            showed the original knot halfway off the screen. The animation had measured its position
+            before accounting for the mobile layout. We fixed the measurement and added a check for
+            the model itself.
           </p>
           <a href="../#home">Try the animation ↗</a>
           <a href="https://github.com/jasonboggess/jasonboggess.com/blob/main/journey.js"

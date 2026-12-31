@@ -8,7 +8,7 @@
   box-sizing: border-box;
 }
 :root {
-  --acid: #82cbff;
+  --acid: #95f86d;
   --pad: 7vw;
   --night: #030405;
   --mono: Consolas, monospace;
@@ -125,7 +125,7 @@ h1 {
   letter-spacing: -0.071em;
 }
 h1 span {
-  background: linear-gradient(140deg, #2ef3ff, #407aff 60%, #974dff);
+  background: linear-gradient(140deg, #76ffa0, #b7f046 42%, #ff7826);
   height: 0.123em;
   width: 0.123em;
   display: inline-block;
@@ -157,7 +157,7 @@ h1 span {
   border-radius: 6px;
 }
 .go:hover {
-  background: #b3ddff;
+  background: #adff87;
 }
 .go svg {
   width: 20px;
@@ -182,7 +182,7 @@ h1 span {
   content: '';
   position: absolute;
   inset: -10%;
-  background: radial-gradient(ellipse closest-side, #111023 0%, #0b10215e 58%, transparent);
+  background: radial-gradient(ellipse closest-side, #152012 0%, #0d19095e 58%, transparent);
   pointer-events: none;
 }
 #solid {
@@ -198,7 +198,7 @@ h1 span {
   cursor: grabbing;
 }
 .fallback #solid {
-  background: url(assets/solid.png) center/contain no-repeat;
+  background: url(assets/solid.png?v=jb1) center/contain no-repeat;
   cursor: default;
 }
 .fallback .actions,
@@ -229,7 +229,7 @@ time {
   width: 7px;
   height: 7px;
   background: var(--acid);
-  box-shadow: 0 0 12px #4a98fe88;
+  box-shadow: 0 0 12px #7bff6788;
 }
 .actions {
   gap: 10px;
@@ -253,7 +253,7 @@ time {
 .actions button[aria-pressed='true'] {
   border-color: var(--acid);
   color: var(--acid);
-  background: #0f2139;
+  background: #162515;
 }
 
 html {
@@ -501,7 +501,7 @@ input[type='range'] {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(130deg, #eefeff 28%, #8cddff 50%, #757aff 79%, #be8aff);
+  background: linear-gradient(130deg, #eeffdc 28%, #a1f68e 50%, #ffb23d 79%, #ff8c46);
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -1165,7 +1165,7 @@ input[type='range'] {
   margin-bottom: 0.7svh;
 }
 .fallback .signature {
-  background: url(assets/solid.png) center/contain no-repeat;
+  background: url(assets/solid.png?v=jb1) center/contain no-repeat;
 }
 .archive-link {
   display: block;
@@ -1193,7 +1193,7 @@ input[type='range'] {
   (max-width: 640px) and (max-height: 660px),
   (max-width: 340px) {
   .signature {
-    background: url(assets/solid.png) center/contain no-repeat;
+    background: url(assets/solid.png?v=jb1) center/contain no-repeat;
   }
 }
 @media (max-width: 800px) and (orientation: portrait), (max-width: 640px) {
@@ -1569,4 +1569,37 @@ input[type='range'] {
     font-size: 12px;
     padding: 10px 9px;
   }
+}
+
+.sculpture {
+  width: min(48%, 73svh);
+  aspect-ratio: 1;
+  margin-inline: auto 0;
+  background: center / contain no-repeat;
+}
+.static-figures #alexa .sculpture {
+  background-image: url(assets/watch-frame.png);
+}
+.static-figures #leadership .sculpture {
+  background-image: url(assets/team-frame.png);
+}
+@media (max-width: 800px) and (orientation: portrait), (max-width: 640px) {
+  .sculpture {
+    width: min(94%, 40svh);
+    margin-inline: auto;
+  }
+  .rail a {
+    height: 3.45svh;
+  }
+}
+@media (max-width: 640px) and (max-height: 735px) {
+  .sculpture {
+    width: min(94%, 35svh);
+  }
+  .chapter:has(.sculpture) {
+    gap: 1.5svh;
+  }
+}
+footer.inside .hint {
+  display: none;
 }

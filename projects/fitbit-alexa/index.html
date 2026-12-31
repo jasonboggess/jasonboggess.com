@@ -66,7 +66,7 @@
     <link rel="stylesheet" href="watch.css" />
     <script defer src="watch.js"></script>
   </head>
-  <body class="detail" style="--acid: #60dbff">
+  <body class="detail" style="--acid: #a2fc78">
     <header>
       <a class="logo" href="../../" aria-label="Jason Boggess, home">
         <svg viewBox="0 0 82 46" aria-hidden="true">
@@ -88,8 +88,8 @@
           <div class="kicker">Fitbit Versa 2 · iOS + Android</div>
           <h1 id="title">Alexa on Fitbit</h1>
           <p>
-            I was the sole mobile engineer for the original Alexa integration in the Fitbit app. I
-            built it on both iOS and Android for Versa 2, Fitbit’s first smartwatch with Alexa built
+            I built the Alexa client inside the Fitbit app for iOS and Android. I was the sole
+            mobile engineer for its launch on Versa 2, Fitbit’s first smartwatch with Alexa built
             in.
           </p>
           <div class="requests" role="group" aria-label="Try a simulated voice request" hidden>
@@ -117,13 +117,13 @@
                 <stop offset="1" stop-color="#242a34" />
               </linearGradient>
               <linearGradient id="light" x2="1" y2=".25">
-                <stop stop-color="#6a84ff" />
-                <stop offset=".45" stop-color="#5cf4ff" />
-                <stop offset="1" stop-color="#4594ff" />
+                <stop stop-color="#ff913b" />
+                <stop offset=".45" stop-color="#b0fc5b" />
+                <stop offset="1" stop-color="#38ec82" />
               </linearGradient>
               <radialGradient id="halo">
-                <stop stop-color="#086ec8" stop-opacity=".63" />
-                <stop offset="1" stop-color="#0544a0" stop-opacity="0" />
+                <stop stop-color="#269239" stop-opacity=".63" />
+                <stop offset="1" stop-color="#467208" stop-opacity="0" />
               </radialGradient>
               <linearGradient id="glass" x2=".25" y2="1">
                 <stop stop-color="#182132" />
@@ -194,20 +194,20 @@
       <article>
         <h2>What happens after you ask?</h2>
         <p>
-          When you ask for the weather, you expect a forecast on your wrist. My part was the
-          software on your phone. I integrated Amazon sign-in and the Alexa SDK, built the voice
-          streaming and Bluetooth communication, and handled the responses that came back.
+          Say “Alexa, what’s the weather?” into your watch. The client I wrote on the phone streams
+          your voice request to Alexa, processes the response and sends the forecast back to your
+          wrist.
         </p>
         <p>
-          Different requests call for different behavior. A forecast needs a readable weather card.
-          A timer needs to count down. An alarm needs a time and a confirmation. My code handled
-          those differences so the watch could show you the right response.
+          A forecast needs a readable weather card. A timer needs to count down. An alarm needs a
+          time and a confirmation. I wrote the mobile code that handled each of those responses.
         </p>
-        <h2>One feature, two mobile platforms</h2>
+        <h2>Two platforms, four languages</h2>
         <p>
-          I wrote Swift for iOS and Kotlin for Android, with shared code in C and C++. I was
-          responsible for how those pieces worked together on both phones, from the first sign-in to
-          the moment an answer appeared on the watch.
+          I wrote the iOS integration in Swift and the Android integration in Kotlin. Both used
+          shared C and C++ code I wrote to stream and process voice requests. I also integrated
+          Amazon sign-in and the Alexa SDK and built the Bluetooth communication between the phone
+          and watch.
         </p>
         <h2>Working directly with Amazon</h2>
         <p>

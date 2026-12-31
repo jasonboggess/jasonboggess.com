@@ -3,7 +3,7 @@ const freeze = document.getElementById('pause'),
   wire = document.getElementById('wire');
 const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let paused = reduced,
-  mode = 0,
+  mode = 1,
   drag = null,
   stamp = 0,
   clockTime = 0,
@@ -33,7 +33,13 @@ function initSolid() {
  layout(location=2) in vec2 attributes;
  layout(location=3) in vec4 section;
  layout(location=4) in vec3 origin;
+ layout(location=5) in vec3 watchPoint;
+ layout(location=6) in vec3 watchNormal;
+ layout(location=7) in vec3 teamPoint;
+ layout(location=8) in vec3 teamNormal;
+ uniform vec2 weights;
  uniform vec3 rotation;
+ uniform float phase;
  uniform float morph;
  uniform int profileWidth;
  uniform sampler2D route;
@@ -47,7 +53,15 @@ function initSolid() {
    return v;
  }
  void main(){
-  P=model(vertex); N=model(normal);obj=vertex;
+  float base=1.-weights.x-weights.y;
+  obj=vertex*base+watchPoint*weights.x+teamPoint*weights.y;
+  // Open up the bands as they change shape, keeping the paths visible in silhouette.
+  float arc=4.*(base*weights.x+base*weights.y+weights.x*weights.y);
+  obj*=1.+.27*arc;
+  obj.x+=arc*(attributes.x-1.)*.52;
+  obj.z+=arc*(1.-attributes.x)*.55;
+  P=model(obj);
+  N=model(normal*base+watchNormal*weights.x+teamNormal*weights.y)+vec3(.0001);
   attr=attributes;
   if(morph > .0001){
     // Each row of the real beveled mesh follows a point and tangent of the new contour.
@@ -56,15 +70,17 @@ function initSolid() {
     vec3 up=vec3(0.,0.,1.);
     vec3 center=vec3(track.xy,0.);
     float u=float(gl_VertexID/profileWidth)/float(textureSize(route,0).x);
-    float t=smoothstep(0.,1.,morph+.12*sin(6.283185*u)*sin(3.141593*morph));
+    float t=smoothstep(0.,1.,morph+.052*sin(6.283185*u)*sin(3.141593*morph));
     float stretch=sin(t*3.141593);
-    vec3 dest=center+.038*(section.x*side+section.y*up);
-    P=mix(model(origin)+(P-model(origin))*exp(-7.*t),dest,t);
+    vec3 dest=center+.052*(section.x*side+section.y*up);
+    P=mix(model(origin)+(P-model(origin))*exp(-2.6*t),dest,t);
     P.z+=stretch*sin(u*18.84956)*.84;
     N=normalize(mix(N,section.z*side+section.w*up,t)+.0001);
-    attr.x=mix(attr.x,1.,t);
   }
   float scale=1.-P.z*.035;
+  float floatAmount=1.-smoothstep(0.,.55,morph);
+  P.y+=floatAmount*.09*sin(phase);
+  scale+=floatAmount*.022*cos(phase);
   gl_Position=vec4(P.xy*.234,-P.z*.144,scale);
  }`,
   );
@@ -77,17 +93,15 @@ function initSolid() {
  uniform float phase;
 
  uniform float morph;
+ uniform vec2 weights;
  uniform vec3 accent;
  uniform int mode;
  uniform bool edgePass;
  out vec4 color;
  vec3 spectrum(float t){
-  vec3 a=vec3(.035,.96,1.),b=vec3(.045,.22,1.),c=vec3(.47,.066,1.);
-  vec3 d=vec3(1.,.12,.56),e=vec3(1.,.48,.105);
-  vec3 rgb=mix(a,b,smoothstep(.02,.33,t));
-  rgb=mix(rgb,c,smoothstep(.29,.55,t));
-  rgb=mix(rgb,d,smoothstep(.53,.79,t));
-  rgb=mix(rgb,e,smoothstep(.74,1.,t));
+  vec3 rgb=mix(vec3(.025,.86,.42),vec3(.44,1.,.14),smoothstep(.03,.43,t));
+  rgb=mix(rgb,vec3(1.,.68,.075),smoothstep(.41,.58,t));
+  rgb=mix(rgb,vec3(1.,.245,.025),smoothstep(.58,.88,t));
   return rgb;
  }
  float strip(float x,float width){return exp(-abs(x)/width);}
@@ -96,11 +110,22 @@ function initSolid() {
    vec3 view=normalize(vec3(0.,0.,28.57)-P);
    vec3 r=reflect(-view,n);
    float nv=max(0.,dot(n,view)),f=pow(1.-nv,3.);
-   float ao=attr.x;
-   float theta=.47+.078*P.x-.083*P.y+.04*P.z+.12*r.x-.095*r.y+.12*sin(phase+.65*P.x);
+   float ao=1.;
+   float dial=weights.x*step(1.5,attr.x)*(1.-smoothstep(1.83,2.18,abs(obj.y)));
+   float glyph=weights.x*(1.-step(.5,abs(attr.x-1.)));
+   float theta=.505+.135*obj.x-.041*obj.y+.045*sin(phase+.5*obj.x);
+   theta=mix(theta,abs(attr.x-1.)<.5?.73:.19-.045*obj.y,weights.x);
+   theta=mix(theta,attr.x<.5?.70-.055*obj.y:.18-.05*obj.y,weights.y);
    vec3 pigment=mix(spectrum(theta),accent,smoothstep(.15,1.,morph));
    if(mode==1||edgePass){
-    color=vec4(edgePass?(.16+pigment*1.07)*(.74+nv*.24):vec3(.012,.021,.037)+pigment*.045,1.);
+    float glint=pow(.5+.5*cos(1.45*P.x+.95*P.y-1.7*phase),8.);
+    float face=abs(dot(n,view));
+    vec3 ink=pigment*(.85+.36*face+.44*glint)+.15*glint;
+    vec3 body=vec3(.008,.014,.008)+pigment*(.105+.14*(1.-face)+.10*glint+.49*glyph);
+    ink=mix(ink,body,.88*dial);
+    vec2 axis=attr.x<.5?vec2(0.,.7):vec2(attr.x<1.5?-2.42:2.42,-.82);
+    ink=mix(ink,body,weights.y*(1.-smoothstep(.02,.12,distance(obj.xz,axis))));
+    color=vec4(edgePass?ink:body,1.);
     return;
    }
    float side=dot(r,normalize(vec3(-.6,.87,.52)));
@@ -124,7 +149,7 @@ function initSolid() {
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
-  const { data, triangles, lines, centers, profile, count, width } = trefoil();
+  const { data, triangles, lines, centers, profile, count, width, watch, team } = monogram();
   const buffer = (kind, arr) => {
     const b = gl.createBuffer();
     gl.bindBuffer(kind, b);
@@ -144,6 +169,17 @@ function initSolid() {
   buffer(gl.ARRAY_BUFFER, centers);
   gl.enableVertexAttribArray(4);
   gl.vertexAttribPointer(4, 3, gl.FLOAT, false, 0, 0);
+  for (const [slot, pose] of [
+    [5, watch],
+    [7, team],
+  ]) {
+    buffer(gl.ARRAY_BUFFER, pose);
+    for (let i = 0; i < 2; i++) {
+      gl.enableVertexAttribArray(slot + i);
+      gl.vertexAttribPointer(slot + i, 3, gl.FLOAT, false, 24, 12 * i);
+    }
+  }
+  const weights = gl.getUniformLocation(program, 'weights');
   gl.uniform1i(gl.getUniformLocation(program, 'profileWidth'), width);
   const morph = gl.getUniformLocation(program, 'morph'),
     accent = gl.getUniformLocation(program, 'accent');
@@ -164,6 +200,7 @@ function initSolid() {
     gl.uniform3f(rot, x, y, z);
     gl.uniform1f(phase, t);
     gl.uniform1i(view, mode);
+    gl.uniform2f(weights, watchWeight, teamWeight);
     if (target && lastTarget !== target) {
       gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, count, 1, gl.RGBA, gl.FLOAT, target.sample(count));
       gl.uniform3fv(accent, target.rgb);
@@ -192,6 +229,8 @@ function initSolid() {
 }
 let target = null,
   spin = 0,
+  watchWeight = 0,
+  teamWeight = 0,
   travel = 0,
   render;
 try {
@@ -202,12 +241,19 @@ try {
 }
 function paint() {
   if (!render) return;
-  const t = clockTime + 1.72;
+  // Drift around a legible three-quarter view, then fold into the scroll path.
+  const t = clockTime;
+  const settle =
+    reduced || paused || spin !== 0 || watchWeight || teamWeight ? 0 : Math.exp(-3.6 * t);
+  const amplitude = 1 - 0.74 * teamWeight;
   render(
-    px + 0.29 * Math.cos(0.58 * t) + spin * 0.14,
-    py - 0.36 * Math.cos(0.68 * t) - spin * 0.18,
-    -0.19 + 0.17 * t + spin * 0.62,
-    t * 0.75,
+    px + amplitude * (0.22 + 0.15 * Math.sin(0.84 * t)) + 0.24 * spin - 0.4 * settle,
+    py + amplitude * (-0.24 + 0.19 * Math.sin(0.68 * t)) - 0.31 * spin - 1.24 * settle,
+    amplitude * (0.05 + 0.052 * Math.sin(0.62 * t)) +
+      0.12 * spin +
+      0.33 * settle -
+      0.24 * watchWeight,
+    0.8 * t + 1.4,
   );
 }
 function togglePause(stop) {
@@ -304,8 +350,8 @@ function frame(now) {
   stamp = now;
   if (!paused && !drag && !document.hidden && solid.clientWidth) {
     clockTime += dt;
-    px += vx * dt;
-    py += vy * dt;
+    px = (px + vx * dt) * Math.exp(-dt * 1.9);
+    py = (py + vy * dt) * Math.exp(-dt * 1.9);
     vx *= Math.exp(-dt * 5);
     vy *= Math.exp(-dt * 5);
     paint();

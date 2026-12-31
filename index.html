@@ -9,15 +9,15 @@
 
     <meta name="theme-color" content="#030405" />
     <title>Jason Boggess — Software Engineer</title>
-    <link rel="stylesheet" href="style.css" />
-    <script defer src="geometry.js"></script>
-    <script defer src="render.js"></script>
+    <link rel="stylesheet" href="style.css?v=jb1" />
+    <script defer src="geometry.js?v=jb1"></script>
+    <script defer src="render.js?v=jb1"></script>
     <script defer src="motion.js"></script>
     <script defer src="experiments.js"></script>
     <script defer src="lab.js"></script>
     <script defer src="demos.js"></script>
-    <script defer src="journey.js"></script>
-    <script defer src="site.js"></script>
+    <script defer src="journey.js?v=jb1"></script>
+    <script defer src="site.js?v=jb1"></script>
     <noscript
       ><style>
         main {
@@ -48,6 +48,12 @@
         .scene {
           background: url(assets/solid.png) center/contain no-repeat;
         }
+        #alexa .sculpture {
+          background-image: url(assets/watch-frame.png);
+        }
+        #leadership .sculpture {
+          background-image: url(assets/team-frame.png);
+        }
         .chapter .info {
           width: 100%;
         }
@@ -58,7 +64,7 @@
     <link rel="canonical" href="https://jasonboggess.com/" />
     <meta
       name="description"
-      content="Jason Boggess, Staff Software Engineer at Google. Bluetooth leadership, firmware, iOS, Android and web development. Try ten projects and explore patents."
+      content="Jason Boggess, Staff Software Engineer at Google. Bluetooth leadership, firmware, iOS, Android and web development. Explore 11 projects and patents."
     />
     <meta property="og:site_name" content="Jason Boggess" />
     <meta property="og:type" content="website" />
@@ -66,7 +72,7 @@
     <meta property="og:title" content="Jason Boggess — Software Engineer" />
     <meta
       property="og:description"
-      content="Jason Boggess, Staff Software Engineer at Google. Bluetooth leadership, firmware, iOS, Android and web development. Try ten projects and explore patents."
+      content="Jason Boggess, Staff Software Engineer at Google. Bluetooth leadership, firmware, iOS, Android and web development. Explore 11 projects and patents."
     />
     <meta property="og:image" content="https://jasonboggess.com/assets/cards/home.jpg" />
     <meta property="og:image:alt" content="Jason Boggess — Software Engineer" />
@@ -108,6 +114,11 @@
           ]
         },
         "hasPart": [
+          {
+            "@type": "WebPage",
+            "name": "Alexa on Fitbit",
+            "url": "https://jasonboggess.com/projects/fitbit-alexa/"
+          },
           {
             "@type": "WebPage",
             "name": "Home Energy",
@@ -204,7 +215,7 @@
               >
             </p>
             <div class="project-actions">
-              <a href="#energy" class="go"
+              <a href="#alexa" class="go"
                 >Scroll to explore <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></svg
               ></a>
               <a class="notes" href="experience/">My experience</a>
@@ -215,9 +226,37 @@
               id="solid"
               tabindex="0"
               role="img"
-              aria-label="A single machined trefoil knot. Drag or use the arrow keys to rotate. Double-click to reset."
+              aria-label="Jason’s 3D JB monogram. Drag or use the arrow keys to rotate. Double-click to reset."
             ></canvas>
           </div>
+        </section>
+        <section data-accent="#ff9a45" class="chapter" id="alexa" aria-label="Alexa on Fitbit">
+          <div class="info">
+            <div class="kicker">Fitbit Versa 2 · iOS + Android</div>
+            <h2>Alexa on<br />Fitbit</h2>
+            <p>
+              I was the sole mobile engineer for Fitbit’s first Alexa integration. I built the voice
+              client in the Fitbit app for iOS and Android.
+            </p>
+            <a class="go" href="projects/fitbit-alexa/">Try the watch demo ↗</a>
+          </div>
+          <div
+            class="sculpture"
+            role="img"
+            aria-label="A wireframe smartwatch with a Bluetooth symbol"
+          ></div>
+        </section>
+        <section data-accent="#9aff68" class="chapter" id="leadership" aria-label="How I Lead">
+          <div class="info">
+            <div class="kicker">Google · Engineering leadership</div>
+            <h2>How I Lead</h2>
+            <p>
+              I co-led unit testing across Fitbit’s Android and iOS apps. Today I help engineers
+              across my group use AI to triage bugs and debug code.
+            </p>
+            <a class="go" href="experience/#leadership">My approach to leadership ↗</a>
+          </div>
+          <div class="sculpture" role="img" aria-label="Three figures standing together"></div>
         </section>
         <section data-accent="#ffac58" class="chapter" id="energy" aria-label="Home Energy">
           <div class="info">
@@ -521,8 +560,9 @@
             <div class="kicker">About <span class="signature" aria-hidden="true"></span></div>
             <h2>Hi, I’m Jason<span>.</span></h2>
             <p>
-              I lead Bluetooth development across firmware, iOS and Android. If you’re building a
-              connected product, I’d love to hear what you’re working on.
+              I live in Colorado. At work I connect watches to phones. At home I write software to
+              manage solar power and draw tigers with a single line. Building a connected product?
+              I’d love to hear about it.
             </p>
             <div class="project-actions">
               <a class="go" href="https://www.linkedin.com/in/jason-boggess/">LinkedIn ↗</a
@@ -566,7 +606,7 @@
     </main>
     <nav class="rail" aria-label="Jump to a section"></nav>
     <footer>
-      <a id="step" href="#energy"><span>Next project</span><span aria-hidden="true">↓</span></a>
+      <a id="step" href="#alexa"><span>Next section</span><span aria-hidden="true">↓</span></a>
       <span class="place"><i></i> Colorado <time></time></span>
       <div class="actions">
         <div class="hint">
@@ -574,7 +614,7 @@
             <path d="M9 4C5 5 2 8 2 11c0 4 4 7 10 7s10-3 10-7c0-3-2-5-6-7M9 14l4 4-4 4" /></svg
           >Drag to rotate
         </div>
-        <button id="wire" aria-label="Wireframe" aria-pressed="false" title="Toggle wireframe">
+        <button id="wire" aria-label="Wireframe" aria-pressed="true" title="Toggle wireframe">
           <svg viewBox="0 0 24 24">
             <path d="M12 2 2.8 7.1v9.8L12 22l9.2-5.1V7.1ZM12 12 2.8 7.1M12 12l9.2-4.9M12 12v10" />
             <path stroke-dasharray="1.75 2.8" d="M12 2v10l-9.2 4.9M12 12l9.2 4.9" />

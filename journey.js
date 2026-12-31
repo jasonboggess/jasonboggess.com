@@ -1,5 +1,5 @@
 // Every contour is defined in local coordinates of the live project preview.
-// Re-sample by distance so each cross-section of the trefoil has a stable destination.
+// Re-sample by distance so each cross-section of the monogram has a stable destination.
 const journey = (() => {
   const selector = { energy: '#solar', chat: '.bubble', calculator: '.bars', work: '.drawing' };
   const tau = 2 * Math.PI;
@@ -111,10 +111,13 @@ const journey = (() => {
   function frameFor(ch) {
     const hero = ch.id === 'home',
       end = ch.id === 'about';
-    const el = ch.querySelector(hero ? '.scene' : end ? '.signature' : selector[ch.id] || 'canvas');
+    const sculpture = ch.querySelector('.sculpture');
+    const el =
+      sculpture ||
+      ch.querySelector(hero ? '.scene' : end ? '.signature' : selector[ch.id] || 'canvas');
     const rect = el.getBoundingClientRect();
     const { width: w, height: h } = rect;
-    const size = hero || end ? w : Math.max(w, h) * 1.26;
+    const size = hero || end || sculpture ? w : Math.max(w, h) * 1.26;
     const rgb = ch.dataset.accent
       ?.slice(1)
       .match(/../g)
@@ -156,13 +159,14 @@ const journey = (() => {
   const lerp = (a, b, f) => a + (b - a) * f;
   const original = solid.parentElement;
   function layout() {
+    document.body.classList.toggle('static-figures', !render || flow || reduced);
     if (!render || flow || reduced) {
       if (solid.parentElement !== original) original.append(solid);
       solid.removeAttribute('style');
       solid.inert = false;
       solid.tabIndex = 0;
       target = null;
-      spin = travel = 0;
+      spin = travel = watchWeight = teamWeight = 0;
       paint();
       setSolidVisible(true);
       return;
@@ -177,10 +181,15 @@ const journey = (() => {
     if (flow || reduced || !render) return;
     const i = Math.round(p),
       dist = Math.abs(p - i);
-    const isKnot = i === 0 || i === last;
-    const opacity = isKnot ? 1 : smooth(0.055, 0.21, dist);
+    const isSculpture = i <= 2 || i === last;
+    const opacity = isSculpture ? 1 : smooth(0.055, 0.21, dist);
     const f = frames[i];
     const k = smooth(0.16, 0.5, dist);
+    // Let the same three ribbons turn into the bezel, rune and strap, then the team.
+    const first = smooth(0.17, 0.83, p);
+    const second = smooth(1.17, 1.83, p);
+    watchWeight = first - second;
+    teamWeight = second * (1 - smooth(2.11, 2.5, p));
     const size = lerp(f.size, Math.min(innerWidth * 0.76, innerHeight * 0.72), k);
     const x = lerp(f.x, innerWidth / 2, k),
       y = lerp(f.y, innerHeight / 2, k);
@@ -196,10 +205,10 @@ const journey = (() => {
     solid.style.pointerEvents = p < 0.16 ? 'auto' : 'none';
     solid.tabIndex = p < 0.16 ? 0 : -1;
     solid.inert = p >= 0.16;
-    setSolidVisible(p < 0.04 || p > last - 0.04);
+    setSolidVisible((p < 2.1 && dist < 0.1) || p > last - 0.04);
     if (opacity === 0) return;
-    target = isKnot ? null : f;
-    travel = isKnot ? 0 : 1 - smooth(0.145, 0.495, dist);
+    target = isSculpture ? null : f;
+    travel = isSculpture ? 0 : 1 - smooth(0.145, 0.495, dist);
     spin = Math.sin(p * Math.PI);
     paint();
   }

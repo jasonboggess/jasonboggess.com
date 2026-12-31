@@ -11,7 +11,7 @@ setInterval(setClock, 15000);
 
 // One native scroll distance drives the camera, copy, controls and navigation.
 const chapters = Array.from(document.querySelectorAll('.chapter'));
-const colors = chapters.map((chapter) => chapter.dataset.accent || '#82cbff');
+const colors = chapters.map((chapter) => chapter.dataset.accent || '#95f86d');
 const rail = $('.rail'),
   step = $('#step'),
   footer = $('footer');
@@ -39,17 +39,27 @@ function changeChapter(index) {
   });
   document.documentElement.style.setProperty('--acid', colors[index]);
   for (const a of document.querySelectorAll('header nav a')) {
-    if ((a.id === 'browse' && index > 0 && index < last) || (a.hash === '#about' && index === last))
+    if (
+      (a.id === 'browse' && index > 0 && index < last && chapters[index].id !== 'leadership') ||
+      (a.getAttribute('href') === 'experience/' && chapters[index].id === 'leadership') ||
+      (a.hash === '#about' && index === last)
+    )
       a.setAttribute('aria-current', 'location');
     else a.removeAttribute('aria-current');
   }
   step.hidden = !index;
   step.href = stops[(index + 1) % stops.length].hash;
   step.firstElementChild.textContent =
-    index === last ? 'Back to top' : index === last - 1 ? 'About' : 'Next project';
+    index === last
+      ? 'Back to top'
+      : index === last - 1
+        ? 'About'
+        : index === 1
+          ? 'How I Lead'
+          : 'Next project';
   step.lastElementChild.textContent = index === last ? '↑' : '↓';
   footer.classList.toggle('inside', !!index);
-  $('.actions').hidden = !!index;
+  $('.actions').hidden = index > 0 && (index > 2 || reduced || flow);
 }
 function position(el, opacity, transform) {
   el.style.opacity = opacity;
