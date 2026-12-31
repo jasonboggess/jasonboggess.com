@@ -105,7 +105,7 @@
       }
     </script>
     <link rel="icon" href="../../icon.svg" />
-    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../style.css?v=paths1" />
     <script defer src="../../motion.js"></script>
     <script defer src="../../experiments.js"></script>
     <script defer src="../../demos.js"></script>
@@ -128,15 +128,18 @@
           />
         </svg>
       </a>
-      <nav>
-        <a href="../">Projects</a><a href="../../experience/">Experience</a
-        ><a href="https://www.linkedin.com/in/jason-boggess/">LinkedIn ↗</a>
+      <nav aria-label="Main">
+        <a href="../../experience/" data-pillar="experience" aria-current="page"
+          ><span>Professional </span>Work</a
+        ><a href="../../personal/" data-pillar="personal">Personal<span> Projects</span></a
+        ><a href="../../leadership/" data-pillar="leadership">How I Lead</a
+        ><a href="https://www.linkedin.com/in/jason-boggess/" class="out">LinkedIn ↗</a>
       </nav>
     </header>
     <main>
       <section class="feature" id="thesis">
         <div>
-          <div class="kicker">MIT master’s thesis · 2012</div>
+          <div class="kicker">Research · MIT master’s thesis · 2012</div>
           <h1>Portable retinal imaging</h1>
           <p>
             At the MIT Media Lab, our team built a prototype with a small camera, a light source and
@@ -176,8 +179,8 @@
         <p>
           My 2012 S.M. thesis in Electrical Engineering and Computer Science was
           <cite>Integrated computational system for portable retinal imaging</cite>, advised by
-            Ramesh Raskar. Our team’s retinal imaging work won an MIT IDEAS Global Challenge award
-            and first place in the CIMIT Primary Health Care Prize that year.
+          Ramesh Raskar. Our team’s retinal imaging work won an MIT IDEAS Global Challenge award and
+          first place in the CIMIT Primary Health Care Prize that year.
         </p>
         <h2>Granted patent</h2>
         <p>
@@ -201,7 +204,8 @@
         ><a href="https://www.linkedin.com/in/jason-boggess/">Connect on LinkedIn ↗</a>
       </aside>
       <nav aria-label="More projects" class="next">
-        <a href="../../#thesis">Portfolio</a><a href="../mole-detective/">Next · Mole Detective</a>
+        <a href="../#research">All projects</a
+        ><a href="../mole-detective/">Next · Mole Detective</a>
       </nav>
     </main>
   </body>

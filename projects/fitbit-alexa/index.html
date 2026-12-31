@@ -62,7 +62,7 @@
       }
     </script>
     <link rel="icon" href="../../icon.svg" />
-    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../style.css?v=paths1" />
     <link rel="stylesheet" href="watch.css" />
     <script defer src="watch.js"></script>
   </head>
@@ -77,15 +77,18 @@
           />
         </svg>
       </a>
-      <nav>
-        <a href="../">Projects</a><a href="../../experience/">Experience</a
-        ><a href="https://www.linkedin.com/in/jason-boggess/">LinkedIn ↗</a>
+      <nav aria-label="Main">
+        <a href="../../experience/" data-pillar="experience" aria-current="page"
+          ><span>Professional </span>Work</a
+        ><a href="../../personal/" data-pillar="personal">Personal<span> Projects</span></a
+        ><a href="../../leadership/" data-pillar="leadership">How I Lead</a
+        ><a href="https://www.linkedin.com/in/jason-boggess/" class="out">LinkedIn ↗</a>
       </nav>
     </header>
     <main>
       <section class="feature" id="demo" aria-labelledby="title">
         <div>
-          <div class="kicker">Fitbit Versa 2 · iOS + Android</div>
+          <div class="kicker">Professional work · Fitbit</div>
           <h1 id="title">Alexa on Fitbit</h1>
           <p>
             I built the Alexa client inside the Fitbit app for iOS and Android. I was the sole
@@ -219,7 +222,7 @@
             href="https://blog.google/products-and-platforms/devices/fitbit/fitbit-launches-versa-2/"
             >Fitbit’s launch announcement ↗</a
           >
-          <a href="../../experience/#leadership">How I Lead ↗</a>
+          <a href="../../leadership/">How I Lead ↗</a>
         </div>
       </article>
       <aside class="byline">
@@ -228,8 +231,7 @@
         ><a href="https://www.linkedin.com/in/jason-boggess/">Connect on LinkedIn ↗</a>
       </aside>
       <nav aria-label="More projects" class="next">
-        <a href="../wearables/">← Wearables</a>
-        <a href="../retinal-imaging/">Next · Portable retinal imaging</a>
+        <a href="../wearables/">← Wearables</a> <a href="../../leadership/">How I Lead →</a>
       </nav>
     </main>
   </body>

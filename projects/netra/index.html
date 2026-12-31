@@ -62,7 +62,7 @@
       }
     </script>
     <link rel="icon" href="../../icon.svg" />
-    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../style.css?v=paths1" />
     <script defer src="../../motion.js"></script>
     <script defer src="../../experiments.js"></script>
     <script defer src="../../lab.js"></script>
@@ -86,15 +86,18 @@
           />
         </svg>
       </a>
-      <nav>
-        <a href="../">Projects</a><a href="../../experience/">Experience</a
-        ><a href="https://www.linkedin.com/in/jason-boggess/">LinkedIn ↗</a>
+      <nav aria-label="Main">
+        <a href="../../experience/" data-pillar="experience" aria-current="page"
+          ><span>Professional </span>Work</a
+        ><a href="../../personal/" data-pillar="personal">Personal<span> Projects</span></a
+        ><a href="../../leadership/" data-pillar="leadership">How I Lead</a
+        ><a href="https://www.linkedin.com/in/jason-boggess/" class="out">LinkedIn ↗</a>
       </nav>
     </header>
     <main>
       <section class="feature" id="netra">
         <div>
-          <div class="kicker">MIT Media Lab · Camera Culture</div>
+          <div class="kicker">Research · MIT Media Lab · Camera Culture</div>
           <h1>NETRA</h1>
           <p>
             At the MIT Media Lab, I worked on NETRA. We paired a phone display with a small optical
@@ -145,8 +148,7 @@
         ><a href="https://www.linkedin.com/in/jason-boggess/">Connect on LinkedIn ↗</a>
       </aside>
       <nav aria-label="More projects" class="next">
-        <a href="../../#netra">Portfolio</a
-        ><a href="../branches-and-beams/">Next · Branches &amp; Beams</a>
+        <a href="../#research">All projects</a><a href="../../leadership/">How I Lead →</a>
       </nav>
     </main>
   </body>

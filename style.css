@@ -838,6 +838,9 @@ input[type='range'] {
     position: relative;
     overflow: visible;
   }
+  .stage {
+    overflow-x: clip;
+  }
   .chapter {
     min-height: 100svh;
     padding-block: 77px;
@@ -1197,10 +1200,6 @@ input[type='range'] {
   }
 }
 @media (max-width: 800px) and (orientation: portrait), (max-width: 640px) {
-  header nav {
-    gap: 3vw;
-    font-size: clamp(12px, 3.35vw, 15px);
-  }
   header .out svg {
     display: none;
   }
@@ -1329,21 +1328,6 @@ input[type='range'] {
   grid-template-columns: 4fr 6fr;
   gap: 5vw;
 }
-.leadership-intro p {
-  margin: 1.2em 0 0;
-  max-width: 34ch;
-}
-#leadership h2::after {
-  content: '.';
-  color: var(--acid);
-}
-@media (min-width: 801px) and (min-height: 560px) {
-  .leadership-intro {
-    position: sticky;
-    top: 10vh;
-    align-self: start;
-  }
-}
 .evidence h3 {
   font-size: clamp(26px, 2.4vw, 52px);
   letter-spacing: -0.055em;
@@ -1420,7 +1404,7 @@ input[type='range'] {
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
-.tile-caption h2 {
+.tile-caption :is(h2, h3) {
   font-size: clamp(22px, 2.45vw, 55px);
   letter-spacing: -0.045em;
   margin: 10px 0;
@@ -1446,7 +1430,7 @@ input[type='range'] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4vw 2.25vw;
   }
-  .tile-caption h2 {
+  .tile-caption :is(h2, h3) {
     font-size: min(1.87vw, 43px);
   }
 }
@@ -1480,7 +1464,7 @@ input[type='range'] {
   .tiles {
     grid-template-columns: 1fr;
   }
-  .tile-caption h2 {
+  .tile-caption :is(h2, h3) {
     font-size: 7vw;
   }
   #intro .project-actions {
@@ -1552,7 +1536,7 @@ input[type='range'] {
 .filters button:hover {
   border-color: var(--acid);
 }
-.filters + .tiles {
+.collection .tiles {
   margin-top: 4svh;
 }
 .tiles li:not([hidden]) {
@@ -1602,4 +1586,54 @@ input[type='range'] {
 }
 footer.inside .hint {
   display: none;
+}
+
+header nav a {
+  white-space: nowrap;
+}
+@media (max-width: 780px) {
+  header nav a[data-pillar] span {
+    display: none;
+  }
+}
+@media (max-width: 455px) {
+  header nav {
+    gap: 3vw;
+    font-size: clamp(12px, 3.35vw, 15px);
+  }
+}
+.team-art {
+  display: block;
+  width: min(100%, 52svh);
+  justify-self: center;
+}
+.personal > main > p {
+  max-width: 54ch;
+}
+.personal .tiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tour {
+  display: inline-block;
+  margin-top: 1.3em;
+}
+.collection {
+  margin-top: clamp(42px, 6vw, 90px);
+  border-top: 1px solid #383b45;
+  padding-top: 2rem;
+}
+.collection > h2 {
+  font-size: clamp(30px, 3.3vw, 72px);
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+@media (max-width: 800px) {
+  .team-art {
+    width: min(78%, 34svh);
+  }
+}
+@media (max-width: 640px) {
+  .personal .tiles {
+    grid-template-columns: 1fr;
+  }
 }

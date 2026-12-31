@@ -10,7 +10,14 @@ setClock();
 setInterval(setClock, 15000);
 
 // One native scroll distance drives the camera, copy, controls and navigation.
-const chapters = Array.from(document.querySelectorAll('.chapter'));
+const fullTour =
+  new URLSearchParams(location.search).get('tour') === 'all' ||
+  document.getElementById(location.hash.slice(1))?.hasAttribute('data-extended');
+const chapters = Array.from(document.querySelectorAll('.chapter')).filter((chapter) => {
+  chapter.hidden = !fullTour && chapter.hasAttribute('data-extended');
+  return !chapter.hidden;
+});
+const teamIndex = chapters.findIndex((chapter) => chapter.id === 'leadership');
 const colors = chapters.map((chapter) => chapter.dataset.accent || '#95f86d');
 const rail = $('.rail'),
   step = $('#step'),
@@ -38,28 +45,25 @@ function changeChapter(index) {
     else stop.removeAttribute('aria-current');
   });
   document.documentElement.style.setProperty('--acid', colors[index]);
-  for (const a of document.querySelectorAll('header nav a')) {
-    if (
-      (a.id === 'browse' && index > 0 && index < last && chapters[index].id !== 'leadership') ||
-      (a.getAttribute('href') === 'experience/' && chapters[index].id === 'leadership') ||
-      (a.hash === '#about' && index === last)
-    )
-      a.setAttribute('aria-current', 'location');
+  const chapter = chapters[index];
+  for (const a of document.querySelectorAll('header nav [data-pillar]')) {
+    if (a.dataset.pillar === chapter.dataset.pillar) a.setAttribute('aria-current', 'location');
     else a.removeAttribute('aria-current');
   }
   step.hidden = !index;
-  step.href = stops[(index + 1) % stops.length].hash;
-  step.firstElementChild.textContent =
-    index === last
-      ? 'Back to top'
-      : index === last - 1
-        ? 'About'
-        : index === 1
-          ? 'How I Lead'
-          : 'Next project';
+  const next = (index + 1) % stops.length;
+  step.href = stops[next].hash;
+  const labels = {
+    home: 'Back to top',
+    about: 'About',
+    leadership: 'How I Lead',
+    energy: 'Personal projects',
+    thesis: 'Research',
+  };
+  step.firstElementChild.textContent = labels[chapters[next].id] || 'Next project';
   step.lastElementChild.textContent = index === last ? '↑' : '↓';
   footer.classList.toggle('inside', !!index);
-  $('.actions').hidden = index > 0 && (index > 2 || reduced || flow);
+  $('.actions').hidden = index > 0 && (!chapter.querySelector('.sculpture') || reduced || flow);
 }
 function position(el, opacity, transform) {
   el.style.opacity = opacity;
@@ -142,6 +146,11 @@ function go(index, instant = false) {
 function restore() {
   if (['#news', '#bio', '#research', '#contact'].includes(location.hash)) {
     location.replace('archive/2012/' + location.hash);
+    return;
+  }
+  // A legacy deep link may be entered while the shorter tour is already open.
+  if (document.getElementById(location.hash.slice(1))?.matches('.chapter[hidden]')) {
+    location.reload();
     return;
   }
   const to = stops.findIndex((a) => a.hash === location.hash);

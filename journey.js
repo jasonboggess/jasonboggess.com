@@ -181,15 +181,15 @@ const journey = (() => {
     if (flow || reduced || !render) return;
     const i = Math.round(p),
       dist = Math.abs(p - i);
-    const isSculpture = i <= 2 || i === last;
+    const isSculpture = i <= 1 || i === teamIndex || i === last;
     const opacity = isSculpture ? 1 : smooth(0.055, 0.21, dist);
     const f = frames[i];
     const k = smooth(0.16, 0.5, dist);
     // Let the same three ribbons turn into the bezel, rune and strap, then the team.
     const first = smooth(0.17, 0.83, p);
-    const second = smooth(1.17, 1.83, p);
-    watchWeight = first - second;
-    teamWeight = second * (1 - smooth(2.11, 2.5, p));
+    const second = smooth(teamIndex - 0.83, teamIndex - 0.17, p);
+    watchWeight = first - smooth(1.17, 1.83, p);
+    teamWeight = second * (1 - smooth(teamIndex + 0.11, teamIndex + 0.5, p));
     const size = lerp(f.size, Math.min(innerWidth * 0.76, innerHeight * 0.72), k);
     const x = lerp(f.x, innerWidth / 2, k),
       y = lerp(f.y, innerHeight / 2, k);
@@ -205,7 +205,7 @@ const journey = (() => {
     solid.style.pointerEvents = p < 0.16 ? 'auto' : 'none';
     solid.tabIndex = p < 0.16 ? 0 : -1;
     solid.inert = p >= 0.16;
-    setSolidVisible((p < 2.1 && dist < 0.1) || p > last - 0.04);
+    setSolidVisible(isSculpture && dist < 0.1);
     if (opacity === 0) return;
     target = isSculpture ? null : f;
     travel = isSculpture ? 0 : 1 - smooth(0.145, 0.495, dist);
@@ -218,7 +218,7 @@ const journey = (() => {
     invalidate() {
       if (frames.length) {
         const i = chapters.findIndex((ch) => ch.id === 'calculator');
-        frames[i] = frameFor(chapters[i]);
+        if (i >= 0) frames[i] = frameFor(chapters[i]);
       }
     },
   };

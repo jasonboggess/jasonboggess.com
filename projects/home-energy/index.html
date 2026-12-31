@@ -68,7 +68,7 @@
       }
     </script>
     <link rel="icon" href="../../icon.svg" />
-    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../style.css?v=paths1" />
     <script defer src="../../motion.js"></script>
     <script defer src="../../experiments.js"></script>
     <script defer src="../../demos.js"></script>
@@ -91,15 +91,18 @@
           />
         </svg>
       </a>
-      <nav>
-        <a href="../">Projects</a><a href="../../experience/">Experience</a
-        ><a href="https://www.linkedin.com/in/jason-boggess/">LinkedIn ↗</a>
+      <nav aria-label="Main">
+        <a href="../../experience/" data-pillar="experience"><span>Professional </span>Work</a
+        ><a href="../../personal/" data-pillar="personal" aria-current="page"
+          >Personal<span> Projects</span></a
+        ><a href="../../leadership/" data-pillar="leadership">How I Lead</a
+        ><a href="https://www.linkedin.com/in/jason-boggess/" class="out">LinkedIn ↗</a>
       </nav>
     </header>
     <main>
       <section class="feature" id="energy">
         <div>
-          <div class="kicker">Battery software</div>
+          <div class="kicker">Personal Projects · Battery software</div>
           <h1>Home Energy</h1>
           <p>
             A full battery at sunrise leaves little room for rooftop solar. An empty one leaves
@@ -139,7 +142,7 @@
         ><a href="https://www.linkedin.com/in/jason-boggess/">Connect on LinkedIn ↗</a>
       </aside>
       <nav aria-label="More projects" class="next">
-        <a href="../../#energy">Portfolio</a
+        <a href="../#personal">All projects</a
         ><a href="../let-me-ask-chat/">Next · Let Me Ask Chat For You</a>
       </nav>
     </main>

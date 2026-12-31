@@ -9,15 +9,15 @@
 
     <meta name="theme-color" content="#030405" />
     <title>Jason Boggess — Software Engineer</title>
-    <link rel="stylesheet" href="style.css?v=jb1" />
+    <link rel="stylesheet" href="style.css?v=paths1" />
     <script defer src="geometry.js?v=jb1"></script>
     <script defer src="render.js?v=jb1"></script>
     <script defer src="motion.js"></script>
     <script defer src="experiments.js"></script>
     <script defer src="lab.js"></script>
     <script defer src="demos.js"></script>
-    <script defer src="journey.js?v=jb1"></script>
-    <script defer src="site.js?v=jb1"></script>
+    <script defer src="journey.js?v=paths1"></script>
+    <script defer src="site.js?v=paths1"></script>
     <noscript
       ><style>
         main {
@@ -64,7 +64,7 @@
     <link rel="canonical" href="https://jasonboggess.com/" />
     <meta
       name="description"
-      content="Jason Boggess, Staff Software Engineer at Google. Bluetooth leadership, firmware, iOS, Android and web development. Explore 11 projects and patents."
+      content="Jason Boggess, Staff Software Engineer at Google. Explore my professional work in Bluetooth, firmware, iOS and Android, my personal projects and how I lead engineering teams."
     />
     <meta property="og:site_name" content="Jason Boggess" />
     <meta property="og:type" content="website" />
@@ -72,7 +72,7 @@
     <meta property="og:title" content="Jason Boggess — Software Engineer" />
     <meta
       property="og:description"
-      content="Jason Boggess, Staff Software Engineer at Google. Bluetooth leadership, firmware, iOS, Android and web development. Explore 11 projects and patents."
+      content="Jason Boggess, Staff Software Engineer at Google. Explore my professional work in Bluetooth, firmware, iOS and Android, my personal projects and how I lead engineering teams."
     />
     <meta property="og:image" content="https://jasonboggess.com/assets/cards/home.jpg" />
     <meta property="og:image:alt" content="Jason Boggess — Software Engineer" />
@@ -116,28 +116,13 @@
         "hasPart": [
           {
             "@type": "WebPage",
-            "name": "Alexa on Fitbit",
-            "url": "https://jasonboggess.com/projects/fitbit-alexa/"
-          },
-          {
-            "@type": "WebPage",
-            "name": "Home Energy",
-            "url": "https://jasonboggess.com/projects/home-energy/"
-          },
-          {
-            "@type": "WebPage",
-            "name": "Let Me Ask Chat For You",
-            "url": "https://jasonboggess.com/projects/let-me-ask-chat/"
-          },
-          {
-            "@type": "WebPage",
-            "name": "The Ultimate Calculator",
-            "url": "https://jasonboggess.com/projects/ultimate-calculator/"
-          },
-          {
-            "@type": "WebPage",
             "name": "Wearables",
             "url": "https://jasonboggess.com/projects/wearables/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Alexa on Fitbit",
+            "url": "https://jasonboggess.com/projects/fitbit-alexa/"
           },
           {
             "@type": "WebPage",
@@ -166,13 +151,38 @@
           },
           {
             "@type": "WebPage",
+            "name": "Home Energy",
+            "url": "https://jasonboggess.com/projects/home-energy/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Let Me Ask Chat For You",
+            "url": "https://jasonboggess.com/projects/let-me-ask-chat/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "The Ultimate Calculator",
+            "url": "https://jasonboggess.com/projects/ultimate-calculator/"
+          },
+          {
+            "@type": "WebPage",
             "name": "Branches & Beams",
             "url": "https://jasonboggess.com/projects/branches-and-beams/"
           },
           {
             "@type": "WebPage",
-            "name": "Engineering experience and patents",
+            "name": "Professional work and patents",
             "url": "https://jasonboggess.com/experience/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Personal projects",
+            "url": "https://jasonboggess.com/personal/"
+          },
+          {
+            "@type": "WebPage",
+            "name": "How I Lead",
+            "url": "https://jasonboggess.com/leadership/"
           },
           {
             "@type": "WebPage",
@@ -196,12 +206,11 @@
           />
         </svg>
       </a>
-      <nav>
-        <a href="projects/" id="browse">Projects</a><a href="experience/">Experience</a
-        ><a href="#about">About</a>
-        <a href="https://www.linkedin.com/in/jason-boggess/" class="out"
-          >LinkedIn <svg viewBox="0 0 24 24"><path d="m5 19 14-14M5 5h14v14" /></svg
-        ></a>
+      <nav aria-label="Main">
+        <a href="experience/" data-pillar="experience"><span>Professional </span>Work</a
+        ><a href="personal/" data-pillar="personal">Personal<span> Projects</span></a
+        ><a href="leadership/" data-pillar="leadership">How I Lead</a
+        ><a href="https://www.linkedin.com/in/jason-boggess/" class="out">LinkedIn ↗</a>
       </nav>
     </header>
     <main>
@@ -211,14 +220,14 @@
             <h1>Jason<br />Boggess<span>.</span></h1>
             <p>
               Staff Software Engineer at Google.<br /><span
-                >Bluetooth, iOS, Android and embedded C.</span
+                >I lead Bluetooth engineering across firmware, iOS and Android.</span
               >
             </p>
             <div class="project-actions">
               <a href="#alexa" class="go"
                 >Scroll to explore <svg viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7" /></svg
               ></a>
-              <a class="notes" href="experience/">My experience</a>
+              <a class="notes" href="projects/">All projects</a>
             </div>
           </div>
           <div class="scene">
@@ -230,9 +239,15 @@
             ></canvas>
           </div>
         </section>
-        <section data-accent="#ff9a45" class="chapter" id="alexa" aria-label="Alexa on Fitbit">
+        <section
+          data-pillar="experience"
+          data-accent="#ff9a45"
+          class="chapter"
+          id="alexa"
+          aria-label="Alexa on Fitbit"
+        >
           <div class="info">
-            <div class="kicker">Fitbit Versa 2 · iOS + Android</div>
+            <div class="kicker">Professional work · Fitbit</div>
             <h2>Alexa on<br />Fitbit</h2>
             <p>
               I was the sole mobile engineer for Fitbit’s first Alexa integration. I built the voice
@@ -246,105 +261,16 @@
             aria-label="A wireframe smartwatch with a Bluetooth symbol"
           ></div>
         </section>
-        <section data-accent="#9aff68" class="chapter" id="leadership" aria-label="How I Lead">
-          <div class="info">
-            <div class="kicker">Google · Engineering leadership</div>
-            <h2>How I Lead</h2>
-            <p>
-              I co-led unit testing across Fitbit’s Android and iOS apps. Today I help engineers
-              across my group use AI to triage bugs and debug code.
-            </p>
-            <a class="go" href="experience/#leadership">My approach to leadership ↗</a>
-          </div>
-          <div class="sculpture" role="img" aria-label="Three figures standing together"></div>
-        </section>
-        <section data-accent="#ffac58" class="chapter" id="energy" aria-label="Home Energy">
-          <div class="info">
-            <div class="kicker">01 / Home automation</div>
-            <h2>Home<br />Energy</h2>
-            <p>
-              My software decides how much power to keep in the home battery using weather, solar
-              output and demand. Slide through a simulated day.
-            </p>
-            <a class="go" href="projects/home-energy/">How it works</a>
-          </div>
-          <div class="demo energy">
-            <canvas width="1440" height="1000" id="solar" aria-hidden="true"></canvas>
-            <div class="readout"><time id="hour"></time><output for="sun"></output></div>
-            <input
-              id="sun"
-              aria-label="Hour of simulated day"
-              type="range"
-              min="6"
-              max="20"
-              step=".25"
-              value="15"
-            />
-            <div class="ends"><span>6 AM</span><span>Simulated output</span><span>8 PM</span></div>
-          </div>
-        </section>
         <section
-          data-accent="#c7a3ff"
+          data-pillar="experience"
+          data-extended="true"
+          data-accent="#5affd3"
           class="chapter"
-          id="chat"
-          aria-label="Let Me Ask Chat For You"
+          id="wearables"
+          aria-label="Wearables"
         >
           <div class="info">
-            <div class="kicker">02 / Web experiment</div>
-            <h2>Let Me Ask<br />Chat For You</h2>
-            <p>
-              For that friend who could’ve just asked AI. I built a tiny app that turns their
-              question into a shareable walkthrough.
-            </p>
-            <div class="project-actions">
-              <a class="go" href="https://lmvtfy.ai/">Make a link ↗</a
-              ><a class="notes" href="projects/let-me-ask-chat/">Details</a>
-            </div>
-          </div>
-          <div class="demo chat">
-            <div class="bubble" aria-live="polite">
-              <span></span>
-              <p></p>
-            </div>
-            <button class="random">Another question <b>↻</b></button>
-          </div>
-        </section>
-        <section
-          data-accent="#57f4cd"
-          class="chapter"
-          id="calculator"
-          aria-label="The Ultimate Calculator"
-        >
-          <div class="info">
-            <div class="kicker">03 / Financial tools</div>
-            <h2>The Ultimate<br />Calculator</h2>
-            <p>
-              I built six calculators for decisions like renting versus buying. Try a quick
-              experiment with a year of weekly savings.
-            </p>
-            <div class="project-actions">
-              <a class="go" href="https://theultimatecalculator.com/">Open the calculators ↗</a
-              ><a class="notes" href="projects/ultimate-calculator/">Details</a>
-            </div>
-          </div>
-          <div class="demo cash">
-            <div class="total">After 52 weeks<output for="saving"></output></div>
-            <div class="bars" aria-hidden="true"></div>
-            <input
-              id="saving"
-              aria-label="Dollars saved per week"
-              type="range"
-              min="5"
-              max="150"
-              step="5"
-              value="65"
-            />
-            <div class="ends"><span>$5</span><strong></strong><span>$150</span></div>
-          </div>
-        </section>
-        <section data-accent="#5affd3" class="chapter" id="wearables" aria-label="Wearables">
-          <div class="info">
-            <div class="kicker">04 / Fitbit + Google</div>
+            <div class="kicker">Professional work · Wearables</div>
             <h2>Wearables</h2>
             <p>
               I helped bring replies to Fitbit watches. Disconnect the phone, send a reply from the
@@ -369,13 +295,15 @@
           </div>
         </section>
         <section
+          data-pillar="experience"
+          data-extended="true"
           data-accent="#ff926a"
           class="chapter"
           id="thesis"
           aria-label="Portable retinal imaging"
         >
           <div class="info">
-            <div class="kicker">05 / MIT master’s thesis · 2012</div>
+            <div class="kicker">Research · MIT</div>
             <h2>Portable<br />retinal imaging</h2>
             <p>
               Our team built a camera into a pair of sunglasses. For my MIT thesis, I wrote software
@@ -403,13 +331,15 @@
           </div>
         </section>
         <section
+          data-pillar="experience"
+          data-extended="true"
           data-accent="#ffa480"
           class="chapter"
           id="mole-detective"
           aria-label="Mole Detective"
         >
           <div class="info">
-            <div class="kicker">06 / Computer vision</div>
+            <div class="kicker">Consulting · Mobile imaging</div>
             <h2>Mole Detective</h2>
             <p>
               I consulted on Mole Detective, an early mobile imaging app. Drag the blue outline over
@@ -432,13 +362,15 @@
           </div>
         </section>
         <section
+          data-pillar="experience"
+          data-extended="true"
           data-accent="#65ffda"
           class="chapter"
           id="minecraft"
           aria-label="Minecraft.print()"
         >
           <div class="info">
-            <div class="kicker">07 / 3D printing · 2011</div>
+            <div class="kicker">Research · MIT</div>
             <h2>Minecraft.<br />print()</h2>
             <p>
               At MIT, Cody Sumter and I built a Python tool that turns a piece of a Minecraft world
@@ -467,9 +399,16 @@
             </div>
           </div>
         </section>
-        <section data-accent="#ffcd72" class="chapter" id="catra" aria-label="CATRA">
+        <section
+          data-pillar="experience"
+          data-extended="true"
+          data-accent="#ffcd72"
+          class="chapter"
+          id="catra"
+          aria-label="CATRA"
+        >
           <div class="info">
-            <div class="kicker">08 / MIT Media Lab</div>
+            <div class="kicker">Research · MIT</div>
             <h2>CATRA</h2>
             <p>
               On CATRA, our team used light to map cataracts. Sweep a beam across a simulated lens.
@@ -497,9 +436,16 @@
             </div>
           </div>
         </section>
-        <section data-accent="#85f5b5" class="chapter" id="netra" aria-label="NETRA">
+        <section
+          data-pillar="experience"
+          data-extended="true"
+          data-accent="#85f5b5"
+          class="chapter"
+          id="netra"
+          aria-label="NETRA"
+        >
           <div class="info">
-            <div class="kicker">09 / MIT Media Lab</div>
+            <div class="kicker">Research · MIT</div>
             <h2>NETRA</h2>
             <p>
               I worked on NETRA, a way to measure refraction with a phone and a small optical
@@ -528,9 +474,127 @@
             </div>
           </div>
         </section>
-        <section data-accent="#7adfff" class="chapter" id="work" aria-label="Branches &amp; Beams">
+        <section
+          data-pillar="leadership"
+          data-accent="#9aff68"
+          class="chapter"
+          id="leadership"
+          aria-label="How I Lead"
+        >
           <div class="info">
-            <div class="kicker">10 / Generative art</div>
+            <div class="kicker">Leadership · Google</div>
+            <h2>How I Lead</h2>
+            <p>
+              I co-led unit testing across Fitbit’s Android and iOS apps. Today I help engineers
+              across my group use AI to triage bugs and debug code.
+            </p>
+            <a class="go" href="leadership/">My approach to leadership ↗</a>
+          </div>
+          <div class="sculpture" role="img" aria-label="Three figures standing together"></div>
+        </section>
+        <section
+          data-pillar="personal"
+          data-accent="#ffac58"
+          class="chapter"
+          id="energy"
+          aria-label="Home Energy"
+        >
+          <div class="info">
+            <div class="kicker">Personal projects · Home</div>
+            <h2>Home<br />Energy</h2>
+            <p>
+              My software decides how much power to keep in the home battery using weather, solar
+              output and demand. Slide through a simulated day.
+            </p>
+            <a class="go" href="projects/home-energy/">How it works</a>
+          </div>
+          <div class="demo energy">
+            <canvas width="1440" height="1000" id="solar" aria-hidden="true"></canvas>
+            <div class="readout"><time id="hour"></time><output for="sun"></output></div>
+            <input
+              id="sun"
+              aria-label="Hour of simulated day"
+              type="range"
+              min="6"
+              max="20"
+              step=".25"
+              value="15"
+            />
+            <div class="ends"><span>6 AM</span><span>Simulated output</span><span>8 PM</span></div>
+          </div>
+        </section>
+        <section
+          data-pillar="personal"
+          data-extended="true"
+          data-accent="#c7a3ff"
+          class="chapter"
+          id="chat"
+          aria-label="Let Me Ask Chat For You"
+        >
+          <div class="info">
+            <div class="kicker">Personal projects · Web</div>
+            <h2>Let Me Ask<br />Chat For You</h2>
+            <p>
+              For that friend who could’ve just asked AI. I built a tiny app that turns their
+              question into a shareable walkthrough.
+            </p>
+            <div class="project-actions">
+              <a class="go" href="https://lmvtfy.ai/">Make a link ↗</a
+              ><a class="notes" href="projects/let-me-ask-chat/">Details</a>
+            </div>
+          </div>
+          <div class="demo chat">
+            <div class="bubble" aria-live="polite">
+              <span></span>
+              <p></p>
+            </div>
+            <button class="random">Another question <b>↻</b></button>
+          </div>
+        </section>
+        <section
+          data-pillar="personal"
+          data-extended="true"
+          data-accent="#57f4cd"
+          class="chapter"
+          id="calculator"
+          aria-label="The Ultimate Calculator"
+        >
+          <div class="info">
+            <div class="kicker">Personal projects · Web</div>
+            <h2>The Ultimate<br />Calculator</h2>
+            <p>
+              I built six calculators for decisions like renting versus buying. Try a quick
+              experiment with a year of weekly savings.
+            </p>
+            <div class="project-actions">
+              <a class="go" href="https://theultimatecalculator.com/">Open the calculators ↗</a
+              ><a class="notes" href="projects/ultimate-calculator/">Details</a>
+            </div>
+          </div>
+          <div class="demo cash">
+            <div class="total">After 52 weeks<output for="saving"></output></div>
+            <div class="bars" aria-hidden="true"></div>
+            <input
+              id="saving"
+              aria-label="Dollars saved per week"
+              type="range"
+              min="5"
+              max="150"
+              step="5"
+              value="65"
+            />
+            <div class="ends"><span>$5</span><strong></strong><span>$150</span></div>
+          </div>
+        </section>
+        <section
+          data-pillar="personal"
+          data-accent="#7adfff"
+          class="chapter"
+          id="work"
+          aria-label="Branches &amp; Beams"
+        >
+          <div class="info">
+            <div class="kicker">Personal projects · Art</div>
             <h2>Branches<br />&amp; Beams</h2>
             <p>
               I drew this tiger with one continuous line. Drag the divider to see how the algorithm

@@ -74,7 +74,7 @@
       }
     </script>
     <link rel="icon" href="../../icon.svg" />
-    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="../../style.css?v=paths1" />
     <script defer src="../../motion.js"></script>
     <script defer src="../../experiments.js"></script>
     <script defer src="../../demos.js"></script>
@@ -97,15 +97,18 @@
           />
         </svg>
       </a>
-      <nav>
-        <a href="../">Projects</a><a href="../../experience/">Experience</a
-        ><a href="https://www.linkedin.com/in/jason-boggess/">LinkedIn ↗</a>
+      <nav aria-label="Main">
+        <a href="../../experience/" data-pillar="experience"><span>Professional </span>Work</a
+        ><a href="../../personal/" data-pillar="personal" aria-current="page"
+          >Personal<span> Projects</span></a
+        ><a href="../../leadership/" data-pillar="leadership">How I Lead</a
+        ><a href="https://www.linkedin.com/in/jason-boggess/" class="out">LinkedIn ↗</a>
       </nav>
     </header>
     <main>
       <section class="feature" id="work">
         <div>
-          <div class="kicker">One continuous line</div>
+          <div class="kicker">Personal Projects · One continuous line</div>
           <h1>Branches &amp; Beams</h1>
           <p>
             Look at the stripes above the tiger’s eyes. They’re made from exactly the same line as
@@ -145,7 +148,7 @@
         ><a href="https://www.linkedin.com/in/jason-boggess/">Connect on LinkedIn ↗</a>
       </aside>
       <nav aria-label="More projects" class="next">
-        <a href="../../#work">Portfolio</a><a href="../../#about">About Jason</a>
+        <a href="../#personal">All projects</a><a href="../../leadership/">How I Lead →</a>
       </nav>
     </main>
   </body>

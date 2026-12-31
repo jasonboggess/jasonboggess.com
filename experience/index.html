@@ -69,7 +69,7 @@
         "image": "https://jasonboggess.com/assets/cards/experience.jpg"
       }
     </script>
-    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../style.css?v=paths1" />
     <link rel="icon" href="../icon.svg" />
   </head>
   <body class="detail experience">
@@ -83,25 +83,27 @@
           />
         </svg>
       </a>
-      <nav>
-        <a href="../">Home</a><a href="../projects/">Projects</a
-        ><a href="https://www.linkedin.com/in/jason-boggess/">LinkedIn ↗</a>
+      <nav aria-label="Main">
+        <a href="../experience/" data-pillar="experience" aria-current="page"
+          ><span>Professional </span>Work</a
+        ><a href="../personal/" data-pillar="personal">Personal<span> Projects</span></a
+        ><a href="../leadership/" data-pillar="leadership">How I Lead</a
+        ><a href="https://www.linkedin.com/in/jason-boggess/" class="out">LinkedIn ↗</a>
       </nav>
     </header>
     <main>
       <section class="lead-in">
         <div>
-          <div class="kicker">Jason Boggess · Colorado</div>
-          <h1>From firmware<br />to the web<span>.</span></h1>
+          <div class="kicker">Jason Boggess · Professional work</div>
+          <h1>From firmware<br />to the phone<span>.</span></h1>
           <p>
             I’m a Staff Software Engineer at Google. I lead Bluetooth development across teams
             around the U.S., working on both sides of the connection, from embedded C to iOS and
             Android.
           </p>
           <div class="project-actions">
-            <a class="go" href="https://www.linkedin.com/in/jason-boggess/"
-              >Message me on LinkedIn ↗</a
-            ><a class="notes" href="#leadership">How I Lead ↓</a>
+            <a class="go" href="https://www.linkedin.com/in/jason-boggess/">LinkedIn ↗</a
+            ><a class="notes" href="#roles">Experience ↓</a>
             <a class="notes" href="#inventions">Patents ↓</a>
           </div>
         </div>
@@ -165,7 +167,7 @@
           />
         </svg>
       </section>
-      <section class="evidence">
+      <section class="evidence" id="roles">
         <h2>Experience</h2>
         <div>
           <h3>Google <small>Staff Software Engineer · 2021 – present</small></h3>
@@ -174,7 +176,8 @@
             watch loses its connection, the problem can be in the firmware, the phone app or the way
             they interact. I lead engineering work across all three.
           </p>
-          <a href="#champions">My AI and unit testing roles ↓</a>
+          <a href="../projects/wearables/">Try the watch and phone demo ↗</a>
+          <a href="../leadership/#champions">My AI and testing roles ↗</a>
           <h3>Fitbit <small>Lead Software Engineer · 2015 – 2021</small></h3>
           <p>
             I built the Alexa client inside the Fitbit app for iOS and Android as the sole mobile
@@ -192,87 +195,6 @@
             I led a five-person team building tools that let small businesses run promotions. My
             full-stack work spans Java, JavaScript, TypeScript, Node.js and SQL.
           </p>
-          <a href="../projects/ultimate-calculator/">Explore my web calculators ↗</a>
-        </div>
-      </section>
-      <section class="evidence" id="champions" aria-labelledby="champions-title">
-        <h2 id="champions-title">AI &amp; testing</h2>
-        <div>
-          <h3>AI Champion <small>Google · 2026</small></h3>
-          <p>
-            The head of my engineering group at Google chose me as one of two AI champions to
-            support every team in the group. I took on that role while leading Bluetooth firmware
-            development. Together, we evaluate new tools, run hands-on workshops and help engineers
-            use AI to triage bugs and debug code.
-          </p>
-          <p>
-            Some of the most useful conversations start with what isn’t working. We host roundtables
-            where engineers can raise concerns, share techniques and get credit for ideas that help
-            their teammates.
-          </p>
-          <a href="#ai">How I used AI to build this site ↓</a>
-          <h3>Unit Test Champion <small>Fitbit mobile apps · Co-lead · 2022–2023</small></h3>
-          <p>
-            I was one of two engineers who led the unit testing effort across the entire Fitbit app
-            on Android and iOS. I focused on Android, and we both worked across platforms. We set
-            testing standards, wrote unit tests ourselves and coached other engineers as they wrote
-            tests for their own features.
-          </p>
-        </div>
-      </section>
-      <section class="evidence" id="leadership" aria-labelledby="leadership-title">
-        <div class="leadership-intro">
-          <h2 id="leadership-title">How I Lead</h2>
-          <p>
-            In 15 years of engineering, I’ve worked with people from all over the world, from
-            interns to directors. The most useful habit I’ve picked up is to listen first.
-          </p>
-        </div>
-        <div>
-          <h3>Meet people where they are</h3>
-          <p>
-            I’ve learned that giving someone the answer doesn’t mean I’ve explained it well.
-            Sometimes we’ll talk through a design together. Other times I’ll step back and let them
-            try it in a test environment, then we’ll work through what happened. Some of the
-            engineers I’ve mentored have asked to stay in touch after changing teams or companies.
-            That means a lot to me.
-          </p>
-          <h3>Keep people in the loop</h3>
-          <p>
-            I regularly talk with directors, product teams and other stakeholders inside and outside
-            my company. That’s included conversations with people at Apple and Amazon. I make the
-            trade-offs clear so we can agree on a plan and who’s doing what next. During engineering
-            emergencies, I stay calm and explain what we know and what we’re still figuring out. I
-            also take time to thank people for the work they’ve put in.
-          </p>
-          <h3>Start with the person wearing the watch</h3>
-          <p>
-            Imagine finishing a run, opening your phone and finding no record of it. A dashboard
-            could show a perfectly healthy Bluetooth connection. I want us to measure the part that
-            matters to you. Did your workout show up in the app when you went looking for it?
-          </p>
-          <a href="../projects/wearables/">Try the watch and phone simulation ↗</a>
-        </div>
-      </section>
-      <section class="evidence" id="ai">
-        <h2>How I use AI</h2>
-        <div>
-          <h3>From an idea to a working demo</h3>
-          <p>
-            I worked with Codex to turn my initials into a 3D wireframe. As you scroll, the same
-            mesh becomes a smartwatch, a team of three and the outlines of my projects. The final
-            transition follows points from the same route that draws the tiger.
-          </p>
-          <p>
-            We tested the layout at 14 screen sizes. The first checks passed, but a phone screenshot
-            showed the original knot halfway off the screen. The animation had measured its position
-            before accounting for the mobile layout. We fixed the measurement and added a check for
-            the model itself.
-          </p>
-          <a href="../#home">Try the animation ↗</a>
-          <a href="https://github.com/jasonboggess/jasonboggess.com/blob/main/journey.js"
-            >Read the animation code ↗</a
-          >
         </div>
       </section>
       <section class="evidence">
@@ -290,6 +212,7 @@
           <a href="https://dspace.mit.edu/entities/publication/307806fb-8e2c-4d01-aa0b-3efdd636f612"
             >Read my thesis at MIT ↗</a
           >
+          <a href="../projects/#research">More research and consulting ↗</a>
           <h3>Iowa State University <small>Mechanical Engineering · Summa cum laude</small></h3>
           <p>I studied mechanical engineering with minors in computer science and mathematics.</p>
         </div>
@@ -324,6 +247,16 @@
           >
         </div>
       </section>
+      <script>
+        function followSection() {
+          const hash = location.hash;
+          if (['#leadership', '#champions', '#ai'].includes(hash)) {
+            location.replace((hash === '#ai' ? '../personal/' : '../leadership/') + hash);
+          }
+        }
+        followSection();
+        window.addEventListener('hashchange', followSection);
+      </script>
       <div class="contact-band">
         <h2>Building a team?</h2>
         <p>
