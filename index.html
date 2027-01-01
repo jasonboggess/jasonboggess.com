@@ -9,15 +9,16 @@
 
     <meta name="theme-color" content="#020409" />
     <title>Jason Boggess — Software Engineer</title>
-    <link rel="stylesheet" href="style.css?v=neon1" />
+    <link rel="stylesheet" href="style.css?v=motion1" />
+    <script src="view.js?v=motion1"></script>
     <script defer src="geometry.js?v=neon1"></script>
-    <script defer src="render.js?v=neon1"></script>
+    <script defer src="render.js?v=motion1"></script>
     <script defer src="motion.js?v=neon1"></script>
     <script defer src="experiments.js?v=neon1"></script>
-    <script defer src="lab.js?v=neon1"></script>
+    <script defer src="lab.js?v=motion1"></script>
     <script defer src="demos.js?v=neon1"></script>
-    <script defer src="journey.js?v=neon1"></script>
-    <script defer src="site.js?v=neon1"></script>
+    <script defer src="journey.js?v=motion1"></script>
+    <script defer src="site.js?v=motion1"></script>
     <noscript
       ><style>
         main {
@@ -960,24 +961,34 @@
     <footer>
       <a id="step" href="#alexa"><span>Next section</span><span aria-hidden="true">↓</span></a>
       <span class="place"><i></i> Colorado <time></time></span>
-      <div class="actions">
-        <div class="hint">
-          <svg viewBox="0 0 24 24">
-            <path d="M9 4C5 5 2 8 2 11c0 4 4 7 10 7s10-3 10-7c0-3-2-5-6-7M9 14l4 4-4 4" /></svg
-          >Drag to rotate
+      <div class="view-controls">
+        <label class="view-picker"
+          ><span>Motion</span>
+          <select id="motion-mode" aria-label="Motion">
+            <option value="cinematic">Cinematic</option>
+            <option value="reduced">Reduced</option>
+            <option value="static">Static</option>
+          </select>
+        </label>
+        <div class="actions">
+          <div class="hint">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 4C5 5 2 8 2 11c0 4 4 7 10 7s10-3 10-7c0-3-2-5-6-7M9 14l4 4-4 4" /></svg
+            >Drag to rotate
+          </div>
+          <button id="wire" aria-label="Wireframe" aria-pressed="true" title="Toggle wireframe">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2 2.8 7.1v9.8L12 22l9.2-5.1V7.1ZM12 12 2.8 7.1M12 12l9.2-4.9M12 12v10" />
+              <path stroke-dasharray="1.75 2.8" d="M12 2v10l-9.2 4.9M12 12l9.2 4.9" />
+            </svg>
+          </button>
+          <button id="pause" aria-label="Pause animation" title="Pause rotation">
+            <svg viewBox="0 0 24 24">
+              <path class="stop" d="M8 5v14M16 5v14" stroke-width="2.6" />
+              <path class="play" d="M7 5v14l12-7Z" fill="currentColor" />
+            </svg>
+          </button>
         </div>
-        <button id="wire" aria-label="Wireframe" aria-pressed="true" title="Toggle wireframe">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 2 2.8 7.1v9.8L12 22l9.2-5.1V7.1ZM12 12 2.8 7.1M12 12l9.2-4.9M12 12v10" />
-            <path stroke-dasharray="1.75 2.8" d="M12 2v10l-9.2 4.9M12 12l9.2 4.9" />
-          </svg>
-        </button>
-        <button id="pause" aria-label="Pause animation" title="Pause rotation">
-          <svg viewBox="0 0 24 24">
-            <path class="stop" d="M8 5v14M16 5v14" stroke-width="2.6" />
-            <path class="play" d="M7 5v14l12-7Z" fill="currentColor" />
-          </svg>
-        </button>
       </div>
     </footer>
   </body>

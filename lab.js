@@ -1,7 +1,6 @@
 // Interactive illustrations. All geometry is in a 1100 x 730 design space.
 (() => {
   const tau = 2 * Math.PI;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   function stroke(c, points, color, width = 2) {
     c.beginPath();
     for (const [x, y] of points) c.lineTo(x, y);
@@ -66,7 +65,7 @@
       status.textContent = 'Sending…';
       const start = performance.now();
       function tick(t) {
-        flight = motion.matches ? 2 : Math.min(2, (t - start) / 810);
+        flight = viewing.reduced ? 2 : Math.min(2, (t - start) / 810);
         if (flight < 2) frame = requestAnimationFrame(tick);
         else {
           delivered = true;
@@ -481,7 +480,7 @@
         dx = x,
         dy = y;
       function tick(t) {
-        const k = motion.matches ? 0 : Math.max(0, 1 - (t - start) / 540) ** 3;
+        const k = viewing.reduced ? 0 : Math.max(0, 1 - (t - start) / 540) ** 3;
         move(dx * k, dy * k);
         if (k) frame = requestAnimationFrame(tick);
       }

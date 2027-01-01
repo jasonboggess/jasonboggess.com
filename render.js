@@ -1,7 +1,7 @@
 const solid = document.getElementById('solid');
 const freeze = document.getElementById('pause'),
   wire = document.getElementById('wire');
-const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let reduced = viewing.reduced;
 let paused = reduced,
   mode = 1,
   drag = null,
@@ -301,14 +301,18 @@ let target = null,
   teamWeight = 0,
   travel = 0,
   render;
-try {
-  render = initSolid();
-} catch (e) {
-  console.warn(e);
-  document.body.classList.add('fallback');
+function prepareRenderer() {
+  if (viewing.static || render || document.body.classList.contains('fallback')) return;
+  try {
+    render = initSolid();
+  } catch (e) {
+    console.warn(e);
+    document.body.classList.add('fallback');
+  }
 }
+prepareRenderer();
 function paint() {
-  if (!render) return;
+  if (!render || viewing.static) return;
   // Drift around a legible three-quarter view, then fold into the scroll path.
   const t = clockTime;
   const settle =
@@ -325,7 +329,8 @@ function paint() {
   );
 }
 function togglePause(stop) {
-  paused = stop;
+  paused = stop || reduced;
+  syncAnimation();
   document.body.classList.toggle('paused', paused);
   freeze.title = paused ? 'Play rotation' : 'Pause rotation';
   freeze.setAttribute('aria-label', freeze.title);
@@ -349,6 +354,7 @@ solid.onpointerdown = (e) => {
   solid.setPointerCapture(e.pointerId);
   vx = vy = 0;
   drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp };
+  syncAnimation();
 };
 solid.onpointermove = (e) => {
   if (!drag || e.pointerId !== drag.id) return;
@@ -369,6 +375,7 @@ solid.onlostpointercapture = (e) => {
   if (drag && drag.id === e.pointerId) {
     if (paused || e.timeStamp - drag.t > 90) vx = vy = 0;
     drag = null;
+    syncAnimation();
   }
 };
 solid.ondblclick = reset;
@@ -396,34 +403,46 @@ solid.onkeydown = (e) => {
 };
 const homeScene = solid.parentElement;
 const sizeObserver = new ResizeObserver(() => {
-  if (!homeScene.clientWidth) return;
+  if (viewing.static || !homeScene.clientWidth) return;
   const pixels = Math.min(1900, Math.ceil(homeScene.clientWidth * Math.max(1.4, devicePixelRatio)));
+  if (solid.width === pixels && solid.height === pixels) return;
   solid.width = solid.height = pixels;
   paint();
 });
-sizeObserver.observe(homeScene);
-togglePause(paused);
 let drawingFrame = null;
-function setSolidVisible(visible) {
-  if (!render) return;
-  if (!visible) {
+let modelVisible = false;
+function syncAnimation() {
+  const run =
+    render &&
+    modelVisible &&
+    !paused &&
+    !drag &&
+    !document.hidden &&
+    !document.getElementById('topics').open &&
+    !viewing.static;
+  if (!run && drawingFrame !== null) {
     cancelAnimationFrame(drawingFrame);
     drawingFrame = null;
-  } else if (drawingFrame === null) {
+  } else if (run && drawingFrame === null) {
+    stamp = performance.now();
     drawingFrame = requestAnimationFrame(frame);
   }
+}
+function setSolidVisible(visible) {
+  modelVisible = visible;
+  syncAnimation();
 }
 function frame(now) {
   const dt = clamp((now - stamp) / 1000, 0, 0.06);
   stamp = now;
-  if (!paused && !drag && !document.hidden && solid.clientWidth) {
-    clockTime += dt;
-    px = (px + vx * dt) * Math.exp(-dt * 1.9);
-    py = (py + vy * dt) * Math.exp(-dt * 1.9);
-    vx *= Math.exp(-dt * 5);
-    vy *= Math.exp(-dt * 5);
-    paint();
-  }
+  clockTime += dt;
+  px = (px + vx * dt) * Math.exp(-dt * 1.9);
+  py = (py + vy * dt) * Math.exp(-dt * 1.9);
+  vx *= Math.exp(-dt * 5);
+  vy *= Math.exp(-dt * 5);
+  paint();
   drawingFrame = requestAnimationFrame(frame);
 }
-setSolidVisible(true);
+document.addEventListener('visibilitychange', syncAnimation);
+sizeObserver.observe(homeScene);
+togglePause(paused);

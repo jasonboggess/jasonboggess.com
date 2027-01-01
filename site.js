@@ -27,7 +27,9 @@ openTopics.addEventListener('click', (event) => {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   topicMap.showModal();
+  syncAnimation();
 });
+topicMap.addEventListener('close', syncAnimation);
 topicMap.addEventListener('click', (e) => {
   const bounds = topicMap.getBoundingClientRect();
   const outside =
@@ -111,8 +113,12 @@ function update() {
     );
   }
   const index = Math.round(progress);
+  if (flow) setSolidVisible(index === 0);
   changeChapter(index);
   if (!flow && progress > last - 2.8) loadTiger();
+  // In document flow the controls draw on input. Scrolling only updates navigation.
+  if (flow && !refreshFlow) return;
+  refreshFlow = false;
   journey.draw(progress);
   chapters.forEach((chapter, i) => {
     const delta = progress - i,
@@ -164,7 +170,9 @@ if ('IntersectionObserver' in window) {
   preload.observe($('.drawing'));
 } else loadTiger();
 saving.addEventListener('input', journey.invalidate);
+let refreshFlow = true;
 function measure() {
+  refreshFlow = true;
   flow = getComputedStyle($('.stage')).position !== 'fixed';
   journey.layout();
   unit = (document.documentElement.scrollHeight - innerHeight) / last;
@@ -225,7 +233,7 @@ window.addEventListener('keydown', (e) => {
   if (
     topicMap.open ||
     e.defaultPrevented ||
-    e.target.matches('input') ||
+    e.target.matches('input,select') ||
     e.altKey ||
     e.metaKey ||
     e.ctrlKey
@@ -247,6 +255,18 @@ window.addEventListener(
   },
   { passive: true },
 );
+window.addEventListener('motionchange', () => {
+  const index = active;
+  reduced = viewing.reduced;
+  prepareRenderer();
+  togglePause(reduced);
+  sizeObserver.disconnect();
+  if (!viewing.static) sizeObserver.observe(homeScene);
+  active = -1;
+  measure();
+  go(index, true);
+  update();
+});
 window.addEventListener('resize', measure);
 document.fonts.ready.then(measure);
 document.querySelector('.random').addEventListener('click', measure);

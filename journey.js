@@ -175,11 +175,12 @@ const journey = (() => {
       if (solid.parentElement !== original) original.append(solid);
       solid.removeAttribute('style');
       solid.inert = false;
-      solid.tabIndex = 0;
+      solid.tabIndex = viewing.static || !render ? -1 : 0;
+      frames = [];
       target = null;
       spin = travel = watchWeight = teamWeight = 0;
       paint();
-      setSolidVisible(true);
+      setSolidVisible(false);
       return;
     }
     if (solid.parentElement === original) document.querySelector('.stage').append(solid);

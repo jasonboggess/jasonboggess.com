@@ -68,7 +68,8 @@
       }
     </script>
     <link rel="icon" href="../../icon.svg?v=neon1" />
-    <link rel="stylesheet" href="../../style.css?v=neon1" />
+    <link rel="stylesheet" href="../../style.css?v=motion1" />
+    <script src="../../view.js?v=motion1"></script>
     <script defer src="../../motion.js?v=neon1"></script>
     <script defer src="../../experiments.js?v=neon1"></script>
     <script defer src="../../demos.js?v=neon1"></script>
@@ -105,9 +106,8 @@
           <div class="kicker">Personal Projects · Battery software</div>
           <h1>Home Energy</h1>
           <p>
-            A full battery at sunrise leaves little room for rooftop solar. An empty one leaves
-            little backup if the power goes out. I built software to adjust the reserve as
-            conditions change.
+            I built software to decide how much energy to keep in my home battery. Move the slider
+            to see how solar production changes over a simulated day.
           </p>
         </div>
         <div class="demo energy">
@@ -125,14 +125,35 @@
           <div class="ends"><span>6 AM</span><span>Simulated output</span><span>8 PM</span></div>
         </div>
       </section>
+      <dl class="engineering" aria-label="Engineering decisions">
+        <div>
+          <dt>Challenge</dt>
+          <dd>
+            A full battery at sunrise leaves little room for rooftop solar. An empty one leaves
+            little backup during an outage.
+          </dd>
+        </div>
+        <div>
+          <dt>Decision</dt>
+          <dd>
+            I use the weather forecast, solar output and household demand to adjust how much energy
+            the battery holds in reserve.
+          </dd>
+        </div>
+        <div>
+          <dt>Trade-off</dt>
+          <dd>
+            Drawing on the battery tonight makes room for tomorrow’s solar production. If the power
+            goes out before sunrise, there’s less energy to fall back on.
+          </dd>
+        </div>
+      </dl>
       <article>
         <h2>What the slider shows</h2>
         <p>
-          Move from sunrise to sunset to see a simplified solar production curve. The output here
-          peaks at 8.4 kW at 1 PM. That’s power at a single moment. The amount of energy available
-          to store also depends on how long the panels produce it and what the house uses along the
-          way. My controller considers weather and household demand alongside production. The demo
-          uses simulated data.
+          The sample curve peaks at 8.4 kW at 1 PM. That’s power at a single moment. To estimate how
+          much energy the battery could store, you’d also need to know how long the panels produce
+          power and how much the house uses. The chart illustrates solar production only.
         </p>
         <div class="references"></div>
       </article>

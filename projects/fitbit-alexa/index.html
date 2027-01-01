@@ -62,7 +62,8 @@
       }
     </script>
     <link rel="icon" href="../../icon.svg?v=neon1" />
-    <link rel="stylesheet" href="../../style.css?v=neon1" />
+    <link rel="stylesheet" href="../../style.css?v=motion1" />
+    <script src="../../view.js?v=motion1"></script>
   </head>
   <body class="detail" style="--acid: #41beff">
     <header>
@@ -251,18 +252,34 @@
           </g>
         </svg>
       </section>
+      <dl class="engineering" aria-label="Engineering decisions">
+        <div>
+          <dt>Challenge</dt>
+          <dd>
+            Someone asking Alexa to set a timer expects the same result whether their watch is
+            paired with an iPhone or an Android phone.
+          </dd>
+        </div>
+        <div>
+          <dt>Decision</dt>
+          <dd>
+            I used Swift on iOS and Kotlin on Android. Both clients used the same C and C++ code I
+            wrote for voice processing.
+          </dd>
+        </div>
+        <div>
+          <dt>Trade-off</dt>
+          <dd>
+            One implementation kept voice handling consistent. A change for one platform could also
+            affect the other.
+          </dd>
+        </div>
+      </dl>
       <article>
-        <h2>What I built</h2>
+        <h2>From sign-in to the watch</h2>
         <p>
-          My part of the project spanned the full mobile client, from signing in with Amazon and
-          streaming voice requests to handling responses for features like forecasts, timers and
-          alarms.
-        </p>
-        <h2>Two platforms, four languages</h2>
-        <p>
-          I wrote the iOS integration in Swift and the Android integration in Kotlin. Both used
-          shared C and C++ code I wrote to stream and process voice requests. I integrated the Alexa
-          SDK and built the Bluetooth communication between the phone and watch.
+          I integrated Amazon sign-in and the Alexa SDK, built the Bluetooth communication between
+          the phone and watch, and handled responses for forecasts, timers and alarms.
         </p>
         <h2>Working directly with Amazon</h2>
         <p>

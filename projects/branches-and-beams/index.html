@@ -74,7 +74,8 @@
       }
     </script>
     <link rel="icon" href="../../icon.svg?v=neon1" />
-    <link rel="stylesheet" href="../../style.css?v=neon1" />
+    <link rel="stylesheet" href="../../style.css?v=motion1" />
+    <script src="../../view.js?v=motion1"></script>
     <script defer src="../../motion.js?v=neon1"></script>
     <script defer src="../../experiments.js?v=neon1"></script>
     <script defer src="../../demos.js?v=neon1"></script>
@@ -130,13 +131,35 @@
           <div class="ends"><span>Points</span><span>Line art</span></div>
         </div>
       </section>
+      <dl class="engineering" aria-label="Engineering decisions">
+        <div>
+          <dt>Challenge</dt>
+          <dd>
+            Every move leaves a mark. A shortcut across a bright patch of fur can turn into a dark
+            stripe.
+          </dd>
+        </div>
+        <div>
+          <dt>Decision</dt>
+          <dd>
+            I placed more dots in darker areas of the photograph, then looked for a short route
+            through all the dots.
+          </dd>
+        </div>
+        <div>
+          <dt>Trade-off</dt>
+          <dd>
+            More dots can capture finer detail. They also give the pen more ground to cover and make
+            the route harder to compute.
+          </dd>
+        </div>
+      </dl>
       <article>
         <h2>From a photograph to a route</h2>
         <p>
-          I first represent the darker parts of the photograph with denser clusters of dots. That
-          leaves a second problem. In what order should a pen visit the dots? It’s a version of the
-          traveling salesman problem. A short route tends to preserve local detail because it
-          connects nearby dots. Drag the divider to compare the two stages.
+          Drag the divider across the tiger’s eye. The dots on one side become a single line on the
+          other. Choosing the order in which to visit them is a version of the traveling salesman
+          problem. Short connections between nearby dots help keep detail where it belongs.
         </p>
         <div class="references">
           <a href="https://branchesandbeams.com/">Visit Branches &amp; Beams</a>

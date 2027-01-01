@@ -62,10 +62,11 @@
       }
     </script>
     <link rel="icon" href="../../icon.svg?v=neon1" />
-    <link rel="stylesheet" href="../../style.css?v=neon1" />
+    <link rel="stylesheet" href="../../style.css?v=motion1" />
+    <script src="../../view.js?v=motion1"></script>
     <script defer src="../../motion.js?v=neon1"></script>
     <script defer src="../../experiments.js?v=neon1"></script>
-    <script defer src="../../lab.js?v=neon1"></script>
+    <script defer src="../../lab.js?v=motion1"></script>
     <script defer src="../../demos.js?v=neon1"></script>
     <noscript
       ><style>
@@ -100,9 +101,8 @@
           <div class="kicker">Professional Work · Fitbit + Google</div>
           <h1>Wearables</h1>
           <p>
-            I was the sole mobile engineer for the original Alexa integration in the Fitbit app on
-            iOS and Android. I also helped bring Android notification replies to Versa and Ionic.
-            Try sending a reply in the simulation.
+            I helped bring Android notification replies to Fitbit Versa and Ionic. I built this
+            independent browser simulation to explore a question about Bluetooth delivery.
           </p>
         </div>
         <div class="demo experiment lab">
@@ -121,13 +121,34 @@
           </div>
         </div>
       </section>
+      <dl class="engineering" aria-label="Engineering decisions">
+        <div>
+          <dt>Challenge</dt>
+          <dd>
+            When a watch loses its connection, what should it tell the person who just tapped Send?
+          </dd>
+        </div>
+        <div>
+          <dt>Decision</dt>
+          <dd>
+            In this simulation, I queue the reply while the watch is disconnected. The watch shows
+            “Delivered” only after the phone acknowledges receipt.
+          </dd>
+        </div>
+        <div>
+          <dt>Trade-off</dt>
+          <dd>
+            Waiting for confirmation adds a round trip. It also lets the wearer tell the difference
+            between a reply waiting on the watch and one that reached the phone.
+          </dd>
+        </div>
+      </dl>
       <article>
         <h2>What if you walk away from your phone?</h2>
         <p>
-          Try disconnecting the phone before you tap Send reply. The watch holds the message until
-          you reconnect. Then the reply travels to the phone and an acknowledgment comes back. That
-          last trip matters. Without it, how would the watch know the phone received the message?
-          This is a simplified model I built for this page. Everything happens in your browser.
+          Disconnect the phone, tap Send reply, then reconnect. Watch the reply travel to the phone
+          and the confirmation travel back. This illustration models delivery to the phone only. It
+          runs entirely in your browser.
         </p>
         <h2>Bringing Alexa to Versa 2</h2>
         <p>
